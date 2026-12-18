@@ -26,10 +26,10 @@ function HeroCard({ top, icon, tone, title, text, href, action, ink }: {
 }) {
   return (
     <article className="hero-card">
-      <div className="hero-top" style={{ background: tone }}><span>{top}</span><Icon name={icon} size={26} /></div>
+      <div className="hero-top" style={{ background: tone, color: ink ? '#FFFFFF' : tone === '#FFD3A6' ? '#8A4200' : '#4A4E54' }}><span>{top}</span><Icon name={icon} size={26} /></div>
       <div className="hero-body">
         <h2>{title}</h2><p>{text}</p>
-        <Link href={href} className={ink ? 'btn btn-ink' : 'btn'}>{action}</Link>
+        <Link href={href} className={ink ? 'btn btn-primary' : 'btn'}>{action}</Link>
       </div>
     </article>
   )
@@ -95,14 +95,14 @@ export default function EspacePage() {
           <h1>{tr('Bonjour', 'Hello')} {firstName}</h1>
           <p>{tr('Voici ce qui vous attend.', 'Here is what is coming up.')}</p>
         </div>
-        <Link href="/agenda?nouveau=1" className="btn btn-primary"><Icon name="plus" size={18} />{tr('Nouvel événement', 'New event')}</Link>
+        <Link href="/agenda?nouveau=1" className="btn"><Icon name="plus" size={18} />{tr('Nouvel événement', 'New event')}</Link>
       </header>
 
       {permission === 'default' && (
         <div className="notice">
           <Icon name="bell" size={24} />
           <div><strong>{tr('Recevoir les alertes', 'Get alerts')}</strong><div className="row-sub">{tr('Nouveaux événements, clients et documents, tant que l’application est ouverte.', 'New events, clients and documents, while the app is open.')}</div></div>
-          <button type="button" className="btn btn-ink" onClick={enable}>{tr('Activer', 'Turn on')}</button>
+          <button type="button" className="btn btn-primary" onClick={enable}>{tr('Activer', 'Turn on')}</button>
         </div>
       )}
       {permission === 'denied' && (
@@ -114,14 +114,14 @@ export default function EspacePage() {
           <path d="M-20 90C70 40 250 330 362 300S500 60 600 60 660 330 738 300 900 40 1120 130" fill="none" stroke="#FF8002" strokeWidth="10" strokeLinecap="round" />
         </svg>
         <div className="hero-cards">
-          <HeroCard top={next ? short(next.date) : tr('Agenda', 'Calendar')} icon="calendar" tone="#FF8002" ink
+          <HeroCard top={next ? short(next.date) : tr('Agenda', 'Calendar')} icon="calendar" tone="#CC4C00" ink
             title={next ? `${typeOf(next)}, ${next.lieu}` : tr('Aucun événement prévu', 'Nothing planned yet')}
             text={!next ? tr('Proposez une date à la communauté.', 'Suggest a date to the community.')
               : pending > 0 ? tr(`${pending} candidature${pending > 1 ? 's attendent' : ' attend'} votre réponse.`, `${pending} application${pending > 1 ? 's are' : ' is'} waiting for your answer.`)
               : mineNext ? tr('Votre prochain rendez-vous.', 'Your next event.')
               : tr(`Organisé par ${next.animateur?.nom || 'la communauté'}.`, `Hosted by ${next.animateur?.nom || 'the community'}.`)}
             href={next ? `/agenda?evenement=${next.id}` : '/agenda'} action={pending > 0 ? tr('Répondre', 'Answer') : tr('Voir', 'View')} />
-          <HeroCard top={modules.length ? tr(`${doneCount} sur ${modules.length}`, `${doneCount} of ${modules.length}`) : tr('Formation', 'Training')} icon="cap" tone="#FFE9D3"
+          <HeroCard top={modules.length ? tr(`${doneCount} sur ${modules.length}`, `${doneCount} of ${modules.length}`) : tr('Formation', 'Training')} icon="cap" tone="#FFD3A6"
             title={todo ? (lang === 'en' && todo.titre_en ? todo.titre_en : todo.titre) : modules.length ? tr('Parcours terminé', 'Training complete') : tr('Se former', 'Training')}
             text={todo ? tr('Le prochain module de votre parcours.', 'The next module on your path.') : tr('Retrouvez vos modules et vos badges.', 'Find your modules and badges.')}
             href={todo ? `/formation/modules/${todo.slug || todo.id}` : '/formation'} action={todo ? (doneCount ? tr('Continuer', 'Continue') : tr('Commencer', 'Start')) : tr('Voir', 'View')} />

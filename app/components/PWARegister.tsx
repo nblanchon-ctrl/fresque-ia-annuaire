@@ -52,11 +52,11 @@ export function PWAInstallBanner() {
       <img src="/icons/icon-72.png" alt="Fresque IA" width={44} height={44} style={{ borderRadius: 10 }}/>
       <div style={{ flex: 1 }}>
         <div style={{ fontWeight: 700, fontSize: 14, color: '#17181A' }}>Installer l'application</div>
-        <div style={{ fontSize: 12, color: '#888' }}>Accès rapide depuis votre écran d'accueil</div>
+        <div style={{ fontSize: 12, color: '#666A70' }}>Accès rapide depuis votre écran d'accueil</div>
       </div>
       <div style={{ display: 'flex', gap: 8 }}>
-        <button onClick={() => setShow(false)} style={{ padding: '8px 12px', border: '1px solid #E5E5E5', borderRadius: 8, background: 'white', color: '#888', fontSize: 12, cursor: 'pointer' }}>Plus tard</button>
-        <button onClick={install} style={{ padding: '8px 14px', border: 'none', borderRadius: 8, background: '#17181A', color: 'white', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}>Installer</button>
+        <button onClick={() => setShow(false)} style={{ padding: '8px 12px', border: '1px solid #E5E5E5', borderRadius: 8, background: 'white', color: '#666A70', fontSize: 12, cursor: 'pointer' }}>Plus tard</button>
+        <button onClick={install} style={{ padding: '8px 14px', border: 'none', borderRadius: 8, background: '#CC4C00', color: 'white', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}>Installer</button>
       </div>
     </div>
   )

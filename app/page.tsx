@@ -43,7 +43,7 @@ export default function HomePage() {
     <div className="login">
       <div className="login-art" aria-hidden="true">
         <svg viewBox="0 0 800 900" preserveAspectRatio="none">
-          <path d="M-20 160C220 60 260 420 420 420S560 120 760 250 620 760 380 640 60 620 -20 800" fill="none" stroke="#17181A" strokeWidth="10" strokeLinecap="round" />
+          <path d="M-20 160C220 60 260 420 420 420S560 120 760 250 620 760 380 640 60 620 -20 800" fill="none" stroke="#FFFFFF" strokeWidth="10" strokeLinecap="round" />
         </svg>
         {CARDS.map(c => (
           <div key={c.fr} className={c.ink ? 'login-card ink' : 'login-card'} style={{ left: `${c.x}%`, top: `${c.y}%`, transform: `rotate(${c.r}deg)` }}>
@@ -70,7 +70,7 @@ export default function HomePage() {
             <label className="form-label" htmlFor="password">{t('auth.password')}</label>
             <input id="password" className="form-input" type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" />
           </div>
-          <button className="btn btn-ink" type="submit" disabled={loading}>{loading ? '…' : t('auth.submitLogin')}</button>
+          <button className="btn btn-primary" type="submit" disabled={loading}>{loading ? '…' : t('auth.submitLogin')}</button>
           <p style={{ color: 'var(--text2)' }}>{lang === 'en' ? 'Trouble logging in?' : 'Un problème pour entrer ?'}{' '}
             <a className="link" href="mailto:n.blanchon@galancesconseil.fr?subject=Probl%C3%A8me%20de%20connexion%20%E2%80%94%20Espace%20Fresque%20de%20l%27IA&body=Bonjour%2C%0A%0AJe%20n%27arrive%20pas%20%C3%A0%20me%20connecter%20%C3%A0%20mon%20espace%20animateur.%0A%0AMon%20email%20%3A%20%0A%0AMerci%20de%20votre%20aide.">{lang === 'en' ? 'Contact the admin' : 'Contacter l’admin'}</a>
           </p>

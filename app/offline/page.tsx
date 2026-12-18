@@ -12,7 +12,7 @@ export default function OfflinePage() {
           .icon { font-size: 56px; margin-bottom: 16px; }
           h1 { font-size: 22px; font-weight: 800; color: #17181A; margin-bottom: 10px; }
           p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 24px; }
-          a { display: block; padding: 14px; background: #17181A; color: white; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; }
+          a { display: block; padding: 14px; background: #CC4C00; color: white; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; }
         `}</style>
       </head>
       <body>

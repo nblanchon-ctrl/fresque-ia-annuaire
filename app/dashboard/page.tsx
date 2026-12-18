@@ -236,7 +236,7 @@ export default function DashboardPage() {
               }}>
                 {c}
                 <button type="button" onClick={() => removeCompetence(c)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#17181A', fontSize: '14px', lineHeight: 1, padding: 0 }}>×</button>
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#9A4700', fontSize: '14px', lineHeight: 1, padding: 0 }}>×</button>
               </span>
             ))}
           </div>

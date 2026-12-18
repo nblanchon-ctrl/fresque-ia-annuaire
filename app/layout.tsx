@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* PWA */}
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#17181A" />
+        <meta name="theme-color" content="#CC4C00" />
 
         {/* iOS Safari */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* Android / Windows */}
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="msapplication-TileColor" content="#17181A" />
+        <meta name="msapplication-TileColor" content="#CC4C00" />
         <meta name="msapplication-TileImage" content="/icons/icon-144.png" />
 
         {/* Favicon */}

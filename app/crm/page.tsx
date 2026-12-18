@@ -143,7 +143,7 @@ export default function CRMPage() {
       &&(!filterSecteur||(c.secteur||'').includes(filterSecteur))
   })
 
-  if(loading) return <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:'100vh',color:'#888'}}>Chargement…</div>
+  if(loading) return <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:'100vh',color:'#666A70'}}>Chargement…</div>
 
   return (
     <div className="crm-responsive-root" style={{minHeight:'100vh',background:'#F7F7F7'}}>
@@ -225,7 +225,7 @@ export default function CRMPage() {
           <div style={{background:'white',borderRadius:20,width:'100%',maxWidth:480,maxHeight:'92vh',overflowY:'auto',animation:'popIn .25s ease'}}>
             <div style={{padding:'18px 20px 0',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
               <h2 style={{fontSize:17,fontWeight:900,margin:0}}>{t2('Nouveau client','New client')}</h2>
-              <button onClick={()=>setShowModal(false)} style={{background:'none',border:'none',fontSize:22,cursor:'pointer',color:'#888'}}>✕</button>
+              <button onClick={()=>setShowModal(false)} style={{background:'none',border:'none',fontSize:22,cursor:'pointer',color:'#666A70'}}>✕</button>
             </div>
             <div style={{padding:20,display:'flex',flexDirection:'column',gap:13}}>
               {/* Logo */}
@@ -234,7 +234,7 @@ export default function CRMPage() {
                   {logoPreview?<img src={logoPreview} style={{width:'100%',height:'100%',objectFit:'contain',padding:4}}/>:<span style={{fontSize:26}}>🏢</span>}
                 </div>
                 <div>
-                  <div style={{fontSize:13,fontWeight:600,marginBottom:4}}>{t2('Logo','Logo')}<span style={{fontWeight:400,color:'#888'}}>{t2('(optionnel)','(optional)')}</span></div>
+                  <div style={{fontSize:13,fontWeight:600,marginBottom:4}}>{t2('Logo','Logo')}<span style={{fontWeight:400,color:'#666A70'}}>{t2('(optionnel)','(optional)')}</span></div>
                   <button onClick={()=>fileRef.current?.click()} style={{padding:'6px 14px',borderRadius:8,border:'1.5px solid #E5E5E5',background:'white',fontSize:12,cursor:'pointer'}}>
                     {logoFile?'✓ '+logoFile.name.slice(0,18)+'…':t2('Choisir une image','Choose an image')}
                   </button>
@@ -287,17 +287,17 @@ export default function CRMPage() {
                 </div>
               )}
               <div>
-                <label style={{fontSize:13,fontWeight:600,display:'block',marginBottom:4}}>Tags <span style={{fontWeight:400,color:'#888'}}>{t2('(séparés par des virgules)','(comma-separated)')}</span></label>
+                <label style={{fontSize:13,fontWeight:600,display:'block',marginBottom:4}}>Tags <span style={{fontWeight:400,color:'#666A70'}}>{t2('(séparés par des virgules)','(comma-separated)')}</span></label>
                 <input value={form.tags} onChange={e=>setForm({...form,tags:e.target.value})} placeholder={t2('Ex : innovation, RH, durabilité…','E.g. innovation, HR, sustainability…')}
                   style={{width:'100%',padding:'10px 12px',borderRadius:10,border:'1.5px solid #E5E5E5',fontSize:13,boxSizing:'border-box',outline:'none'}}/>
               </div>
               <div>
-                <label style={{fontSize:13,fontWeight:600,display:'block',marginBottom:4}}>{t2('Note initiale','Initial note')}<span style={{fontWeight:400,color:'#888'}}>{t2('(visible par tous)','(visible to all)')}</span></label>
+                <label style={{fontSize:13,fontWeight:600,display:'block',marginBottom:4}}>{t2('Note initiale','Initial note')}<span style={{fontWeight:400,color:'#666A70'}}>{t2('(visible par tous)','(visible to all)')}</span></label>
                 <textarea value={form.notes} onChange={e=>setForm({...form,notes:e.target.value})} placeholder={t2('Contexte, historique, prochain contact…','Context, history, next contact…')} rows={3}
                   style={{width:'100%',padding:'10px 12px',borderRadius:10,border:'1.5px solid #E5E5E5',fontSize:13,boxSizing:'border-box',resize:'vertical',fontFamily:'inherit',outline:'none'}}/>
               </div>
               <div>
-                <label style={{fontSize:13,fontWeight:600,display:'block',marginBottom:5}}>{t2('Référent','Contact person')}<span style={{fontWeight:400,color:'#888'}}>{t2('(par défaut : vous)','(default: you)')}</span></label>
+                <label style={{fontSize:13,fontWeight:600,display:'block',marginBottom:5}}>{t2('Référent','Contact person')}<span style={{fontWeight:400,color:'#666A70'}}>{t2('(par défaut : vous)','(default: you)')}</span></label>
                 <select value={referentId} onChange={e=>setReferentId(e.target.value)}
                   style={{width:'100%',padding:'10px 12px',borderRadius:10,border:'1.5px solid #E5E5E5',fontSize:13,boxSizing:'border-box'}}>
                   <option value="">Moi — {me?.nom}</option>
@@ -307,7 +307,7 @@ export default function CRMPage() {
                 </select>
               </div>
               <button onClick={handleCreate} disabled={!form.name.trim()||saving}
-                style={{padding:'14px',borderRadius:14,background:form.name.trim()?'#17181A':'#E5E5E5',color:form.name.trim()?'white':'#888',border:'none',fontWeight:800,fontSize:15,cursor:form.name.trim()?'pointer':'default'}}>
+                style={{padding:'14px',borderRadius:14,background:form.name.trim()?'#CC4C00':'#E5E5E5',color:form.name.trim()?'white':'#666A70',border:'none',fontWeight:800,fontSize:15,cursor:form.name.trim()?'pointer':'default'}}>
                 {saving?t2('Enregistrement…','Saving…'):t2('Créer le client','Create client')}
               </button>
             </div>

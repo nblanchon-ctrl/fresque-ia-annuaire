@@ -88,15 +88,15 @@ export default function HelpTour() {
   if (isPublic || !userId) return null
   const current = steps[step]
   return <>
-    <button id="fresque-help-button" onClick={()=>setPanel(panel==='closed'?'menu':'closed')} style={{position:'fixed',bottom:20,right:20,zIndex:11000,background:'#17181A',color:'#fff',border:0,borderRadius:30,padding:'12px 17px',boxShadow:'0 5px 22px #2223',cursor:'pointer',fontWeight:700,fontSize:13}}>❔ Besoin d’aide ?</button>
+    <button id="fresque-help-button" onClick={()=>setPanel(panel==='closed'?'menu':'closed')} style={{position:'fixed',bottom:20,right:20,zIndex:11000,background:'#CC4C00',color:'#fff',border:0,borderRadius:30,padding:'12px 17px',boxShadow:'0 5px 22px #2223',cursor:'pointer',fontWeight:700,fontSize:13}}>❔ Besoin d’aide ?</button>
     {panel !== 'closed' && <div style={{position:'fixed',inset:0,zIndex:10990,background:panel==='tour'?'rgba(10,18,38,.57)':'rgba(10,18,38,.28)'}} onClick={()=>setPanel('closed')} />}
     {panel==='tour' && highlight && highlight.width>0 && <div aria-hidden="true" style={{position:'fixed',left:Math.max(0,highlight.left-6),top:Math.max(0,highlight.top-6),width:highlight.width+12,height:highlight.height+12,border:'3px solid #FF8002',borderRadius:12,boxShadow:'0 0 0 5px #fff9',pointerEvents:'none',zIndex:10995}} />}
     {panel==='tour' && <div role="dialog" aria-modal="true" aria-label="Visite guidée" style={{position:'fixed',zIndex:11001,left:'50%',top:'50%',transform:'translate(-50%,-50%)',width:'min(440px,calc(100vw - 32px))',background:'white',borderRadius:18,padding:24,boxShadow:'0 18px 65px #0004',color:'#20223A'}}>
       <div style={{fontSize:12,color:'#5B5F66',fontWeight:700,marginBottom:12}}>VISITE GUIDÉE · {step+1} / {steps.length}</div>
       <h2 style={{fontSize:21,margin:'0 0 12px'}}>{current.title}</h2>
       <p style={{fontSize:14,lineHeight:1.65,color:'#4C5164'}}>{current.body}</p>
-      {pathname!==current.href && <a href={current.href} target={current.href.startsWith('http') ? '_blank' : undefined} rel={current.href.startsWith('http') ? 'noopener noreferrer' : undefined} onClick={()=>{if(userId) sessionStorage.setItem(`fresque-tour-step-${userId}`,String(step))}} style={{display:'inline-block',fontSize:13,color:'#17181A',fontWeight:700,marginBottom:12}}>Ouvrir cette rubrique ↗</a>}
-      <div style={{height:5,background:'#E1E3E6',borderRadius:6,overflow:'hidden',margin:'14px 0'}}><div style={{width:`${(step+1)/steps.length*100}%`,height:'100%',background:'#17181A'}} /></div>
+      {pathname!==current.href && <a href={current.href} target={current.href.startsWith('http') ? '_blank' : undefined} rel={current.href.startsWith('http') ? 'noopener noreferrer' : undefined} onClick={()=>{if(userId) sessionStorage.setItem(`fresque-tour-step-${userId}`,String(step))}} style={{display:'inline-block',fontSize:13,color:'#9A4700',fontWeight:700,marginBottom:12}}>Ouvrir cette rubrique ↗</a>}
+      <div style={{height:5,background:'#E1E3E6',borderRadius:6,overflow:'hidden',margin:'14px 0'}}><div style={{width:`${(step+1)/steps.length*100}%`,height:'100%',background:'#CC4C00'}} /></div>
       <div style={{display:'flex',gap:8,alignItems:'center',justifyContent:'space-between',flexWrap:'wrap'}}><button onClick={finish} style={plain}>Passer la visite</button><div style={{display:'flex',gap:8}}><button onClick={()=>move(step-1)} disabled={step===0} style={plain}>Précédent</button><button onClick={()=>move(step+1)} style={primary}>{step===steps.length-1?'Terminer':'Suivant →'}</button></div></div>
     </div>}
     {(panel==='menu'||panel==='faq') && <div role="dialog" aria-label="Centre d’aide" style={{position:'fixed',zIndex:11001,bottom:78,right:16,width:'min(440px,calc(100vw - 32px))',maxHeight:'min(650px,calc(100vh - 110px))',overflowY:'auto',background:'white',borderRadius:18,padding:22,boxShadow:'0 18px 65px #0003',color:'#20223A'}}>
@@ -105,5 +105,5 @@ export default function HelpTour() {
     </div>}
   </>
 }
-const plain: React.CSSProperties = {background:'transparent',border:0,cursor:'pointer',color:'#17181A',fontWeight:600,fontSize:13,padding:'8px 5px'}
-const primary: React.CSSProperties = {background:'#17181A',border:0,borderRadius:9,cursor:'pointer',color:'white',fontWeight:700,fontSize:13,padding:'10px 15px'}
+const plain: React.CSSProperties = {background:'transparent',border:0,cursor:'pointer',color:'#9A4700',fontWeight:600,fontSize:13,padding:'8px 5px'}
+const primary: React.CSSProperties = {background:'#CC4C00',border:0,borderRadius:9,cursor:'pointer',color:'white',fontWeight:700,fontSize:13,padding:'10px 15px'}

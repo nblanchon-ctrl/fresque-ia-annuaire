@@ -35,7 +35,7 @@ export default function ResetPasswordPage() {
       <div className="auth-wrap">
         <div className="auth-card card">
           <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
-            <div style={{ width: 48, height: 48, borderRadius: '50%', background: '#E1F5EE', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', fontSize: 22 }}>✓</div>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: '#E1F5EE',color:'#085041', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', fontSize: 22 }}>✓</div>
             <h1 style={{ fontSize: 20 }}>{t('reset.successTitle')}</h1>
           </div>
           <p style={{ color: 'var(--text2)', fontSize: 14, textAlign: 'center', marginBottom: '1.25rem' }}>

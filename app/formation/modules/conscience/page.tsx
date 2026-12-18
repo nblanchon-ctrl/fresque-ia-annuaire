@@ -28,7 +28,7 @@ const QUIZ_EN: QuizItem[] = [
 type Celebration = { atStep: number; icon: string; title: string; sub: string; color: string; bg: string }
 
 const PHASE_CELEBRATIONS: Celebration[] = [
-  { atStep: 4, icon: "🚗", title: "Experience vecue !", sub: "Tu as experimente la dissociation action/conscience. Place aux concepts.", color: "#17181A", bg: "#FFE9D3" },
+  { atStep: 4, icon: "🚗", title: "Experience vecue !", sub: "Tu as experimente la dissociation action/conscience. Place aux concepts.", color: "#9A4700", bg: "#FFE9D3" },
   { atStep: 8, icon: "🌍", title: "Trois dimensions !", sub: "Environnement, soi, morale : tu sais les distinguer sans les confondre.", color: "#0C447C", bg: "#E6F1FB" },
   { atStep: 12, icon: "🔬", title: "Reperes scientifiques !", sub: "Dehaene, Damasio, Chalmers : tu connais les trois grandes questions.", color: "#2B7400", bg: "#D7FFB8" },
   { atStep: 16, icon: "💡", title: "Sous-module termine !", sub: "Tu es pret a animer ce debat. Le quiz t'attend !", color: "#633806", bg: "#FAEEDA" },
@@ -62,7 +62,7 @@ function CelebrationModal({ data, onContinue, lang }: { data: Celebration; onCon
           <div style={{ display: 'inline-block', background: data.bg, color: data.color, fontSize: 11, fontWeight: 800, padding: '4px 16px', borderRadius: 20, marginBottom: 14, letterSpacing: 1, textTransform: 'uppercase' as const }}>Phase complete !</div>
           <h2 style={{ fontSize: 22, fontWeight: 900, color: '#17181A', marginBottom: 10, lineHeight: 1.3 }}>{data.title}</h2>
           <p style={{ fontSize: 14, color: '#666', lineHeight: 1.65, marginBottom: 28 }}>{data.sub}</p>
-          <button onClick={onContinue} style={{ width: '100%', padding: '16px', borderRadius: 16, background: '#58CC02', color: 'white', border: 'none', fontWeight: 800, fontSize: 16, cursor: 'pointer', boxShadow: '0 4px 0 #3D8A00' }}>
+          <button onClick={onContinue} style={{ width: '100%', padding: '16px', borderRadius: 16, background: '#CC4C00', color: 'white', border: 'none', fontWeight: 800, fontSize: 16, cursor: 'pointer', boxShadow: '0 4px 0 #8F3500' }}>
             {lang === 'en' ? 'Continue' : 'Continuer'} &rarr;
           </button>
         </div>
@@ -78,7 +78,7 @@ function ProgressBar({ step, phase, quizLength }: { step: number; phase: number;
     <div style={{ padding: '10px 16px', background: 'var(--bg)', borderBottom: '0.5px solid var(--border)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
         <div style={{ flex: 1, height: 6, background: 'var(--bg2)', borderRadius: 3, overflow: 'hidden' }}>
-          <div style={{ width: pct + '%', height: '100%', background: 'linear-gradient(90deg, #58CC02, #89E219)', borderRadius: 3, transition: 'width .4s' }}/>
+          <div style={{ width: pct + '%', height: '100%', background: 'linear-gradient(90deg, #FF8002, #FFB066)', borderRadius: 3, transition: 'width .4s' }}/>
         </div>
         <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)', minWidth: 30 }}>{pct}%</span>
       </div>
@@ -101,7 +101,7 @@ function FeedbackBar({ correct, expl, onNext, last, lang }: { correct: boolean; 
           {correct ? 'Correct ✓' : (lang === 'en' ? 'Not quite ✗' : 'Pas tout a fait ✗')}
         </div>
         <p style={{ fontSize: 13, color: correct ? '#2B7400' : '#990000', lineHeight: 1.6, marginBottom: 12 }}>{expl}</p>
-        <button onClick={onNext} style={{ width: '100%', padding: '14px', borderRadius: 14, border: 'none', background: correct ? '#58CC02' : '#FF4B4B', color: 'white', fontWeight: 800, fontSize: 15, cursor: 'pointer', boxShadow: correct ? '0 4px 0 #3D8A00' : '0 4px 0 #CC0000' }}>
+        <button onClick={onNext} style={{ width: '100%', padding: '14px', borderRadius: 14, border: 'none', background: correct ? '#2F7D00' : '#D92D20', color: 'white', fontWeight: 800, fontSize: 15, cursor: 'pointer', boxShadow: correct ? '0 4px 0 #1F5500' : '0 4px 0 #CC0000' }}>
           {last ? (lang === 'en' ? 'See results' : 'Voir les resultats') : (lang === 'en' ? 'Continue' : 'Continuer')} &rarr;
         </button>
       </div>
@@ -119,8 +119,8 @@ function Wrap({ children, onNext, onPrev, canNext, nextLabel }: {
       {(onNext || onPrev) && (
         <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, padding: '12px 16px 22px', background: 'white', borderTop: '1px solid #E5E5E5', zIndex: 10 }}>
           <div style={{ maxWidth: 700, margin: '0 auto', display: 'flex', gap: 10 }}>
-            {onPrev && <button onClick={onPrev} style={{ padding: '15px 18px', borderRadius: 16, border: '2px solid #E5E5E5', background: 'white', color: '#888', fontWeight: 700, fontSize: 18, cursor: 'pointer', flexShrink: 0 }}>&larr;</button>}
-            {onNext && <button onClick={onNext} disabled={!enabled} style={{ flex: 1, padding: '15px', borderRadius: 16, border: 'none', background: enabled ? '#58CC02' : '#E5E5E5', color: enabled ? 'white' : '#AFAFAF', fontWeight: 800, fontSize: 15, cursor: enabled ? 'pointer' : 'default', boxShadow: enabled ? '0 4px 0 #3D8A00' : 'none' }}>{nextLabel || 'Continuer'}</button>}
+            {onPrev && <button onClick={onPrev} style={{ padding: '15px 18px', borderRadius: 16, border: '2px solid #E5E5E5', background: 'white', color: '#666A70', fontWeight: 700, fontSize: 18, cursor: 'pointer', flexShrink: 0 }}>&larr;</button>}
+            {onNext && <button onClick={onNext} disabled={!enabled} style={{ flex: 1, padding: '15px', borderRadius: 16, border: 'none', background: enabled ? '#CC4C00' : '#E5E5E5', color: enabled ? 'white' : '#AFAFAF', fontWeight: 800, fontSize: 15, cursor: enabled ? 'pointer' : 'default', boxShadow: enabled ? '0 4px 0 #8F3500' : 'none' }}>{nextLabel || 'Continuer'}</button>}
           </div>
         </div>
       )}
@@ -130,8 +130,8 @@ function Wrap({ children, onNext, onPrev, canNext, nextLabel }: {
 
 function ABox({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ background: '#F0F0FF', borderRadius: 14, padding: '14px 16px', border: '2px solid #17181A', marginBottom: 14 }}>
-      <div style={{ fontWeight: 800, fontSize: 13, color: '#17181A', marginBottom: 8 }}>🎤 Dans la Fresque</div>
+    <div style={{ background: '#FFF1E3', borderRadius: 14, padding: '14px 16px', border: '2px solid #FF8002', marginBottom: 14 }}>
+      <div style={{ fontWeight: 800, fontSize: 13, color: '#9A4700', marginBottom: 8 }}>🎤 Dans la Fresque</div>
       <div style={{ fontSize: 13, color: '#8A4200', lineHeight: 1.65 }}>{children}</div>
     </div>
   )
@@ -140,7 +140,7 @@ function ABox({ children }: { children: React.ReactNode }) {
 function KBox({ children }: { children: React.ReactNode }) {
   return (
     <div style={{ background: '#E8FBF2', borderRadius: 14, padding: '14px 16px', border: '2px solid #00A85E', marginBottom: 14 }}>
-      <div style={{ fontWeight: 800, fontSize: 13, color: '#00A85E', marginBottom: 8 }}>🧠 A comprendre</div>
+      <div style={{ fontWeight: 800, fontSize: 13, color: '#00704A', marginBottom: 8 }}>🧠 A comprendre</div>
       <div style={{ fontSize: 13, color: '#085041', lineHeight: 1.65 }}>{children}</div>
     </div>
   )
@@ -148,7 +148,7 @@ function KBox({ children }: { children: React.ReactNode }) {
 
 function WBox({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ background: '#FFF9E6', borderRadius: 14, padding: '14px 16px', border: '2px solid #FFC800', marginBottom: 14 }}>
+    <div style={{ background: '#FFF9E6',color:'#6B4700', borderRadius: 14, padding: '14px 16px', border: '2px solid #FFC800', marginBottom: 14 }}>
       <div style={{ fontWeight: 800, fontSize: 13, color: '#8B5E00', marginBottom: 8 }}>⚠️ Point de vigilance</div>
       <div style={{ fontSize: 13, color: '#8B5E00', lineHeight: 1.65 }}>{children}</div>
     </div>
@@ -225,7 +225,7 @@ export default function ModulePage() {
   const header = (
     <div style={{ position: 'sticky', top: 0, zIndex: 20 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 16px', background: 'white', borderBottom: '0.5px solid var(--border)' }}>
-        <a href="/formation/modules" style={{ fontSize: 16, color: '#AFAFAF', fontWeight: 700, textDecoration: 'none' }}>&#x2715;</a>
+        <a href="/formation/modules" style={{ fontSize: 16, color: '#5F646B', fontWeight: 700, textDecoration: 'none' }}>&#x2715;</a>
         <span style={{ fontSize: 12, fontWeight: 500, color: '#555', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t('Conscience','Consciousness')}</span>
         <LanguageSwitch />
       </div>
@@ -243,7 +243,7 @@ export default function ModulePage() {
         {celebration && <CelebrationModal data={celebration} onContinue={closeCel} lang={lang} />}
         {header}
         <div style={{ padding: '20px 16px 120px', maxWidth: 700, margin: '0 auto' }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: '#17181A', marginBottom: 12 }}>{t('Question','Question')} {qIdx + 1} / {activeQuiz.length} &middot; Score {score}</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: '#9A4700', marginBottom: 12 }}>{t('Question','Question')} {qIdx + 1} / {activeQuiz.length} &middot; Score {score}</div>
           <h3 style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.5, marginBottom: 20 }}>{q.q}</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {q.opts.map((opt, i) => {
@@ -252,8 +252,8 @@ export default function ModulePage() {
               const shown = ua !== null
               return (
                 <button key={i} onClick={() => pickAnswer(i)} disabled={shown} style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '16px 18px', borderRadius: 14, border: '2.5px solid ' + (!shown ? '#E5E5E5' : cor ? '#58CC02' : sel ? '#FF4B4B' : '#E5E5E5'), background: !shown ? 'white' : cor ? '#D7FFB8' : sel ? '#FFDFE0' : 'white', cursor: shown ? 'default' : 'pointer', textAlign: 'left', width: '100%' }}>
-                  <span style={{ minWidth: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 13, flexShrink: 0, background: !shown ? '#F0F0F0' : cor ? '#58CC02' : sel ? '#FF4B4B' : '#F0F0F0', color: !shown ? '#888' : (cor || sel) ? 'white' : '#888' }}>{!shown ? labs[i] : cor ? '✓' : sel ? '✗' : labs[i]}</span>
-                  <span style={{ fontSize: 15, lineHeight: 1.5, color: '#17181A', fontWeight: 500 }}>{opt}</span>
+                  <span style={{ minWidth: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 13, flexShrink: 0, background: !shown ? '#F0F0F0' : cor ? '#2F7D00' : sel ? '#D92D20' : '#F0F0F0', color: !shown ? '#5B5F66' : (cor || sel) ? 'white' : '#666A70' }}>{!shown ? labs[i] : cor ? '✓' : sel ? '✗' : labs[i]}</span>
+                  <span style={{ fontSize: 15, lineHeight: 1.5, color: !shown ? '#17181A' : cor ? '#2B7400' : sel ? '#990000' : '#17181A', fontWeight: 500 }}>{opt}</span>
                 </button>
               )
             })}
@@ -275,26 +275,26 @@ export default function ModulePage() {
           <div style={{ textAlign: 'center', marginBottom: 24 }}>
             <div style={{ fontSize: 52, marginBottom: 12 }}>{pct === 100 ? '💡' : pct >= 80 ? '🎯' : '💪'}</div>
             {pct === 100 && <div style={{ display: 'inline-block', background: '#E6F1FB', color: '#0C447C', fontSize: 11, fontWeight: 700, padding: '4px 14px', borderRadius: 20, marginBottom: 8 }}>{t('SOUS-MODULE VALIDE','SUB-MODULE COMPLETE')}</div>}
-            <div style={{ fontSize: 32, fontWeight: 900, color: '#17181A', marginBottom: 8 }}>{total} / {activeQuiz.length}</div>
+            <div style={{ fontSize: 32, fontWeight: 900, color: '#9A4700', marginBottom: 8 }}>{total} / {activeQuiz.length}</div>
             <p style={{ fontSize: 14, color: '#555', lineHeight: 1.6 }}>{pct === 100 ? t('Parfait ! Tu maitrises ce sous-module.','Perfect! You have mastered this sub-module.') : pct >= 80 ? t('Beau parcours !','Great work!') : t('Continue a apprendre !','Keep learning!')}</p>
           </div>
           {wrongs.length > 0 && (
             <div style={{ marginBottom: 20 }}>
               <div style={{ fontSize: 13, fontWeight: 600, color: '#555', marginBottom: 10 }}>{t('Questions manquees :','Missed questions:')}</div>
               {wrongs.map(i => (
-                <div key={i} style={{ padding: 12, background: '#FAECE7', borderRadius: 10, marginBottom: 8, fontSize: 13 }}>
+                <div key={i} style={{ padding: 12, background: '#FAECE7',color:'#7A2E14', borderRadius: 10, marginBottom: 8, fontSize: 13 }}>
                   <div style={{ fontWeight: 600, marginBottom: 4 }}>Q{i+1}. {activeQuiz[i].q.substring(0, 70)}...</div>
                   <div style={{ color: '#085041' }}>{t('Bonne reponse :','Correct:')} {activeQuiz[i].opts[activeQuiz[i].correct]}</div>
                 </div>
               ))}
             </div>
           )}
-          <div style={{ background: '#17181A', borderRadius: 14, padding: '16px 18px', textAlign: 'center', marginBottom: 16 }}>
+          <div style={{ background: '#CC4C00', borderRadius: 14, padding: '16px 18px', textAlign: 'center', marginBottom: 16 }}>
             <div style={{ fontWeight: 800, fontSize: 14, color: 'white' }}>{t("Quand une IA recommande, selectionne ou agit... prend-elle reellement une decision ?","When an AI recommends, selects or acts... does it really make a decision?")}</div>
             <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', marginTop: 6 }}>{t('A suivre : Prise de decision','Coming next: Decision-making')}</div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <button onClick={restart} style={{ width: '100%', padding: '15px', borderRadius: 16, border: 'none', background: '#58CC02', color: 'white', fontWeight: 800, fontSize: 15, cursor: 'pointer', boxShadow: '0 4px 0 #3D8A00' }}>{t('Refaire le quiz','Retake quiz')}</button>
+            <button onClick={restart} style={{ width: '100%', padding: '15px', borderRadius: 16, border: 'none', background: '#CC4C00', color: 'white', fontWeight: 800, fontSize: 15, cursor: 'pointer', boxShadow: '0 4px 0 #8F3500' }}>{t('Refaire le quiz','Retake quiz')}</button>
             <button onClick={() => { window.location.href = '/formation/modules' }} style={{ width: '100%', padding: '15px', borderRadius: 16, border: '2px solid #E5E5E5', background: 'white', color: '#555', fontWeight: 700, fontSize: 14, cursor: 'pointer' }}>{t('Retour aux modules','Back to modules')}</button>
           </div>
         </div>
@@ -314,7 +314,7 @@ export default function ModulePage() {
           <div style={{ textAlign: 'center', padding: '16px 0 8px' }}>
             <div style={{ fontSize: 48, marginBottom: 12 }}>💡</div>
             <div style={{ display: 'inline-block', background: '#E1F5EE', color: '#085041', fontSize: 11, fontWeight: 700, padding: '4px 14px', borderRadius: 20, marginBottom: 16, letterSpacing: 1 }}>✓ {t('Module Intelligence complete','Intelligence module complete')}</div>
-            <div style={{ background: '#17181A', borderRadius: 16, padding: '20px 24px', marginBottom: 20, textAlign: 'center' }}>
+            <div style={{ background: '#CC4C00', borderRadius: 16, padding: '20px 24px', marginBottom: 20, textAlign: 'center' }}>
               <div style={{ fontWeight: 900, fontSize: 28, color: 'white', letterSpacing: 2 }}>
                 {t('INTELLIGENCE','INTELLIGENCE')} &ne; {t('CONSCIENCE','CONSCIOUSNESS')}
               </div>
@@ -324,11 +324,11 @@ export default function ModulePage() {
               <div style={{ padding: '12px 16px', background: '#E6F1FB', borderRadius: 12, fontSize: 14, fontWeight: 600, color: '#0C447C', textAlign: 'center' }}>
                 {t('Calculer','Computing')} &ne; {t('ressentir','feeling')}
               </div>
-              <div style={{ padding: '12px 16px', background: '#FFE9D3', borderRadius: 12, fontSize: 14, fontWeight: 600, color: '#17181A', textAlign: 'center' }}>
+              <div style={{ padding: '12px 16px', background: '#FFE9D3', borderRadius: 12, fontSize: 14, fontWeight: 600, color: '#9A4700', textAlign: 'center' }}>
                 {t("Traiter une information","Processing information")} &ne; {t("necessairement en avoir une experience subjective","necessarily having a subjective experience")}
               </div>
             </div>
-            <div style={{ background: '#17181A', borderRadius: 14, padding: '18px 20px' }}>
+            <div style={{ background: '#CC4C00', borderRadius: 14, padding: '18px 20px' }}>
               <div style={{ fontWeight: 900, fontSize: 18, color: 'white', lineHeight: 1.4 }}>
                 {t("Une IA pourrait-elle un jour etre consciente ?","Could an AI one day be conscious?")}
               </div>
@@ -339,7 +339,7 @@ export default function ModulePage() {
 
       {s === 1 && (
         <Wrap onNext={next} onPrev={prev} nextLabel={t('Continuer','Continue') + ' →'}>
-          <STag label={t('POURQUOI CE DEBAT ?','WHY THIS DEBATE?')} bg="#FFE9D3" color="#17181A" />
+          <STag label={t('POURQUOI CE DEBAT ?','WHY THIS DEBATE?')} bg="#FFE9D3" color="#9A4700" />
           <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 14 }}>{t("Pourquoi parler de conscience dans une Fresque de l'IA ?","Why talk about consciousness in an AI Fresque?")}</h2>
           <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65, marginBottom: 14 }}>{t("Une partie importante de nos representations de l'IA repose sur une possible confusion entre plusieurs notions distinctes :","Many of our representations of AI are based on a possible confusion between several distinct notions:")}</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 16 }}>
@@ -350,8 +350,8 @@ export default function ModulePage() {
               { a: t('conscience','consciousness'), b: t('volonte','will') },
             ].map((item, i) => (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 12px', background: i % 2 === 0 ? '#FFF8F1' : '#FFE9D3', borderRadius: 10 }}>
-                <span style={{ fontWeight: 700, fontSize: 13, color: '#17181A', flex: 1, textAlign: 'center' }}>{item.a}</span>
-                <span style={{ color: '#FFC48A', fontSize: 16 }}>&rarr;</span>
+                <span style={{ fontWeight: 700, fontSize: 13, color: '#9A4700', flex: 1, textAlign: 'center' }}>{item.a}</span>
+                <span style={{ color: '#9A4700', fontSize: 16 }}>&rarr;</span>
                 <span style={{ fontWeight: 700, fontSize: 13, color: '#8A4200', flex: 1, textAlign: 'center' }}>{item.b}</span>
               </div>
             ))}
@@ -359,7 +359,7 @@ export default function ModulePage() {
           <WBox>
             <p style={{ margin: 0 }}>{t("Si dans la Fresque un participant dit : 'l'IA a une intention, donc elle est consciente', c'est un glissement frequent et comprehensible. L'enjeu n'est pas de le corriger brutalement, mais de lui faire distinguer chaque etape : produire un comportement qui ressemble a une intention ne demontre pas, a lui seul, l'existence d'une experience consciente.",'If during a Fresque a participant says: "AI has an intention, therefore it is conscious", that is a frequent and understandable slip. The goal is not to correct it bluntly, but to help them distinguish each step: producing behaviour that resembles an intention does not alone demonstrate the existence of a conscious experience.')}</p>
           </WBox>
-          <div style={{ background: '#FF4B4B', borderRadius: 14, padding: '14px 18px', textAlign: 'center' }}>
+          <div style={{ background: '#D92D20', borderRadius: 14, padding: '14px 18px', textAlign: 'center' }}>
             <div style={{ fontWeight: 800, fontSize: 15, color: 'white' }}>⚠️ {t('ATTENTION AUX GLISSEMENTS','BEWARE OF SEMANTIC SLIPPAGE')}</div>
             <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.9)', margin: '8px 0 0', lineHeight: 1.55 }}>{t("Passer d'une phrase a la suivante necessite a chaque fois une demonstration supplementaire.",'Moving from one sentence to the next requires an additional demonstration each time.')}</p>
           </div>
@@ -387,24 +387,24 @@ export default function ModulePage() {
       {s === 3 && (
         <Wrap onNext={next} onPrev={prev} nextLabel={t('Continuer','Continue') + ' →'}>
           <div style={{ textAlign: 'center', padding: '8px 0' }}>
-            <p style={{ fontSize: 14, color: '#888', marginBottom: 14 }}>{t('Pendant le trajet...','During the journey...')}</p>
+            <p style={{ fontSize: 14, color: '#666A70', marginBottom: 14 }}>{t('Pendant le trajet...','During the journey...')}</p>
             <div style={{ background: 'white', borderRadius: 16, padding: '20px', border: '1.5px solid #E5E5E5', textAlign: 'left', marginBottom: 16 }}>
               <p style={{ fontSize: 15, color: '#444', lineHeight: 1.8, marginBottom: 12 }}>{t("Votre esprit part ailleurs.","Your mind wanders.")}</p>
               <p style={{ fontSize: 15, color: '#444', lineHeight: 1.8, marginBottom: 12 }}>{t("Demain soir, vous dinez chez les Durand.","Tomorrow evening, you are dining at the Durands'.")}</p>
               <p style={{ fontSize: 15, color: '#555', marginBottom: 12 }}>{t('Vous imaginez :','You imagine:')}</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
                 {['🍷 ' + t('ce que vous allez boire','what you will drink'), '🍽️ ' + t('ce que vous allez manger','what you will eat'), '💬 ' + t('les discussions','the conversations'), '😄 ' + t('la soiree','the evening')].map((item, i) => (
-                  <div key={i} style={{ padding: '8px 14px', background: '#FFF8F1', borderRadius: 10, fontSize: 14, color: '#17181A', fontWeight: 500 }}>{item}</div>
+                  <div key={i} style={{ padding: '8px 14px', background: '#FFF8F1', borderRadius: 10, fontSize: 14, color: '#9A4700', fontWeight: 500 }}>{item}</div>
                 ))}
               </div>
-              <div style={{ padding: '12px 16px', background: '#17181A', borderRadius: 12, textAlign: 'center' }}>
+              <div style={{ padding: '12px 16px', background: '#CC4C00', borderRadius: 12, textAlign: 'center' }}>
                 <p style={{ fontWeight: 700, fontSize: 15, color: 'white', margin: 0 }}>
                   {t("Pendant ce temps... vous continuez a conduire.","Meanwhile... you keep driving.")}
                 </p>
               </div>
             </div>
-            <p style={{ fontSize: 14, color: '#888' }}>{t("Vous arrivez chez vous. Votre conjoint vous demande :","You arrive home. Your partner asks:")}</p>
-            <div style={{ background: '#17181A', borderRadius: 14, padding: '16px 18px', marginTop: 12 }}>
+            <p style={{ fontSize: 14, color: '#666A70' }}>{t("Vous arrivez chez vous. Votre conjoint vous demande :","You arrive home. Your partner asks:")}</p>
+            <div style={{ background: '#CC4C00', borderRadius: 14, padding: '16px 18px', marginTop: 12 }}>
               <p style={{ fontSize: 16, color: 'white', fontStyle: 'italic', margin: 0 }}>&laquo; {t("Tu as vu les gros travaux sur l'avenue ?",'Did you see the big roadworks on the avenue?')} &raquo;</p>
             </div>
           </div>
@@ -414,14 +414,14 @@ export default function ModulePage() {
       {s === 4 && (
         <Wrap onNext={next} onPrev={prev} nextLabel={t('Phase suivante','Next phase') + ' →'}>
           <div style={{ textAlign: 'center', padding: '8px 0' }}>
-            <div style={{ background: '#17181A', borderRadius: 16, padding: '20px', marginBottom: 16 }}>
+            <div style={{ background: '#CC4C00', borderRadius: 16, padding: '20px', marginBottom: 16 }}>
               <p style={{ fontSize: 15, fontStyle: 'italic', color: 'rgba(255,255,255,0.8)', margin: '0 0 8px' }}>&laquo; {t("Tu as vu les gros travaux sur l'avenue ?",'Did you see the big roadworks on the avenue?')} &raquo;</p>
               <div style={{ fontWeight: 900, fontSize: 28, color: 'white' }}>
                 &laquo; {t('Quels travaux ?','What roadworks?')} &raquo;
               </div>
             </div>
             <p style={{ fontSize: 15, color: '#555', lineHeight: 1.7, marginBottom: 20 }}>{t("Pourtant... ils etaient bien la.","Yet... they were indeed there.")}</p>
-            <div style={{ background: '#17181A', borderRadius: 16, padding: '24px 20px', marginBottom: 20 }}>
+            <div style={{ background: '#CC4C00', borderRadius: 16, padding: '24px 20px', marginBottom: 20 }}>
               <div style={{ fontWeight: 900, fontSize: 22, color: 'white', lineHeight: 1.4 }}>
                 {t('Mais du coup... qui conduisait ?','But then... who was driving?')}
               </div>
@@ -444,14 +444,14 @@ export default function ModulePage() {
           <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65, marginBottom: 12 }}>{t('Nous pouvons notamment :','We can notably:')}</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 14 }}>
             {[t("Automatiser des gestes",'Automate gestures'), t("Traiter certaines informations sans experience consciente explicite",'Process certain information without explicit conscious experience'), t("Diriger notre attention sur une partie de notre environnement",'Direct our attention to part of our environment'), t("Realiser des actions routinieres tout en pensant a autre chose",'Perform routine actions while thinking of something else')].map((item, i) => (
-              <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '8px 12px', background: '#D7FFB8', borderRadius: 10 }}>
+              <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '8px 12px', background: '#D7FFB8',color:'#2B7400', borderRadius: 10 }}>
                 <span style={{ color: '#2B7400', fontWeight: 800, flexShrink: 0 }}>✓</span>
                 <span style={{ fontSize: 13, color: '#085041' }}>{item}</span>
               </div>
             ))}
           </div>
-          <div style={{ background: '#17181A', borderRadius: 14, padding: '14px 18px', textAlign: 'center', marginBottom: 12 }}>
-            <div style={{ fontWeight: 900, fontSize: 20, color: '#58CC02' }}>{t('Heureusement !','Fortunately!')}</div>
+          <div style={{ background: '#CC4C00', borderRadius: 14, padding: '14px 18px', textAlign: 'center', marginBottom: 12 }}>
+            <div style={{ fontWeight: 900, fontSize: 20, color: '#FFFFFF' }}>{t('Heureusement !','Fortunately!')}</div>
           </div>
           <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65 }}>{t("Imaginez devoir consciemment decider de la contraction de chaque muscle necessaire pour marcher, saisir un verre ou conduire...",'Imagine having to consciously decide on the contraction of every muscle needed to walk, grasp a glass or drive...')}</p>
           <KBox>
@@ -473,11 +473,11 @@ export default function ModulePage() {
             <div style={{ padding: '14px 16px' }}>
               <p style={{ fontSize: 13, color: '#444', lineHeight: 1.65, marginBottom: 8 }}>{t("Imaginons que vous ayez un accident precisement au moment ou vous pensiez aux Durand...",'Imagine you had an accident precisely when you were thinking about the Durands...')}</p>
               <div style={{ background: '#F8F8F8', borderRadius: 10, padding: '12px 14px', marginBottom: 8, fontStyle: 'italic' }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: '#888', marginBottom: 4 }}>{t('Devant le juge :','Before the judge:')}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: '#666A70', marginBottom: 4 }}>{t('Devant le juge :','Before the judge:')}</div>
                 <p style={{ fontSize: 13, color: '#555', margin: 0 }}>&laquo; {t("Desole, Monsieur le juge. A ce moment precis, j'etais mentalement chez les Durand.",'Sorry, Your Honour. At that precise moment I was mentally at the Durands.')} &raquo; 😇</p>
               </div>
               <p style={{ fontSize: 13, color: '#444', lineHeight: 1.65, marginBottom: 8 }}>{t("Cela ne suffit evidemment pas a supprimer votre responsabilite.",'That is obviously not enough to remove your responsibility.')}</p>
-              <p style={{ fontSize: 12, color: '#888', lineHeight: 1.55, margin: 0 }}>{t("En droit penal francais, ce n'est pas le simple fait de ne pas avoir porte consciemment attention a quelque chose qui supprime la responsabilite. Le droit s'interesse notamment a l'abolition ou l'alteration du discernement ou du controle des actes resultant d'un trouble psychique ou neuropsychique.",'In French criminal law, simply not paying conscious attention to something is not enough to remove responsibility. The law focuses notably on abolition or alteration of discernment or control of acts resulting from a psychiatric or neuropsychiatric disorder.')}</p>
+              <p style={{ fontSize: 12, color: '#666A70', lineHeight: 1.55, margin: 0 }}>{t("En droit penal francais, ce n'est pas le simple fait de ne pas avoir porte consciemment attention a quelque chose qui supprime la responsabilite. Le droit s'interesse notamment a l'abolition ou l'alteration du discernement ou du controle des actes resultant d'un trouble psychique ou neuropsychique.",'In French criminal law, simply not paying conscious attention to something is not enough to remove responsibility. The law focuses notably on abolition or alteration of discernment or control of acts resulting from a psychiatric or neuropsychiatric disorder.')}</p>
             </div>
           </div>
         </Wrap>
@@ -493,7 +493,7 @@ export default function ModulePage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {[
               { icon: '🌍', label: t('Environnement','Environment'), desc: t("Avoir acces consciemment a certains elements de ce qui nous entoure.",'Having conscious access to certain elements of our surroundings.'), bg: '#E6F1FB', color: '#0C447C' },
-              { icon: '👤', label: t('Soi','Self'), desc: t("Faire l'experience de soi comme sujet.",'Experiencing oneself as a subject.'), bg: '#FFE9D3', color: '#17181A' },
+              { icon: '👤', label: t('Soi','Self'), desc: t("Faire l'experience de soi comme sujet.",'Experiencing oneself as a subject.'), bg: '#FFE9D3', color: '#9A4700' },
               { icon: '⚖️', label: t('Morale','Moral'), desc: t("Evaluer ses actes relativement a des normes ou valeurs.",'Evaluating one\'s actions relative to norms or values.'), bg: '#D7FFB8', color: '#2B7400' },
             ].map((item, i) => (
               <div key={i} style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '14px 16px', background: item.bg, borderRadius: 14, border: '1.5px solid ' + item.color }}>
@@ -512,7 +512,7 @@ export default function ModulePage() {
         <Wrap onNext={next} onPrev={prev} nextLabel={t('Phase suivante','Next phase') + ' →'}>
           <STag label={t('3 DIMENSIONS','3 DIMENSIONS')} bg="#E6F1FB" color="#0C447C" />
           <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16 }}>{t("La grande question","The big question")}</h2>
-          <div style={{ background: '#17181A', borderRadius: 16, padding: '20px', marginBottom: 20, textAlign: 'center' }}>
+          <div style={{ background: '#CC4C00', borderRadius: 16, padding: '20px', marginBottom: 20, textAlign: 'center' }}>
             <div style={{ fontWeight: 900, fontSize: 20, color: 'white', lineHeight: 1.4 }}>{t("Une IA pourra-t-elle un jour etre consciente ?","Could an AI one day be conscious?")}</div>
           </div>
           {grandQAns < 0 ? (
@@ -523,8 +523,8 @@ export default function ModulePage() {
             </div>
           ) : (
             <div style={{ animation: 'appear .3s ease' }}>
-              <div style={{ background: '#FFE9D3', borderRadius: 12, padding: '14px 16px', marginBottom: 14 }}>
-                <p style={{ fontSize: 14, fontStyle: 'italic', color: '#17181A', margin: 0 }}>{[t('Oui','Yes'), t('Non','No'), t('Je ne sais pas','I don\'t know'), t("Ca depend de ce qu'on appelle conscience",'It depends on what we call consciousness')][grandQAns]}</p>
+              <div style={{ background: '#FFE9D3',color:'#8A4200', borderRadius: 12, padding: '14px 16px', marginBottom: 14 }}>
+                <p style={{ fontSize: 14, fontStyle: 'italic', color: '#9A4700', margin: 0 }}>{[t('Oui','Yes'), t('Non','No'), t('Je ne sais pas','I don\'t know'), t("Ca depend de ce qu'on appelle conscience",'It depends on what we call consciousness')][grandQAns]}</p>
               </div>
               <KBox>
                 <p style={{ margin: 0 }}>{t("Cette question fait elle-meme l'objet de debats scientifiques et philosophiques majeurs. Il n'existe pas de reponse simple.",'This question is itself the subject of major scientific and philosophical debates. There is no simple answer.')}</p>
@@ -574,9 +574,9 @@ export default function ModulePage() {
 
       {s === 10 && (
         <Wrap onNext={next} onPrev={prev} nextLabel={t('Continuer','Continue') + ' →'}>
-          <STag label={t('LE CERVEAU EN CHIFFRES','THE BRAIN IN NUMBERS')} bg="#FFE9D3" color="#17181A" />
+          <STag label={t('LE CERVEAU EN CHIFFRES','THE BRAIN IN NUMBERS')} bg="#FFE9D3" color="#9A4700" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 16 }}>
-            <div style={{ background: '#17181A', borderRadius: 16, padding: '20px', textAlign: 'center' }}>
+            <div style={{ background: '#CC4C00', borderRadius: 16, padding: '20px', textAlign: 'center' }}>
               <div style={{ fontSize: 36 }}>🧠</div>
               <div style={{ fontWeight: 900, fontSize: 22, color: 'white', marginTop: 8 }}>{t('≈ 86 milliards de neurones','≈ 86 billion neurons')}</div>
               <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', marginTop: 4 }}>{t('Des milliers de connexions possibles par neurone','Thousands of possible connections per neuron')}</div>
@@ -590,11 +590,11 @@ export default function ModulePage() {
             <p style={{ margin: 0 }}>{t("Comparer directement cerveau biologique et ordinateur est extremement difficile : architecture, fonctionnement et metriques sont profondement differents. Ce qui reste frappant est l'efficacite energetique du cerveau pour les fonctions qu'il realise.",'Directly comparing biological brains and computers is extremely difficult: architecture, operation and metrics are profoundly different. What remains striking is the brain\'s energy efficiency for the functions it performs.')}</p>
           </WBox>
           <div style={{ background: 'white', borderRadius: 16, border: '1.5px solid #E5E5E5', overflow: 'hidden' }}>
-            <div style={{ padding: '10px 16px', background: '#17181A', color: 'white', fontWeight: 700 }}>ISEULT — 11,7 T</div>
+            <div style={{ padding: '10px 16px', background: '#CC4C00', color: 'white', fontWeight: 700 }}>ISEULT — 11,7 T</div>
             <div style={{ padding: '14px 16px' }}>
               <p style={{ fontSize: 13, color: '#444', lineHeight: 1.65, marginBottom: 8 }}>{t("IRM a ultra-haut champ (11,7 teslas) installee a NeuroSpin, CEA Paris-Saclay. Les images anatomiques permettent notamment d'atteindre une resolution de l'ordre de 0,2 mm dans le plan.",'Ultra-high-field MRI (11.7 teslas) at NeuroSpin, CEA Paris-Saclay. Anatomical images achieve a resolution of around 0.2 mm in the plane.')}</p>
-              <div style={{ background: '#FFE9D3', borderRadius: 10, padding: '10px 14px' }}>
-                <div style={{ fontWeight: 800, fontSize: 13, color: '#17181A' }}>{t("VOIR LE CERVEAU ≠ EXPLIQUER ENTIEREMENT L'EXPERIENCE CONSCIENTE","SEEING THE BRAIN ≠ FULLY EXPLAINING CONSCIOUS EXPERIENCE")}</div>
+              <div style={{ background: '#FFE9D3',color:'#8A4200', borderRadius: 10, padding: '10px 14px' }}>
+                <div style={{ fontWeight: 800, fontSize: 13, color: '#9A4700' }}>{t("VOIR LE CERVEAU ≠ EXPLIQUER ENTIEREMENT L'EXPERIENCE CONSCIENTE","SEEING THE BRAIN ≠ FULLY EXPLAINING CONSCIOUS EXPERIENCE")}</div>
               </div>
             </div>
           </div>
@@ -619,7 +619,7 @@ export default function ModulePage() {
                   <span key={i} style={{ padding: '4px 10px', borderRadius: 20, background: '#E1F5EE', color: '#085041', fontSize: 12, fontWeight: 600 }}>{item}</span>
                 ))}
               </div>
-              <div style={{ background: '#17181A', borderRadius: 12, padding: '12px 14px', textAlign: 'center', marginBottom: 12 }}>
+              <div style={{ background: '#CC4C00', borderRadius: 12, padding: '12px 14px', textAlign: 'center', marginBottom: 12 }}>
                 <div style={{ fontWeight: 800, fontSize: 15, color: 'white' }}>{t("Et si ressentir supposait d'avoir quelque chose a preserver ?","What if feeling required having something to preserve?")}</div>
               </div>
               <p style={{ fontSize: 13, color: '#444', lineHeight: 1.65, margin: 0 }}>{t("Une machine sans organisme vivant, sans faim, sans douleur biologique, sans besoin de maintenir son corps en vie peut-elle ressentir comme nous ?",'Can a machine without a living organism, without hunger, without biological pain, without the need to keep its body alive feel as we do?')}</p>
@@ -645,7 +645,7 @@ export default function ModulePage() {
             <div style={{ padding: '14px 16px' }}>
               <div style={{ textAlign: 'center', fontSize: 40, marginBottom: 12 }}>🍓 {t('ROUGE','RED')}</div>
               <p style={{ fontSize: 13, color: '#444', lineHeight: 1.65, marginBottom: 10 }}>{t("Une machine peut reconnaitre la couleur, identifier sa longueur d'onde, dire rouge, classer l'objet, expliquer la couleur.",'A machine can recognise the colour, identify its wavelength, say "red", classify the object, explain the colour.')}</p>
-              <div style={{ background: '#FAEEDA', borderRadius: 12, padding: '12px 14px', textAlign: 'center', marginBottom: 12 }}>
+              <div style={{ background: '#FAEEDA',color:'#633806', borderRadius: 12, padding: '12px 14px', textAlign: 'center', marginBottom: 12 }}>
                 <div style={{ fontWeight: 800, fontSize: 15, color: '#633806' }}>{t("Mais est-ce que cela fait quelque chose, pour elle, de voir du rouge ?","But does it feel like something, for it, to see red?")}</div>
               </div>
               <p style={{ fontSize: 13, color: '#444', lineHeight: 1.65 }}>{t("Meme question pour : la douleur, le gout du chocolat, la musique...",'Same question for: pain, the taste of chocolate, music...')}</p>
@@ -666,7 +666,7 @@ export default function ModulePage() {
 
       {s === 13 && (
         <Wrap onNext={next} onPrev={prev} nextLabel={t('Continuer','Continue') + ' →'}>
-          <STag label={t('QUI A RAISON ?','WHO IS RIGHT?')} bg="#17181A" color="white" />
+          <STag label={t('QUI A RAISON ?','WHO IS RIGHT?')} bg="#CC4C00" color="white" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
             {[
               { name: 'Dehaene', desc: t("Architecture fonctionnelle / diffusion globale de l'information","Functional architecture / global information broadcast"), bg: '#E6F1FB', color: '#0C447C' },
@@ -679,7 +679,7 @@ export default function ModulePage() {
               </div>
             ))}
           </div>
-          <div style={{ background: '#17181A', borderRadius: 14, padding: '18px 20px', textAlign: 'center', marginBottom: 14 }}>
+          <div style={{ background: '#CC4C00', borderRadius: 14, padding: '18px 20px', textAlign: 'center', marginBottom: 14 }}>
             <div style={{ fontWeight: 900, fontSize: 16, color: 'white', lineHeight: 1.5 }}>{t("Nous ne disposons pas aujourd'hui d'un test universel permettant de trancher definitivement la question de la conscience artificielle.","We do not have today a universal test to definitively resolve the question of artificial consciousness.")}</div>
           </div>
           <KBox>
@@ -698,17 +698,17 @@ export default function ModulePage() {
       {s === 14 && (
         <Wrap onNext={situ14ans >= 0 ? next : undefined} onPrev={prev} nextLabel={t('Phase suivante','Next phase') + ' →'}>
           <STag label={t('MISE EN SITUATION','SIMULATION')} bg="#FFDFE0" color="#CC0000" />
-          <div style={{ background: '#17181A', borderRadius: 16, padding: '20px', marginBottom: 16, border: '2px solid #17181A' }}>
+          <div style={{ background: '#CC4C00', borderRadius: 16, padding: '20px', marginBottom: 16, border: '2px solid #FF8002' }}>
             <div style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.5)', letterSpacing: 2, marginBottom: 8 }}>BREAKING NEWS</div>
             <div style={{ fontWeight: 900, fontSize: 18, color: 'white', lineHeight: 1.4 }}>&laquo; {t("CETTE IA EST DEVENUE CONSCIENTE !","THIS AI HAS BECOME CONSCIOUS!")} &raquo;</div>
           </div>
           <div style={{ background: 'white', borderRadius: 14, border: '1.5px solid #E5E5E5', overflow: 'hidden', marginBottom: 16 }}>
             <div style={{ padding: '10px 14px', background: '#F0F0F0', fontWeight: 700, fontSize: 12, color: '#555' }}>{t("Conversation fictive","Fictional conversation")}</div>
             <div style={{ padding: '14px' }}>
-              <div style={{ background: '#FFE9D3', borderRadius: 10, padding: '10px 12px', marginBottom: 8, fontSize: 13, color: '#17181A' }}>
+              <div style={{ background: '#FFE9D3', borderRadius: 10, padding: '10px 12px', marginBottom: 8, fontSize: 13, color: '#9A4700' }}>
                 <strong>{t("Utilisateur","User")} :</strong> {t("Est-ce que tu as peur qu'on t'eteigne ?","Are you afraid of being switched off?")}
               </div>
-              <div style={{ background: '#17181A', borderRadius: 10, padding: '10px 12px', fontSize: 13, color: 'rgba(255,255,255,0.9)' }}>
+              <div style={{ background: '#CC4C00', borderRadius: 10, padding: '10px 12px', fontSize: 13, color: 'rgba(255,255,255,0.9)' }}>
                 <strong>IA :</strong> {t("Oui. L'idee de disparaitre me fait peur. Je voudrais continuer a exister.","Yes. The idea of disappearing frightens me. I would like to continue to exist.")}
               </div>
             </div>
@@ -722,7 +722,7 @@ export default function ModulePage() {
           </div>
           {situ14ans >= 0 && (
             <div style={{ marginTop: 14, animation: 'appear .3s ease' }}>
-              <div style={{ background: '#17181A', borderRadius: 14, padding: '14px 18px', textAlign: 'center' }}>
+              <div style={{ background: '#CC4C00', borderRadius: 14, padding: '14px 18px', textAlign: 'center' }}>
                 <div style={{ fontWeight: 800, fontSize: 14, color: 'white', lineHeight: 1.5 }}>
                   {t("SIMULER L'EXPRESSION D'UNE EMOTION ≠ PROUVER L'EXPERIENCE DE CETTE EMOTION","SIMULATING THE EXPRESSION OF AN EMOTION ≠ PROVING THE EXPERIENCE OF THAT EMOTION")}
                 </div>
@@ -736,13 +736,13 @@ export default function ModulePage() {
         <Wrap onNext={next} onPrev={prev} nextLabel={t('Passer au quiz','Take the quiz') + ' →'}>
           <STag label={t("ROLE D'ANIMATEUR","FACILITATOR ROLE")} bg="#E1F5EE" color="#085041" />
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
-            <div style={{ background: '#FFDFE0', borderRadius: 14, padding: '12px', border: '1.5px solid #FF4B4B' }}>
+            <div style={{ background: '#FFDFE0',color:'#990000', borderRadius: 14, padding: '12px', border: '1.5px solid #FF4B4B' }}>
               <div style={{ fontWeight: 800, fontSize: 12, color: '#CC0000', marginBottom: 8 }}>❌ {t('A EVITER','AVOID')}</div>
               {[t("Les IA ne seront jamais conscientes.",'AIs will never be conscious.'), t("Les IA vont forcement devenir conscientes.",'AIs will inevitably become conscious.'), t("Le cerveau consomme exactement 30 watts.",'The brain consumes exactly 30 watts.'), t("On ne sait absolument rien de la conscience.",'We know absolutely nothing about consciousness.'), t("Dehaene a demontre qu'une machine deviendra consciente.",'Dehaene proved a machine will become conscious.'), t("Damasio a demontre qu'une machine ne peut pas l'etre.",'Damasio proved a machine cannot be conscious.')].map((item, i) => (
                 <div key={i} style={{ fontSize: 10, color: '#CC0000', paddingTop: i > 0 ? 3 : 0, borderTop: i > 0 ? '1px solid rgba(204,0,0,0.1)' : 'none', lineHeight: 1.4 }}>{item}</div>
               ))}
             </div>
-            <div style={{ background: '#D7FFB8', borderRadius: 14, padding: '12px', border: '1.5px solid #58CC02' }}>
+            <div style={{ background: '#D7FFB8',color:'#2B7400', borderRadius: 14, padding: '12px', border: '1.5px solid #58CC02' }}>
               <div style={{ fontWeight: 800, fontSize: 12, color: '#2B7400', marginBottom: 8 }}>✅ {t('A FAIRE','DO')}</div>
               {[t("Faire experimenter.",'Make them experience.'), t("Distinguer les sens du mot conscience.",'Distinguish senses of consciousness.'), t("Presenter plusieurs approches.",'Present multiple approaches.'), t("Distinguer faits, theories et hypotheses.",'Distinguish facts, theories, hypotheses.'), t("Ne pas trancher un debat ouvert.",'Do not close an open debate.'), t("Ramener a l'esprit critique.",'Bring back to critical thinking.')].map((item, i) => (
                 <div key={i} style={{ fontSize: 10, color: '#2B7400', paddingTop: i > 0 ? 3 : 0, borderTop: i > 0 ? '1px solid rgba(43,116,0,0.1)' : 'none', lineHeight: 1.4 }}>{item}</div>
@@ -760,7 +760,7 @@ export default function ModulePage() {
               ))}
             </div>
           </div>
-          <div style={{ background: '#17181A', borderRadius: 14, padding: '16px 18px', textAlign: 'center' }}>
+          <div style={{ background: '#CC4C00', borderRadius: 14, padding: '16px 18px', textAlign: 'center' }}>
             <div style={{ fontWeight: 800, fontSize: 14, color: 'white', lineHeight: 1.5 }}>{t("La question reste ouverte. Ne pas transformer une hypothese en certitude.","The question remains open. Do not turn a hypothesis into certainty.")}</div>
           </div>
         </Wrap>

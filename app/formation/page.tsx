@@ -64,7 +64,7 @@ export default function FormationPage() {
                   <div className="step-n">{ok ? <Icon name="check" size={26} width={2.8} /> : i + 1}</div>
                   <div className="step-card">
                     <div><h2>{lang === 'en' && m.titre_en ? m.titre_en : m.titre}</h2>{desc && <p>{desc}</p>}</div>
-                    <Link href={`/formation/modules/${m.slug || m.id}`} className={now ? 'btn btn-ink' : ok ? 'link' : 'btn'}>
+                    <Link href={`/formation/modules/${m.slug || m.id}`} className={now ? 'btn btn-primary' : ok ? 'link' : 'btn'}>
                       {ok ? tr('Revoir', 'Review') : now && completed.length ? tr('Continuer', 'Continue') : tr('Commencer', 'Start')}
                     </Link>
                   </div>

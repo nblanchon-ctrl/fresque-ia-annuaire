@@ -39,11 +39,11 @@ interface Candidature {
 }
 
 const EVENT_TYPES: { value: TypeEvenement; emoji: string; labelFr: string; labelEn: string; color: string; textColor: string; border: string }[] = [
-  { value: 'fresque', emoji: '🌍', labelFr: 'Fresque de l\'IA', labelEn: 'AI Fresco', color: '#FF8002', textColor: '#17181A', border: '#FF8002' },
+  { value: 'fresque', emoji: '🌍', labelFr: 'Fresque de l\'IA', labelEn: 'AI Fresco', color: '#CC4C00', textColor: '#FFFFFF', border: '#CC4C00' },
   { value: 'cafe_ia', emoji: '☕', labelFr: 'Café IA', labelEn: 'AI Café', color: '#FFE9D3', textColor: '#8A4200', border: '#FFC48A' },
-  { value: 'rencontre', emoji: '🤝', labelFr: 'Rencontre', labelEn: 'Meetup', color: '#DDE0E3', textColor: '#17181A', border: '#C4C8CD' },
-  { value: 'soiree', emoji: '🥂', labelFr: 'Soirée / Verre', labelEn: 'Social evening', color: '#5B5F66', textColor: '#FFFFFF', border: '#5B5F66' },
-  { value: 'seminaire', emoji: '🎓', labelFr: 'Séminaire', labelEn: 'Seminar', color: '#17181A', textColor: '#FFFFFF', border: '#17181A' },
+  { value: 'rencontre', emoji: '🤝', labelFr: 'Rencontre', labelEn: 'Meetup', color: '#DDE0E3', textColor: '#4A4E54', border: '#C4C8CD' },
+  { value: 'soiree', emoji: '🥂', labelFr: 'Soirée / Verre', labelEn: 'Social evening', color: '#FFC48A', textColor: '#7A3A00', border: '#FFC48A' },
+  { value: 'seminaire', emoji: '🎓', labelFr: 'Séminaire', labelEn: 'Seminar', color: '#5B5F66', textColor: '#FFFFFF', border: '#5B5F66' },
   { value: 'autre', emoji: '📌', labelFr: 'Autre', labelEn: 'Other', color: '#FFFFFF', textColor: '#17181A', border: '#9AA0A7' },
 ]
 
@@ -396,7 +396,7 @@ export default function AgendaPage() {
                   <div key={inv.id} className="card" style={{
                     cursor: 'pointer',
                     borderColor: selectedIntervention?.id === inv.id ? 'var(--accent)' : undefined,
-                    boxShadow: selectedIntervention?.id === inv.id ? 'inset 0 0 0 2px #17181A' : 'none'
+                    boxShadow: selectedIntervention?.id === inv.id ? 'inset 0 0 0 2px #FF8002' : 'none'
                   }} onClick={() => setSelectedIntervention(inv)}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
                       <div>
@@ -416,7 +416,7 @@ export default function AgendaPage() {
                       <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                         {inv.type_evenement === 'fresque' && (
                           complet ? (
-                            <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 20, background: '#F3F4F6', color: '#6B7280', border: '0.5px solid #D1D5DB' }}>{t('agenda.full')}</span>
+                            <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 20, background: '#F3F4F6', color: '#4A4E54', border: '0.5px solid #D1D5DB' }}>{t('agenda.full')}</span>
                           ) : (
                             <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 20, background: '#FFE9D3', color: '#8A4200', border: '0.5px solid #FFC48A' }}>{t('agenda.available')}</span>
                           )
@@ -538,7 +538,7 @@ export default function AgendaPage() {
                               </span>
                               <span style={{ fontSize: 11, padding: '1px 7px', borderRadius: 20,
                                 background: c.statut === 'accepte' ? '#E1F5EE' : c.statut === 'refuse' ? '#FAECE7' : '#F3F4F6',
-                                color: c.statut === 'accepte' ? '#085041' : c.statut === 'refuse' ? '#993C1D' : '#6B7280',
+                                color: c.statut === 'accepte' ? '#085041' : c.statut === 'refuse' ? '#993C1D' : '#4A4E54',
                                 border: `0.5px solid ${c.statut === 'accepte' ? '#5DCAA5' : c.statut === 'refuse' ? '#F0997B' : '#D1D5DB'}`
                               }}>
                                 {c.statut === 'accepte' ? t('agenda.accepted') : c.statut === 'refuse' ? t('agenda.rejected') : t('agenda.pending')}

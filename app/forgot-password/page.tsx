@@ -30,7 +30,7 @@ export default function ForgotPasswordPage() {
             <LanguageSwitch />
           </div>
           <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
-            <div style={{ width: 48, height: 48, borderRadius: '50%', background: '#E1F5EE', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', fontSize: 22 }}>✉️</div>
+            <div style={{ width: 48, height: 48, borderRadius: '50%', background: '#E1F5EE',color:'#085041', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', fontSize: 22 }}>✉️</div>
             <h1 style={{ fontSize: 20 }}>{t('forgot.sentTitle')}</h1>
           </div>
           <p style={{ color: 'var(--text2)', fontSize: 14, textAlign: 'center', marginBottom: '1.25rem' }}>
