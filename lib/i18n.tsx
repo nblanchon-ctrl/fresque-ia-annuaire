@@ -101,7 +101,7 @@ export const translations: Record<Lang, Dict> = {
     'directory.regions': 'régions',
     'directory.skills': 'compétences',
     'directory.noResults': 'Aucun animateur trouvé.',
-    'directory.confirmDelete': 'Supprimer {name} de l\'annuaire ?',
+    'directory.confirmDelete': 'Supprimer {name} ? Sa fiche et son accès à la plateforme seront définitivement supprimés.',
     'directory.name': 'Nom *',
     'directory.title2': 'Titre',
     'directory.email': 'Email',
@@ -168,7 +168,7 @@ export const translations: Record<Lang, Dict> = {
     'admin.colJoined': 'Inscription',
     'admin.colAdmin': 'Admin',
     'admin.editingTitle': 'Modifier la fiche de',
-    'admin.confirmDelete': 'Supprimer cet animateur ? Cette action est irréversible.',
+    'admin.confirmDelete': 'Supprimer cet animateur ? Sa fiche et son accès seront définitivement supprimés.',
 
     // Agenda
     'agenda.title': 'Agenda des interventions',
@@ -310,7 +310,7 @@ export const translations: Record<Lang, Dict> = {
     'directory.regions': 'regions',
     'directory.skills': 'skills',
     'directory.noResults': 'No facilitator found.',
-    'directory.confirmDelete': 'Remove {name} from the directory?',
+    'directory.confirmDelete': 'Delete {name}? Their profile and platform access will be permanently removed.',
     'directory.name': 'Name *',
     'directory.title2': 'Title',
     'directory.email': 'Email',
@@ -373,7 +373,7 @@ export const translations: Record<Lang, Dict> = {
     'admin.colJoined': 'Joined',
     'admin.colAdmin': 'Admin',
     'admin.editingTitle': 'Edit profile of',
-    'admin.confirmDelete': 'Delete this facilitator? This action cannot be undone.',
+    'admin.confirmDelete': 'Delete this facilitator? Their profile and access will be permanently removed.',
 
     'agenda.title': 'Events calendar',
     'agenda.subtitle': "AI workshops planned by the community",

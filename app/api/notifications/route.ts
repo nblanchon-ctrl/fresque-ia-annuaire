@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
-function getSupabase() {
-  const cookieStore = cookies()
+async function getSupabase() {
+  const cookieStore = await cookies()
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -14,7 +14,7 @@ function getSupabase() {
 // POST — créer une notification + notification navigateur via Notification API
 export async function POST(req: NextRequest) {
   try {
-    const supabase = getSupabase()
+    const supabase = await getSupabase()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 })
 
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
 // GET — compteurs de notifications non lues par type
 export async function GET() {
   try {
-    const supabase = getSupabase()
+    const supabase = await getSupabase()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return NextResponse.json({ veille: 0, agenda: 0, crm: 0 })
 
@@ -61,7 +61,7 @@ export async function GET() {
 // PATCH — marquer un type comme lu
 export async function PATCH(req: NextRequest) {
   try {
-    const supabase = getSupabase()
+    const supabase = await getSupabase()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return NextResponse.json({ error: 'Non authentifié' }, { status: 401 })
 

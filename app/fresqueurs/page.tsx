@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
+import { deleteUser } from '@/lib/deleteUser'
 import type { Animateur } from '@/lib/types'
 import { BadgesDisplay } from '@/components/Badges'
 import { useLanguage, LanguageSwitch } from '@/lib/i18n'
@@ -144,7 +145,8 @@ export default function FresqueursPage() {
 
   const handleDelete = async (id: string, nom: string) => {
     if (!confirm(t('directory.confirmDelete', { name: nom }))) return
-    await supabase.from('animateurs').delete().eq('id', id)
+    const failure = await deleteUser(id)
+    if (failure) { alert(failure); return }
     setAnimateurs(prev => prev.filter(a => a.id !== id))
   }
 

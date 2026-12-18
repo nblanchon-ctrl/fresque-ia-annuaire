@@ -2,6 +2,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { useParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
+import { safeUrl } from '@/lib/security'
 import type { Animateur } from '@/lib/types'
 import { useLanguage, LanguageSwitch } from '@/lib/i18n'
 
@@ -325,7 +326,7 @@ ${window.location.origin}/veille/${categorie}
                   {doc.type === 'lien' ? '🔗' : '📄'}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <a href={doc.url} target="_blank" rel="noopener noreferrer"
+                  <a href={safeUrl(doc.url)} target="_blank" rel="noopener noreferrer"
                     style={{ fontSize: 15, fontWeight: 500, color: 'var(--accent)', display: 'block', marginBottom: 2 }}>
                     {titre}
                   </a>
@@ -340,7 +341,7 @@ ${window.location.origin}/veille/${categorie}
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
-                  <a href={doc.url} target="_blank" rel="noopener noreferrer" className="btn btn-sm">
+                  <a href={safeUrl(doc.url)} target="_blank" rel="noopener noreferrer" className="btn btn-sm">
                     {doc.type === 'lien' ? (lang === 'en' ? 'Open' : 'Ouvrir') : (lang === 'en' ? 'Download' : 'Télécharger')}
                   </a>
                   {me?.is_admin && (

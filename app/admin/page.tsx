@@ -1,6 +1,8 @@
 'use client'
 import { useEffect, useState, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
+import { deleteUser } from '@/lib/deleteUser'
+import { csvCell } from '@/lib/security'
 import type { Animateur } from '@/lib/types'
 import { useLanguage, LanguageSwitch } from '@/lib/i18n'
 
@@ -62,13 +64,15 @@ export default function AdminPage() {
   }, [])
 
   const toggleAdmin = async (id: string, current: boolean) => {
-    await supabase.from('animateurs').update({ is_admin: !current }).eq('id', id)
+    const { data, error } = await supabase.from('animateurs').update({ is_admin: !current }).eq('id', id).select('id')
+    if (error || !data?.length) { alert('Droits admin non modifiés : ' + (error?.message || 'accès refusé.')); return }
     setAnimateurs(prev => prev.map(a => a.id === id ? { ...a, is_admin: !current } : a))
   }
 
   const deleteAnimateur = async (id: string) => {
     if (!confirm(t('admin.confirmDelete'))) return
-    await supabase.from('animateurs').delete().eq('id', id)
+    const failure = await deleteUser(id)
+    if (failure) { alert(failure); return }
     setAnimateurs(prev => prev.filter(a => a.id !== id))
     if (editId === id) setEditId(null)
   }
@@ -194,7 +198,7 @@ export default function AdminPage() {
   const exportCSV = () => {
     const header = 'Nom,Email,Région,Ville,Titre,Compétences,Badge Observateur,Badge Co-animateur'
     const rows = animateurs.map(a =>
-      `"${a.nom}","${a.email || ''}","${a.region || ''}","${a.ville || ''}","${a.titre || ''}","${(a.competences || []).join(' | ')}","${a.badge_observateur ? 'Oui' : 'Non'}","${a.badge_coanimateur ? 'Oui' : 'Non'}"`
+      [a.nom, a.email, a.region, a.ville, a.titre, (a.competences || []).join(' | '), a.badge_observateur ? 'Oui' : 'Non', a.badge_coanimateur ? 'Oui' : 'Non'].map(csvCell).join(',')
     )
     const csv = [header, ...rows].join('\n')
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })
@@ -206,7 +210,7 @@ export default function AdminPage() {
 
   const exportEmailsCSV = () => {
     const header = 'Nom,Email'
-    const rows = emailsAvec.map(a => `"${a.nom}","${a.email}"`)
+    const rows = emailsAvec.map(a => [a.nom, a.email].map(csvCell).join(','))
     const csv = [header, ...rows].join('\n')
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)

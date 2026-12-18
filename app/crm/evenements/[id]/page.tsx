@@ -2,6 +2,7 @@
 import React, { useEffect, useState, useCallback } from 'react'
 import { useParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
+import { safeUrl } from '@/lib/security'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n'
 
@@ -97,7 +98,7 @@ function DocViewer({doc, onClose}:{doc:Doc; onClose:()=>void}) {
           <div style={{fontWeight:700,fontSize:14,color:'white',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{doc.nom}</div>
           <div style={{fontSize:11,color:'rgba(255,255,255,0.5)'}}>{doc.file_name}</div>
         </div>
-        <a href={doc.file_url} download={doc.file_name}
+        <a href={safeUrl(doc.file_url)} download={doc.file_name}
           style={{padding:'6px 14px',borderRadius:8,background:'rgba(255,255,255,0.15)',color:'white',textDecoration:'none',fontSize:12,fontWeight:600}}>
           ↓ Télécharger
         </a>
@@ -122,7 +123,7 @@ function DocViewer({doc, onClose}:{doc:Doc; onClose:()=>void}) {
             <span style={{fontSize:64}}>{fileEmoji(doc.file_type,doc.file_name)}</span>
             <div style={{fontSize:16,fontWeight:600,color:'#1a1a2e'}}>{doc.nom}</div>
             <div style={{fontSize:13,color:'#888'}}>Aperçu non disponible pour ce type de fichier.</div>
-            <a href={doc.file_url} download={doc.file_name}
+            <a href={safeUrl(doc.file_url)} download={doc.file_name}
               style={{padding:'10px 24px',borderRadius:12,background:'#1a1a2e',color:'white',textDecoration:'none',fontSize:14,fontWeight:700}}>
               ↓ Télécharger
             </a>
@@ -208,7 +209,7 @@ function DocSection({title,emoji,desc,categorie,docs,me,isAdmin,uploading,onUplo
             </div>
             <div style={{display:'flex',gap:5,flexShrink:0}} onClick={e=>e.stopPropagation()}>
               {d.is_external
-                ? <a href={d.file_url} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()}
+                ? <a href={safeUrl(d.file_url)} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()}
                     style={{padding:'5px 12px',borderRadius:8,background:'#E6F1FB',color:'#0C447C',textDecoration:'none',fontSize:12,fontWeight:600}}>
                     Ouvrir ↗
                   </a>
@@ -217,7 +218,7 @@ function DocSection({title,emoji,desc,categorie,docs,me,isAdmin,uploading,onUplo
                       style={{padding:'5px 12px',borderRadius:8,background:'#E6F1FB',color:'#0C447C',border:'none',fontSize:12,fontWeight:600,cursor:'pointer'}}>
                       Ouvrir
                     </button>
-                    <a href={d.file_url} download={d.file_name} onClick={e=>e.stopPropagation()}
+                    <a href={safeUrl(d.file_url)} download={d.file_name} onClick={e=>e.stopPropagation()}
                       style={{padding:'5px 10px',borderRadius:8,background:'#F0F0F4',color:'#555',textDecoration:'none',fontSize:12,fontWeight:600}}>
                       ↓
                     </a>

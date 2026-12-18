@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useState, useRef } from 'react'
 import { createClient } from '@/lib/supabase'
+import { safeUrl } from '@/lib/security'
 import EditorialPlanning from './EditorialPlanning'
 
 type Region = { id: string; nom: string }
@@ -564,7 +565,7 @@ export default function TDFPage() {
                         <div style={{fontSize:10,color:'#888'}}>{doc.is_global?'🌍 Global':'📍 Région'} · {new Date(doc.created_at).toLocaleDateString('fr-FR')}</div>
                       </div>
                       <div style={{display:'flex',gap:6,flexShrink:0}}>
-                        <a href={doc.file_url || undefined} target="_blank" rel="noopener noreferrer" style={{padding:'5px 10px',background:'#4338CA',color:'white',borderRadius:6,fontSize:11,fontWeight:700,textDecoration:'none'}}>Ouvrir</a>
+                        <a href={safeUrl(doc.file_url)} target="_blank" rel="noopener noreferrer" style={{padding:'5px 10px',background:'#4338CA',color:'white',borderRadius:6,fontSize:11,fontWeight:700,textDecoration:'none'}}>Ouvrir</a>
                         {(me?.is_admin||doc.uploaded_by===me?.id)&&<button onClick={()=>deleteDoc(doc)} style={{padding:'5px 8px',background:'none',border:'1px solid #FFDFE0',color:'#CC0000',borderRadius:6,fontSize:11,cursor:'pointer'}}>×</button>}
                       </div>
                     </div>
