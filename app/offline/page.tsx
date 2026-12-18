@@ -10,9 +10,9 @@ export default function OfflinePage() {
           body { font-family: -apple-system, sans-serif; background: #F7F7F7; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; }
           .card { background: white; border-radius: 20px; padding: 40px 32px; max-width: 360px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
           .icon { font-size: 56px; margin-bottom: 16px; }
-          h1 { font-size: 22px; font-weight: 800; color: #1a1a2e; margin-bottom: 10px; }
+          h1 { font-size: 22px; font-weight: 800; color: #17181A; margin-bottom: 10px; }
           p { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 24px; }
-          a { display: block; padding: 14px; background: #534AB7; color: white; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; }
+          a { display: block; padding: 14px; background: #17181A; color: white; border-radius: 12px; font-weight: 700; font-size: 15px; text-decoration: none; }
         `}</style>
       </head>
       <body>

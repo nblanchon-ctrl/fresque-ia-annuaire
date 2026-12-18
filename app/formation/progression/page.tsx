@@ -19,8 +19,8 @@ interface Progression {
 }
 
 const COLORS = [
-  { bg: '#EEEDFE', text: '#3C3489' }, { bg: '#E1F5EE', text: '#085041' },
-  { bg: '#FAECE7', text: '#993C1D' }, { bg: '#E6F1FB', text: '#0C447C' },
+  { bg: '#FFE9D3', text: '#8A4200' }, { bg: '#E1F5EE', text: '#085041' },
+  { bg: '#FAECE7', text: '#993C1D' }, { bg: '#ECEEF0', text: '#3B4046' },
   { bg: '#FAEEDA', text: '#633806' }, { bg: '#FBEAF0', text: '#72243E' },
 ]
 function colorFor(id: string) {
@@ -70,11 +70,11 @@ function CritiqueIABadge({ size = 72 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="100" cy="100" r="96" fill="#FEF9EC" stroke="#C9A84C" strokeWidth="4"/>
       <circle cx="100" cy="100" r="88" fill="none" stroke="#E8D5A0" strokeWidth="1"/>
-      <ellipse cx="108" cy="68" rx="26" ry="28" fill="#1a1a2e"/>
-      <rect x="96" y="92" width="16" height="14" rx="4" fill="#1a1a2e"/>
-      <path d="M60 106 Q78 100 96 106 L112 106 Q132 108 142 118 L142 148 L60 148 Z" fill="#1a1a2e"/>
-      <path d="M72 116 Q62 118 58 126 Q55 134 62 140 Q68 144 76 140" stroke="#1a1a2e" strokeWidth="9" strokeLinecap="round" fill="none"/>
-      <ellipse cx="80" cy="86" rx="9" ry="7" fill="#1a1a2e"/>
+      <ellipse cx="108" cy="68" rx="26" ry="28" fill="#17181A"/>
+      <rect x="96" y="92" width="16" height="14" rx="4" fill="#17181A"/>
+      <path d="M60 106 Q78 100 96 106 L112 106 Q132 108 142 118 L142 148 L60 148 Z" fill="#17181A"/>
+      <path d="M72 116 Q62 118 58 126 Q55 134 62 140 Q68 144 76 140" stroke="#17181A" strokeWidth="9" strokeLinecap="round" fill="none"/>
+      <ellipse cx="80" cy="86" rx="9" ry="7" fill="#17181A"/>
       <circle cx="148" cy="72" r="7" fill="#C9A84C" opacity="0.9"/>
       <text x="148" y="76" textAnchor="middle" fontSize="8" fill="white" fontWeight="900">I</text>
       <ellipse cx="155" cy="95" rx="8" ry="5" fill="none" stroke="#C9A84C" strokeWidth="2"/>
@@ -138,7 +138,7 @@ export default function ProgressionPage() {
 
   if (loading) return <div className="container"><div className="empty"><p>Chargement…</p></div></div>
 
-  const c = animateur ? colorFor(animateur.id) : { bg: '#EEEDFE', text: '#3C3489' }
+  const c = animateur ? colorFor(animateur.id) : { bg: '#FFE9D3', text: '#8A4200' }
   const badgeList = [
     ...(hasPCB ? [{ Badge: PCBBadge, col: '#00A85E' }] : []),
     ...(hasDroit ? [{ Badge: JusticeBadge, col: '#C9A84C' }] : []),

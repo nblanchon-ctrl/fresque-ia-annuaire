@@ -3,7 +3,8 @@ import { sendNotification } from '@/lib/sendNotification'
 import { useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase'
 import type { Animateur } from '@/lib/types'
-import { useLanguage, LanguageSwitch } from '@/lib/i18n'
+import { useLanguage } from '@/lib/i18n'
+import Icon from '@/app/components/Icon'
 
 type TypeEvenement = 'fresque' | 'cafe_ia' | 'rencontre' | 'soiree' | 'seminaire' | 'autre'
 
@@ -38,12 +39,12 @@ interface Candidature {
 }
 
 const EVENT_TYPES: { value: TypeEvenement; emoji: string; labelFr: string; labelEn: string; color: string; textColor: string; border: string }[] = [
-  { value: 'fresque', emoji: '🌍', labelFr: 'Fresque de l\'IA', labelEn: 'AI Fresco', color: '#EEEDFE', textColor: '#3C3489', border: '#AFA9EC' },
-  { value: 'cafe_ia', emoji: '☕', labelFr: 'Café IA', labelEn: 'AI Café', color: '#FAEEDA', textColor: '#633806', border: '#EF9F27' },
-  { value: 'rencontre', emoji: '🤝', labelFr: 'Rencontre', labelEn: 'Meetup', color: '#E1F5EE', textColor: '#085041', border: '#5DCAA5' },
-  { value: 'soiree', emoji: '🥂', labelFr: 'Soirée / Verre', labelEn: 'Social evening', color: '#FBEAF0', textColor: '#72243E', border: '#F0997B' },
-  { value: 'seminaire', emoji: '🎓', labelFr: 'Séminaire', labelEn: 'Seminar', color: '#E6F1FB', textColor: '#0C447C', border: '#85B7EB' },
-  { value: 'autre', emoji: '📌', labelFr: 'Autre', labelEn: 'Other', color: '#F1EFE8', textColor: '#444441', border: '#C9C7C0' },
+  { value: 'fresque', emoji: '🌍', labelFr: 'Fresque de l\'IA', labelEn: 'AI Fresco', color: '#FF8002', textColor: '#17181A', border: '#FF8002' },
+  { value: 'cafe_ia', emoji: '☕', labelFr: 'Café IA', labelEn: 'AI Café', color: '#FFE9D3', textColor: '#8A4200', border: '#FFC48A' },
+  { value: 'rencontre', emoji: '🤝', labelFr: 'Rencontre', labelEn: 'Meetup', color: '#DDE0E3', textColor: '#17181A', border: '#C4C8CD' },
+  { value: 'soiree', emoji: '🥂', labelFr: 'Soirée / Verre', labelEn: 'Social evening', color: '#5B5F66', textColor: '#FFFFFF', border: '#5B5F66' },
+  { value: 'seminaire', emoji: '🎓', labelFr: 'Séminaire', labelEn: 'Seminar', color: '#17181A', textColor: '#FFFFFF', border: '#17181A' },
+  { value: 'autre', emoji: '📌', labelFr: 'Autre', labelEn: 'Other', color: '#FFFFFF', textColor: '#17181A', border: '#9AA0A7' },
 ]
 
 function getEventType(value: TypeEvenement) {
@@ -106,7 +107,15 @@ export default function AgendaPage() {
       if (!user) { window.location.href = '/'; return }
       const { data: meData } = await supabase.from('animateurs').select('*').eq('id', user.id).single()
       setMe(meData)
-      await loadInterventions()
+      const list = await loadInterventions()
+      const params = new URLSearchParams(window.location.search)
+      const wanted = list.find(i => i.id === params.get('evenement'))
+      if (wanted) {
+        const d = new Date(wanted.date + 'T12:00:00')
+        setViewYear(d.getFullYear()); setViewMonth(d.getMonth()); setSelectedDay(d.getDate())
+        setSelectedIntervention(wanted)
+      }
+      if (params.has('nouveau')) setShowForm(true)
       const { data: animateursData } = await supabase.from('animateurs').select('email')
       setAllEmails((animateursData || []).map(a => a.email).filter((e): e is string => !!e))
       setLoading(false)
@@ -120,6 +129,7 @@ export default function AgendaPage() {
       .select(`*, animateur:animateurs(*), candidatures(*, animateur:animateurs(*))`)
       .order('date')
     setInterventions(data || [])
+    return (data || []) as Intervention[]
   }
 
   const refreshSelected = async (id: string) => {
@@ -201,9 +211,18 @@ export default function AgendaPage() {
     if (editMode && selectedIntervention) {
       await supabase.from('interventions').update(payload).eq('id', selectedIntervention.id)
     } else {
-      await supabase.from('interventions').insert({ ...payload, animateur_id: me.id })
-      const et2 = getEventType(fType)
-      await sendNotification({ type: 'agenda', titre: `${et2.emoji} Nouvel evenement : ${fLieu}`, contenu: `${me.nom} - ${new Date(fDate).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}`, lien: '/agenda' })
+      const { data: created, error: createError } = await supabase.from('interventions').insert({ ...payload, animateur_id: me.id }).select('id').single()
+      if (createError || !created) {
+        alert((lang === 'en' ? 'The event could not be saved: ' : 'Enregistrement impossible : ') + (createError?.message || ''))
+        setSaving(false)
+        return
+      }
+      await sendNotification({
+        type: 'agenda',
+        titre: `${getEventType(fType).labelFr}, ${fLieu}`,
+        contenu: `${new Date(fDate + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}, proposé par ${me.nom}`,
+        lien: `/agenda?evenement=${created.id}`,
+      })
       const autresEmails = allEmails.filter(e => e !== me.email)
       if (autresEmails.length > 0) {
         const et = getEventType(fType)
@@ -292,104 +311,71 @@ export default function AgendaPage() {
   if (loading) return <div className="container"><div className="empty"><p>{t('common.loading')}</p></div></div>
 
   return (
-    <div className="container" style={{ maxWidth: 900 }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: 10 }}>
+    <div className="page">
+      <header className="page-head">
         <div>
-          <div style={{ marginBottom: 6 }}>
-            <a href="/annuaire" style={{ fontSize: 13, color: 'var(--text2)' }}>← {t('espace.title')}</a>
-          </div>
-          <h1 className="page-title" style={{ marginBottom: 2 }}>{t('espace.agenda')}</h1>
-          <p style={{ fontSize: 13, color: 'var(--text2)' }}>{t('agenda.subtitle')}</p>
+          <h1>{lang === 'en' ? 'Calendar' : 'Agenda'}</h1>
+          <p>{lang === 'en' ? 'Events from the whole community.' : 'Les événements de toute la communauté.'}</p>
         </div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <LanguageSwitch />
-          <button className="btn btn-sm btn-primary" onClick={() => openNewForm()}>+ {lang === 'en' ? 'New event' : 'Nouvel événement'}</button>
-        </div>
-      </div>
+        <button className="btn btn-primary" onClick={() => openNewForm()}><Icon name="plus" size={18} />{lang === 'en' ? 'New event' : 'Nouvel événement'}</button>
+      </header>
 
-      {/* Légende types d'événements */}
-      <div style={{ display: 'flex', gap: 8, marginBottom: '1rem', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
         {EVENT_TYPES.map(et => (
-          <span key={et.value} style={{
-            display: 'inline-flex', alignItems: 'center', gap: 4,
-            fontSize: 12, padding: '3px 10px', borderRadius: 20,
-            background: et.color, color: et.textColor, border: `0.5px solid ${et.border}`
-          }}>
-            {et.emoji} {lang === 'en' ? et.labelEn : et.labelFr}
-          </span>
+          <span key={et.value} className="chip" style={{ background: et.color, color: et.textColor, boxShadow: `inset 0 0 0 1px ${et.border}` }}>{lang === 'en' ? et.labelEn : et.labelFr}</span>
         ))}
       </div>
 
-      {/* Légende statuts */}
-      <div style={{ display: 'flex', gap: 16, marginBottom: '1rem', fontSize: 12, color: 'var(--text2)', flexWrap: 'wrap' }}>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-          <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#F472B6', display: 'inline-block' }}></span>
-          {t('agenda.available')}
-        </span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-          <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#9CA3AF', display: 'inline-block' }}></span>
-          {t('agenda.full')}
-        </span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-          <span style={{ width: 10, height: 10, borderRadius: 3, background: 'var(--accent)', display: 'inline-block' }}></span>
-          {t('agenda.today')}
-        </span>
-      </div>
-
-      {/* Calendrier */}
-      <div className="card" style={{ marginBottom: '1.25rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-          <button className="btn btn-sm" onClick={prevMonth}>‹</button>
-          <span style={{ fontWeight: 600, fontSize: 16 }}>{MONTHS[viewMonth]} {viewYear}</span>
-          <button className="btn btn-sm" onClick={nextMonth}>›</button>
+      <div className="agenda">
+      <section className="cal" aria-label={lang === 'en' ? 'Calendar' : 'Calendrier'}>
+        <div className="cal-head">
+          <h2 style={{ textTransform: 'capitalize' }}>{MONTHS[viewMonth]} {viewYear}</h2>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button type="button" className="icon-btn" onClick={prevMonth} aria-label={lang === 'en' ? 'Previous month' : 'Mois précédent'}><Icon name="left" /></button>
+            <button type="button" className="icon-btn" onClick={nextMonth} aria-label={lang === 'en' ? 'Next month' : 'Mois suivant'}><Icon name="right" /></button>
+          </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4, marginBottom: 4 }}>
-          {DAYS.map(d => (
-            <div key={d} style={{ textAlign: 'center', fontSize: 11, fontWeight: 500, color: 'var(--text2)', padding: '4px 0' }}>{d}</div>
-          ))}
-        </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>
+        <div className="cal-days">{DAYS.map(d => <span key={d}>{d}</span>)}</div>
+        <div className="cal-grid">
           {cells.map((day, i) => {
-            if (!day) return <div key={i} />
+            if (!day) return <div key={i} className="cal-cell off" />
             const isToday = day === today.getDate() && viewMonth === today.getMonth() && viewYear === today.getFullYear()
-            const dayInterventions = interventionsForDay(day)
-            const hasAny = dayInterventions.length > 0
-            const isSelected = selectedDay === day
             return (
-              <div key={i} onClick={() => {
-                setSelectedDay(day)
-                setSelectedIntervention(null)
-                if (dayInterventions.length === 1) setSelectedIntervention(dayInterventions[0])
-              }}
-                style={{
-                  minHeight: 48, borderRadius: 8, padding: '4px',
-                  cursor: hasAny ? 'pointer' : 'default',
-                  background: isSelected ? 'var(--accent-bg)' : isToday ? 'var(--accent)' : 'transparent',
-                  border: isSelected ? '1.5px solid var(--accent)' : '0.5px solid transparent',
-                  transition: 'all .15s',
-                  display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2
-                }}>
-                <span style={{ fontSize: 13, fontWeight: isToday ? 600 : 400, color: isToday ? 'white' : 'var(--text)' }}>{day}</span>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 2, justifyContent: 'center' }}>
-                  {dayInterventions.map(inv => {
-                    const et = getEventType(inv.type_evenement)
-                    return (
-                      <span key={inv.id} style={{ fontSize: 10 }} title={lang === 'en' ? et.labelEn : et.labelFr}>
-                        {et.emoji}
-                      </span>
-                    )
-                  })}
-                </div>
+              <div key={i} className={selectedDay === day ? 'cal-cell on' : 'cal-cell'}>
+                <button type="button" className={isToday ? 'cal-num today' : 'cal-num'} aria-current={isToday ? 'date' : undefined}
+                  aria-label={`${day} ${MONTHS[viewMonth]}`} onClick={() => {
+                    const list = interventionsForDay(day)
+                    setSelectedDay(day)
+                    setSelectedIntervention(list.length === 1 ? list[0] : null)
+                  }}>{day}</button>
+                {interventionsForDay(day).map(inv => {
+                  const et = getEventType(inv.type_evenement)
+                  return (
+                    <button type="button" key={inv.id} className="cal-ev" style={{ background: et.color, color: et.textColor, borderColor: et.border }}
+                      aria-label={`${lang === 'en' ? et.labelEn : et.labelFr}, ${inv.lieu}`}
+                      onClick={() => { setSelectedDay(day); setSelectedIntervention(inv) }}>
+                      <span>{lang === 'en' ? et.labelEn : et.labelFr.replace(" de l'IA", '')}</span><span>{inv.lieu}</span>
+                    </button>
+                  )
+                })}
               </div>
             )
           })}
         </div>
-      </div>
+      </section>
+
+      <div className="agenda-side">
+      {!selectedDay && (
+        <div className="panel">
+          <h2>{lang === 'en' ? 'Pick a day' : 'Choisissez un jour'}</h2>
+          <p className="row-sub" style={{ marginTop: 6 }}>{lang === 'en' ? 'Its events will show here.' : 'Ses événements s’afficheront ici.'}</p>
+        </div>
+      )}
 
       {/* Liste du jour sélectionné */}
       {selectedDay && (
-        <div style={{ marginBottom: '1.25rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+        <div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
             <div style={{ fontWeight: 500, fontSize: 15 }}>
               {selectedDay} {MONTHS[viewMonth]} {viewYear}
             </div>
@@ -410,13 +396,13 @@ export default function AgendaPage() {
                   <div key={inv.id} className="card" style={{
                     cursor: 'pointer',
                     borderColor: selectedIntervention?.id === inv.id ? 'var(--accent)' : undefined,
-                    borderLeft: `3px solid ${et.border}`
+                    boxShadow: selectedIntervention?.id === inv.id ? 'inset 0 0 0 2px #17181A' : 'none'
                   }} onClick={() => setSelectedIntervention(inv)}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 2 }}>
                           <span style={{ fontSize: 11, padding: '1px 8px', borderRadius: 20, background: et.color, color: et.textColor, border: `0.5px solid ${et.border}` }}>
-                            {et.emoji} {lang === 'en' ? et.labelEn : et.labelFr}
+                            {lang === 'en' ? et.labelEn : et.labelFr}
                           </span>
                         </div>
                         <div style={{ fontWeight: 500, fontSize: 14 }}>{inv.lieu}</div>
@@ -432,7 +418,7 @@ export default function AgendaPage() {
                           complet ? (
                             <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 20, background: '#F3F4F6', color: '#6B7280', border: '0.5px solid #D1D5DB' }}>{t('agenda.full')}</span>
                           ) : (
-                            <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 20, background: '#FCE7F3', color: '#BE185D', border: '0.5px solid #F9A8D4' }}>{t('agenda.available')}</span>
+                            <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 20, background: '#FFE9D3', color: '#8A4200', border: '0.5px solid #FFC48A' }}>{t('agenda.available')}</span>
                           )
                         )}
                         {inv.type_evenement === 'fresque' && !isMine && !complet && !jaiCandidate && (
@@ -441,7 +427,7 @@ export default function AgendaPage() {
                           </button>
                         )}
                         {inv.type_evenement === 'fresque' && jaiCandidate && !isMine && (
-                          <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 20, background: 'var(--accent-bg)', color: 'var(--accent-text)', border: '0.5px solid #AFA9EC' }}>{t('agenda.candidateSent')}</span>
+                          <span style={{ fontSize: 11, padding: '2px 8px', borderRadius: 20, background: 'var(--accent-bg)', color: 'var(--accent-text)', border: '0.5px solid #FFC48A' }}>{t('agenda.candidateSent')}</span>
                         )}
                         {isMine && (
                           <button className="btn btn-sm" onClick={e => { e.stopPropagation(); openEditForm(inv) }}>{t('common.edit')}</button>
@@ -466,7 +452,7 @@ export default function AgendaPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem', flexWrap: 'wrap', gap: 8 }}>
                   <div>
                     <span style={{ fontSize: 12, padding: '2px 10px', borderRadius: 20, background: et.color, color: et.textColor, border: `0.5px solid ${et.border}`, display: 'inline-block', marginBottom: 6 }}>
-                      {et.emoji} {lang === 'en' ? et.labelEn : et.labelFr}
+                      {lang === 'en' ? et.labelEn : et.labelFr}
                     </span>
                     <div style={{ fontWeight: 600, fontSize: 16 }}>{selectedIntervention.lieu}</div>
                     <div style={{ fontSize: 13, color: 'var(--text2)', marginTop: 3 }}>
@@ -497,13 +483,13 @@ export default function AgendaPage() {
                       <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 8 }}>{t('agenda.search')}</div>
                       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                         {selectedIntervention.cherche_observateurs && (
-                          <span style={{ fontSize: 12, padding: '3px 10px', borderRadius: 20, background: '#E6F1FB', color: '#0C447C', border: '0.5px solid #85B7EB' }}>
-                            👁 {selectedIntervention.nb_observateurs} {selectedIntervention.nb_observateurs > 1 ? t('agenda.observerPlural') : t('agenda.observer')}
+                          <span style={{ fontSize: 12, padding: '3px 10px', borderRadius: 20, background: '#ECEEF0', color: '#3B4046', border: '0.5px solid #C4C8CD' }}>
+                            {selectedIntervention.nb_observateurs} {selectedIntervention.nb_observateurs > 1 ? t('agenda.observerPlural') : t('agenda.observer')}
                           </span>
                         )}
                         {selectedIntervention.cherche_coanimateur && (
                           <span style={{ fontSize: 12, padding: '3px 10px', borderRadius: 20, background: '#E1F5EE', color: '#085041', border: '0.5px solid #5DCAA5' }}>
-                            ⚡ {selectedIntervention.nb_coanimateurs} {selectedIntervention.nb_coanimateurs > 1 ? t('agenda.coanimatorPlural') : t('agenda.coanimator')}
+                            {selectedIntervention.nb_coanimateurs} {selectedIntervention.nb_coanimateurs > 1 ? t('agenda.coanimatorPlural') : t('agenda.coanimator')}
                           </span>
                         )}
                         {!selectedIntervention.cherche_observateurs && !selectedIntervention.cherche_coanimateur && (
@@ -533,8 +519,8 @@ export default function AgendaPage() {
                         <div className="form-group" style={{ marginBottom: 0 }}>
                           <label className="form-label">{t('agenda.role')}</label>
                           <select className="form-input" value={ajoutManuelRole} onChange={e => setAjoutManuelRole(e.target.value as 'observateur' | 'coanimateur')}>
-                            {selectedIntervention.cherche_observateurs && <option value="observateur">👁 {t('badge.observer')}</option>}
-                            {selectedIntervention.cherche_coanimateur && <option value="coanimateur">⚡ {t('badge.coanimator')}</option>}
+                            {selectedIntervention.cherche_observateurs && <option value="observateur">{t('badge.observer')}</option>}
+                            {selectedIntervention.cherche_coanimateur && <option value="coanimateur">{t('badge.coanimator')}</option>}
                           </select>
                         </div>
                         <button className="btn btn-primary btn-sm" onClick={handleAjoutManuel}>{t('common.add')}</button>
@@ -586,6 +572,9 @@ export default function AgendaPage() {
         </div>
       )}
 
+      </div>
+      </div>
+
       {/* Modal candidature */}
       {candidaterModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: '1rem' }}>
@@ -598,17 +587,17 @@ export default function AgendaPage() {
               <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 8 }}>{t('agenda.candidateAs')}</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {candidaterModal.cherche_observateurs && (
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', padding: '10px 12px', borderRadius: 8, border: `1.5px solid ${candidaterRole === 'observateur' ? '#85B7EB' : 'var(--border)'}`, background: candidaterRole === 'observateur' ? '#E6F1FB' : 'var(--bg)' }}
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', padding: '10px 12px', borderRadius: 8, border: `1.5px solid ${candidaterRole === 'observateur' ? '#C4C8CD' : 'var(--border)'}`, background: candidaterRole === 'observateur' ? '#ECEEF0' : 'var(--bg)' }}
                     onClick={() => setCandidaterRole('observateur')}>
                     <input type="radio" checked={candidaterRole === 'observateur'} onChange={() => setCandidaterRole('observateur')} />
-                    <span>👁 {t('badge.observer')}</span>
+                    <span>{t('badge.observer')}</span>
                   </label>
                 )}
                 {candidaterModal.cherche_coanimateur && (
                   <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', padding: '10px 12px', borderRadius: 8, border: `1.5px solid ${candidaterRole === 'coanimateur' ? '#5DCAA5' : 'var(--border)'}`, background: candidaterRole === 'coanimateur' ? '#E1F5EE' : 'var(--bg)' }}
                     onClick={() => setCandidaterRole('coanimateur')}>
                     <input type="radio" checked={candidaterRole === 'coanimateur'} onChange={() => setCandidaterRole('coanimateur')} />
-                    <span>⚡ {t('badge.coanimator')}</span>
+                    <span>{t('badge.coanimator')}</span>
                   </label>
                 )}
               </div>
@@ -686,7 +675,7 @@ export default function AgendaPage() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: '1rem' }}>
                     <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
                       <input type="checkbox" checked={fObservateurs} onChange={e => setFObservateurs(e.target.checked)} />
-                      <span style={{ fontSize: 13 }}>👁 {t('agenda.observersNeeded')}</span>
+                      <span style={{ fontSize: 13 }}>{t('agenda.observersNeeded')}</span>
                     </label>
                     {fObservateurs && (
                       <div className="form-group" style={{ marginBottom: 0, paddingLeft: 24 }}>
@@ -696,7 +685,7 @@ export default function AgendaPage() {
                     )}
                     <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
                       <input type="checkbox" checked={fCoAnim} onChange={e => setFCoAnim(e.target.checked)} />
-                      <span style={{ fontSize: 13 }}>⚡ {t('agenda.coanimatorsNeeded')}</span>
+                      <span style={{ fontSize: 13 }}>{t('agenda.coanimatorsNeeded')}</span>
                     </label>
                     {fCoAnim && (
                       <div className="form-group" style={{ marginBottom: 0, paddingLeft: 24 }}>

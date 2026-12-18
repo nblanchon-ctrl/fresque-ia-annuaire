@@ -2,15 +2,21 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 import { useLanguage, LanguageSwitch } from '@/lib/i18n'
+import Icon, { type IconName } from '@/app/components/Icon'
+
+const CARDS: { fr: string; en: string; icon: IconName; x: number; y: number; r: number; ink?: boolean }[] = [
+  { fr: 'Comprendre', en: 'Understand', icon: 'search', x: 9, y: 10, r: -5 },
+  { fr: 'Débattre', en: 'Debate', icon: 'chat', x: 39, y: 33, r: 3, ink: true },
+  { fr: 'Relier', en: 'Connect', icon: 'cards', x: 69, y: 13, r: 5 },
+  { fr: 'Décider', en: 'Decide', icon: 'check', x: 62, y: 61, r: -4 },
+  { fr: 'Animer', en: 'Facilitate', icon: 'users', x: 14, y: 63, r: 4, ink: true },
+]
 
 export default function HomePage() {
   const { t, lang } = useLanguage()
-  const [mode, setMode] = useState<'login' | 'register'>('login')
-  const [nom, setNom] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
-  const [success, setSuccess] = useState(false)
   const [loading, setLoading] = useState(false)
   const [checking, setChecking] = useState(true)
   const supabase = createClient()
@@ -26,105 +32,50 @@ export default function HomePage() {
     e.preventDefault()
     setLoading(true)
     setError('')
-    if (mode === 'login') {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
-      if (error) { setError(t('auth.loginError')); setLoading(false) }
-      else window.location.href = '/annuaire'
-    } else {
-      if (password.length < 8) { setError(t('auth.passwordTooShort')); setLoading(false); return }
-      const { error } = await supabase.auth.signUp({ email, password, options: { data: { nom } } })
-      if (error) { setError(error.message); setLoading(false) }
-      else setSuccess(true)
-    }
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    if (error) { setError(t('auth.loginError')); setLoading(false) }
+    else window.location.href = '/annuaire'
   }
 
   if (checking) return null
 
-  if (success) {
-    return (
-      <div className="auth-wrap">
-        <div className="auth-card card">
-          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 12 }}>
+  return (
+    <div className="login">
+      <div className="login-art" aria-hidden="true">
+        <svg viewBox="0 0 800 900" preserveAspectRatio="none">
+          <path d="M-20 160C220 60 260 420 420 420S560 120 760 250 620 760 380 640 60 620 -20 800" fill="none" stroke="#17181A" strokeWidth="10" strokeLinecap="round" />
+        </svg>
+        {CARDS.map(c => (
+          <div key={c.fr} className={c.ink ? 'login-card ink' : 'login-card'} style={{ left: `${c.x}%`, top: `${c.y}%`, transform: `rotate(${c.r}deg)` }}>
+            <Icon name={c.icon} size={34} /><span>{lang === 'en' ? c.en : c.fr}</span>
+          </div>
+        ))}
+      </div>
+      <main className="login-main">
+        <form className="login-box" onSubmit={handleSubmit}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+            <img src="/logo-fresque.png" alt="La Fresque de l’IA by Galances" width={172} height={95} />
             <LanguageSwitch />
           </div>
-          <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
-            <h1 style={{ fontSize: 20 }}>{t('auth.checkEmail')}</h1>
+          <div>
+            <h1>{lang === 'en' ? 'The facilitators’ space' : 'L’espace des animateurs'}</h1>
+            <p style={{ marginTop: 10, fontSize: 17, color: 'var(--text2)' }}>{lang === 'en' ? 'Log in to join the network.' : 'Connectez-vous pour retrouver le réseau.'}</p>
           </div>
-          <p style={{ color: 'var(--text2)', fontSize: 14, textAlign: 'center' }}>
-            {t('auth.confirmationSent')} <strong>{email}</strong>.
+          {error && <div className="alert alert-error" role="alert" style={{ margin: 0 }}>{error}</div>}
+          <div>
+            <label className="form-label" htmlFor="email">{t('auth.email')}</label>
+            <input id="email" className="form-input" type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" />
+          </div>
+          <div>
+            <label className="form-label" htmlFor="password">{t('auth.password')}</label>
+            <input id="password" className="form-input" type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" />
+          </div>
+          <button className="btn btn-ink" type="submit" disabled={loading}>{loading ? '…' : t('auth.submitLogin')}</button>
+          <p style={{ color: 'var(--text2)' }}>{lang === 'en' ? 'Trouble logging in?' : 'Un problème pour entrer ?'}{' '}
+            <a className="link" href="mailto:n.blanchon@galancesconseil.fr?subject=Probl%C3%A8me%20de%20connexion%20%E2%80%94%20Espace%20Fresque%20de%20l%27IA&body=Bonjour%2C%0A%0AJe%20n%27arrive%20pas%20%C3%A0%20me%20connecter%20%C3%A0%20mon%20espace%20animateur.%0A%0AMon%20email%20%3A%20%0A%0AMerci%20de%20votre%20aide.">{lang === 'en' ? 'Contact the admin' : 'Contacter l’admin'}</a>
           </p>
-          <button className="btn btn-primary" style={{ width: '100%', marginTop: '1.25rem' }}
-            onClick={() => { setSuccess(false); setMode('login') }}>
-            {t('auth.backToLogin')}
-          </button>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="auth-wrap">
-      <div className="auth-card card">
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
-          <LanguageSwitch />
-        </div>
-        <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-          <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--accent)', marginBottom: 8 }}>{t('auth.brand')}</div>
-          <h1 style={{ fontSize: 22, fontWeight: 600 }}>
-            {mode === 'login' ? t('auth.loginEspace') : t('auth.register')}
-          </h1>
-          <p style={{ color: 'var(--text2)', fontSize: 14, marginTop: 4 }}>
-            {mode === 'login' ? t('auth.loginEspaceSubtitle') : t('auth.registerSubtitle')}
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', background: 'var(--bg2)', borderRadius: 'var(--radius)', padding: 3, marginBottom: '1.25rem', gap: 3 }}>
-          {(['login', 'register'] as const).map(m => (
-            <button key={m} onClick={() => { setMode(m); setError('') }}
-              style={{ flex: 1, padding: '7px', borderRadius: 'calc(var(--radius) - 2px)', border: 'none', cursor: 'pointer', fontWeight: 500, fontSize: 13, transition: 'all .15s',
-                background: mode === m ? 'var(--bg)' : 'transparent',
-                color: mode === m ? 'var(--text)' : 'var(--text2)' }}>
-              {m === 'login' ? t('auth.loginTab') : t('auth.registerTab')}
-            </button>
-          ))}
-        </div>
-
-        {error && <div className="alert alert-error">{error}</div>}
-
-        <form onSubmit={handleSubmit}>
-          {mode === 'register' && (
-            <div className="form-group">
-              <label className="form-label">{t('auth.fullName')}</label>
-              <input className="form-input" type="text" value={nom}
-                onChange={e => setNom(e.target.value)} required placeholder="Marie Dupont" />
-            </div>
-          )}
-          <div className="form-group">
-            <label className="form-label">{t('auth.email')}</label>
-            <input className="form-input" type="email" value={email}
-              onChange={e => setEmail(e.target.value)} required autoComplete="email" />
-          </div>
-          <div className="form-group">
-            <label className="form-label">{t('auth.password')}{mode === 'register' && t('auth.passwordMin')}</label>
-            <input className="form-input" type="password" value={password}
-              onChange={e => setPassword(e.target.value)} required
-              autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />
-          </div>
-          <button className="btn btn-primary" type="submit" style={{ width: '100%', marginTop: 4 }} disabled={loading}>
-            {loading ? '…' : mode === 'login' ? t('auth.submitLogin') : t('auth.submitRegister')}
-          </button>
-          {mode === 'login' && (
-            <div style={{ textAlign: 'center', marginTop: 12 }}>
-              <a
-                href="mailto:n.blanchon@galancesconseil.fr?subject=Probl%C3%A8me%20de%20connexion%20%E2%80%94%20Espace%20Fresque%20de%20l%27IA&body=Bonjour%2C%0A%0AJe%20n%27arrive%20pas%20%C3%A0%20me%20connecter%20%C3%A0%20mon%20espace%20animateur.%0A%0AMon%20email%20%3A%20%0A%0AMerci%20de%20votre%20aide."
-                style={{ fontSize: 13, color: 'var(--accent)' }}
-              >
-                {lang === 'en' ? 'Contact the admin' : 'Contacter l’admin'}
-              </a>
-            </div>
-          )}
         </form>
-      </div>
+      </main>
     </div>
   )
 }

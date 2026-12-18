@@ -18,7 +18,7 @@ type Doc = { id:string; categorie:string; nom:string; file_name:string; file_url
 type Evenement = { id:string; name:string; date_debut:string; date_fin:string|null; description:string|null; created_by:string|null }
 
 const STATUTS = {
-  contacte:   {labelFr:'Contacte',    labelEn:'Contacted',  bg:'#E6F1FB',color:'#0C447C',border:'#85B7EB'},
+  contacte:   {labelFr:'Contacte',    labelEn:'Contacted',  bg:'#ECEEF0',color:'#3B4046',border:'#C4C8CD'},
   rdv_fait:   {labelFr:'RDV fait',    labelEn:'Meeting done', bg:'#FAEEDA',color:'#633806',border:'#EF9F27'},
   accepte:    {labelFr:'Accepte',     labelEn:'Accepted',     bg:'#D7FFB8',color:'#2B7400',border:'#58CC02'},
   refuse:     {labelFr:'Refuse',      labelEn:'Declined',     bg:'#FFDFE0',color:'#CC0000',border:'#FF4B4B'},
@@ -92,7 +92,7 @@ function DocViewer({doc, onClose}:{doc:Doc; onClose:()=>void}) {
   return (
     <div style={{position:'fixed',inset:0,zIndex:200,background:'rgba(0,0,0,0.8)',display:'flex',flexDirection:'column'}}>
       {/* Header */}
-      <div style={{background:'#1a1a2e',padding:'12px 16px',display:'flex',alignItems:'center',gap:12,flexShrink:0}}>
+      <div style={{background:'#17181A',padding:'12px 16px',display:'flex',alignItems:'center',gap:12,flexShrink:0}}>
         <span style={{fontSize:20}}>{fileEmoji(doc.file_type,doc.file_name)}</span>
         <div style={{flex:1,minWidth:0}}>
           <div style={{fontWeight:700,fontSize:14,color:'white',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{doc.nom}</div>
@@ -121,10 +121,10 @@ function DocViewer({doc, onClose}:{doc:Doc; onClose:()=>void}) {
         {!loading&&!isHtml(doc.file_type,doc.file_name)&&!isImage(doc.file_type,doc.file_name)&&!isPdf(doc.file_type,doc.file_name)&&!htmlContent&&(
           <div style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',height:'100%',gap:16}}>
             <span style={{fontSize:64}}>{fileEmoji(doc.file_type,doc.file_name)}</span>
-            <div style={{fontSize:16,fontWeight:600,color:'#1a1a2e'}}>{doc.nom}</div>
+            <div style={{fontSize:16,fontWeight:600,color:'#17181A'}}>{doc.nom}</div>
             <div style={{fontSize:13,color:'#888'}}>Aperçu non disponible pour ce type de fichier.</div>
             <a href={safeUrl(doc.file_url)} download={doc.file_name}
-              style={{padding:'10px 24px',borderRadius:12,background:'#1a1a2e',color:'white',textDecoration:'none',fontSize:14,fontWeight:700}}>
+              style={{padding:'10px 24px',borderRadius:12,background:'#17181A',color:'white',textDecoration:'none',fontSize:14,fontWeight:700}}>
               ↓ Télécharger
             </a>
           </div>
@@ -157,18 +157,18 @@ function DocSection({title,emoji,desc,categorie,docs,me,isAdmin,uploading,onUplo
         </div>
         <div style={{display:'flex',gap:6,flexShrink:0}}>
           <button onClick={()=>setShowLinkForm(v=>!v)}
-            style={{padding:'6px 12px',borderRadius:10,background:showLinkForm?'#534AB7':'#EEEDFE',color:showLinkForm?'white':'#3C3489',border:'1.5px solid #AFA9EC',fontWeight:600,fontSize:12,cursor:'pointer'}}>
+            style={{padding:'6px 12px',borderRadius:10,background:showLinkForm?'#17181A':'#FFE9D3',color:showLinkForm?'white':'#8A4200',border:'1.5px solid #FFC48A',fontWeight:600,fontSize:12,cursor:'pointer'}}>
             🔗 Lien
           </button>
           <button onClick={()=>inputRef.current?.click()} disabled={uploading}
-            style={{padding:'6px 12px',borderRadius:10,background:uploading?'#E5E5E5':'#1a1a2e',color:uploading?'#888':'white',border:'none',fontWeight:600,fontSize:12,cursor:uploading?'default':'pointer'}}>
+            style={{padding:'6px 12px',borderRadius:10,background:uploading?'#E5E5E5':'#17181A',color:uploading?'#888':'white',border:'none',fontWeight:600,fontSize:12,cursor:uploading?'default':'pointer'}}>
             {uploading?'⏳':'📎 Fichier'}
           </button>
         </div>
         <input ref={inputRef} type="file" multiple style={{display:'none'}} onChange={e=>e.target.files&&onUpload(e.target.files)}/>
       </div>
       {showLinkForm&&(
-        <div style={{padding:'12px 16px',background:'#F8F9FF',borderBottom:'1px solid #F0F0F0',display:'flex',gap:8,flexWrap:'wrap',alignItems:'flex-end'}}>
+        <div style={{padding:'12px 16px',background:'#FFF8F1',borderBottom:'1px solid #F0F0F0',display:'flex',gap:8,flexWrap:'wrap',alignItems:'flex-end'}}>
           <div style={{flex:2,minWidth:140}}>
             <div style={{fontSize:11,fontWeight:600,marginBottom:4,color:'#555'}}>Nom du lien</div>
             <input value={linkNom} onChange={e=>setLinkNom(e.target.value)} placeholder="Ex : Kit de com Tour de France"
@@ -181,7 +181,7 @@ function DocSection({title,emoji,desc,categorie,docs,me,isAdmin,uploading,onUplo
           </div>
           <button onClick={()=>{if(linkNom&&linkUrl){onAddLink(linkNom,linkUrl,categorie as 'kit_com'|'documentation');setLinkNom('');setLinkUrl('');setShowLinkForm(false)}}}
             disabled={!linkNom.trim()||!linkUrl.trim()}
-            style={{padding:'7px 16px',borderRadius:8,background:linkNom&&linkUrl?'#534AB7':'#E5E5E5',color:linkNom&&linkUrl?'white':'#888',border:'none',fontWeight:700,fontSize:12,cursor:linkNom&&linkUrl?'pointer':'default'}}>
+            style={{padding:'7px 16px',borderRadius:8,background:linkNom&&linkUrl?'#17181A':'#E5E5E5',color:linkNom&&linkUrl?'white':'#888',border:'none',fontWeight:700,fontSize:12,cursor:linkNom&&linkUrl?'pointer':'default'}}>
             Ajouter
           </button>
         </div>
@@ -195,12 +195,12 @@ function DocSection({title,emoji,desc,categorie,docs,me,isAdmin,uploading,onUplo
         )}
         {docs.map(d=>(
           <div key={d.id} style={{display:'flex',alignItems:'center',gap:10,padding:'10px 12px',borderRadius:12,border:'1.5px solid #F0F0F0',background:'#FAFAFA',marginBottom:6,transition:'all .15s',cursor:'pointer'}}
-            onMouseEnter={e=>{(e.currentTarget as HTMLDivElement).style.borderColor='#1a1a2e';(e.currentTarget as HTMLDivElement).style.background='#F5F5FF'}}
+            onMouseEnter={e=>{(e.currentTarget as HTMLDivElement).style.borderColor='#17181A';(e.currentTarget as HTMLDivElement).style.background='#F5F5FF'}}
             onMouseLeave={e=>{(e.currentTarget as HTMLDivElement).style.borderColor='#F0F0F0';(e.currentTarget as HTMLDivElement).style.background='#FAFAFA'}}
             onClick={()=>!d.is_external&&setViewingDoc(d)}>
             <span style={{fontSize:26,flexShrink:0}}>{d.is_external?'🔗':fileEmoji(d.file_type,d.file_name)}</span>
             <div style={{flex:1,minWidth:0}}>
-              <div style={{fontSize:13,fontWeight:700,color:'#1a1a2e',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{d.nom}</div>
+              <div style={{fontSize:13,fontWeight:700,color:'#17181A',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{d.nom}</div>
               <div style={{fontSize:11,color:'#888',marginTop:1}}>
                 {d.ani?.nom}
                 {d.file_size?<span> · {formatSize(d.file_size)}</span>:null}
@@ -210,12 +210,12 @@ function DocSection({title,emoji,desc,categorie,docs,me,isAdmin,uploading,onUplo
             <div style={{display:'flex',gap:5,flexShrink:0}} onClick={e=>e.stopPropagation()}>
               {d.is_external
                 ? <a href={safeUrl(d.file_url)} target="_blank" rel="noopener noreferrer" onClick={e=>e.stopPropagation()}
-                    style={{padding:'5px 12px',borderRadius:8,background:'#E6F1FB',color:'#0C447C',textDecoration:'none',fontSize:12,fontWeight:600}}>
+                    style={{padding:'5px 12px',borderRadius:8,background:'#ECEEF0',color:'#3B4046',textDecoration:'none',fontSize:12,fontWeight:600}}>
                     Ouvrir ↗
                   </a>
                 : <>
                     <button onClick={()=>setViewingDoc(d)}
-                      style={{padding:'5px 12px',borderRadius:8,background:'#E6F1FB',color:'#0C447C',border:'none',fontSize:12,fontWeight:600,cursor:'pointer'}}>
+                      style={{padding:'5px 12px',borderRadius:8,background:'#ECEEF0',color:'#3B4046',border:'none',fontSize:12,fontWeight:600,cursor:'pointer'}}>
                       Ouvrir
                     </button>
                     <a href={safeUrl(d.file_url)} download={d.file_name} onClick={e=>e.stopPropagation()}
@@ -447,7 +447,7 @@ export default function CRMEvenementPage() {
         @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
         @keyframes popIn{0%{transform:scale(0.88);opacity:0}100%{transform:scale(1);opacity:1}}
         .ev-tab{padding:10px 16px;border:none;background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:#888;border-bottom:2.5px solid transparent;white-space:nowrap}
-        .ev-tab.active{color:#1a1a2e;font-weight:800;border-bottom-color:#1a1a2e}
+        .ev-tab.active{color:#17181A;font-weight:800;border-bottom-color:#17181A}
         .modal-bg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;padding:16px}
         .modal-box{background:white;border-radius:20px;width:100%;max-width:440px;animation:popIn .25s ease}
         .modal-head{padding:18px 20px 0;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
@@ -465,7 +465,7 @@ export default function CRMEvenementPage() {
           <div style={{display:'flex',alignItems:'center',gap:12}}>
             <Link href="/crm/evenements" style={{color:'#888',textDecoration:'none',fontSize:20}}>&#8592;</Link>
             <div>
-              <div style={{fontWeight:800,fontSize:15,color:'#1a1a2e'}}>{event.name}</div>
+              <div style={{fontWeight:800,fontSize:15,color:'#17181A'}}>{event.name}</div>
               <div style={{fontSize:11,color:'#888'}}>{new Date(event.date_debut).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}{event.date_fin&&event.date_fin!==event.date_debut&&` - ${new Date(event.date_fin).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}`}</div>
             </div>
           </div>
@@ -489,10 +489,10 @@ export default function CRMEvenementPage() {
           <div style={{background:'white',borderRadius:16,border:'1.5px solid #E5E5E5',overflow:'hidden',marginBottom:16}}>
             <div style={{padding:'14px 18px',borderBottom:'1px solid #F0F0F0',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
               <span style={{fontWeight:800,fontSize:15}}>{t2("Membres de l'evenement",'Event members')}</span>
-              <button onClick={()=>setShowAddMembre(!showAddMembre)} style={{padding:'6px 14px',borderRadius:10,background:'#1a1a2e',color:'white',border:'none',fontWeight:600,fontSize:12,cursor:'pointer'}}>{showAddMembre?t2('Fermer','Close'):'+ '+t2('Ajouter','Add')}</button>
+              <button onClick={()=>setShowAddMembre(!showAddMembre)} style={{padding:'6px 14px',borderRadius:10,background:'#17181A',color:'white',border:'none',fontWeight:600,fontSize:12,cursor:'pointer'}}>{showAddMembre?t2('Fermer','Close'):'+ '+t2('Ajouter','Add')}</button>
             </div>
             {showAddMembre&&nonMembres.length>0&&(
-              <div style={{padding:'10px 16px',background:'#F8F9FF',borderBottom:'1px solid #F0F0F0',display:'flex',flexWrap:'wrap',gap:6}}>
+              <div style={{padding:'10px 16px',background:'#FFF8F1',borderBottom:'1px solid #F0F0F0',display:'flex',flexWrap:'wrap',gap:6}}>
                 {nonMembres.map(a=>(
                   <button key={a.id} onClick={()=>addMembre(a.id)} style={{display:'flex',alignItems:'center',gap:6,padding:'5px 12px',borderRadius:20,border:'1.5px solid #E5E5E5',background:'white',cursor:'pointer',fontSize:12,fontWeight:600}}>
                     <Avatar ani={a} size={20}/>{a.nom}
@@ -507,7 +507,7 @@ export default function CRMEvenementPage() {
                     <Avatar ani={m.ani} size={36}/>
                     <div style={{flex:1}}>
                       <div style={{fontWeight:700,fontSize:13}}>{m.ani?.nom}</div>
-                      {m.role&&<div style={{fontSize:12,color:'#534AB7',fontWeight:600}}>{m.role}</div>}
+                      {m.role&&<div style={{fontSize:12,color:'#17181A',fontWeight:600}}>{m.role}</div>}
                       {m.notes_role&&<div style={{fontSize:11,color:'#888',marginTop:2}}>{m.notes_role}</div>}
                     </div>
                     <div style={{display:'flex',gap:5}}>
@@ -516,10 +516,10 @@ export default function CRMEvenementPage() {
                     </div>
                   </div>
                   {editMembre===m.animateur_id&&(
-                    <div style={{padding:'12px 14px',background:'#F8F9FF',borderTop:'1px solid #F0F0F0',display:'flex',flexDirection:'column',gap:8}}>
+                    <div style={{padding:'12px 14px',background:'#FFF8F1',borderTop:'1px solid #F0F0F0',display:'flex',flexDirection:'column',gap:8}}>
                       <input value={membreForm.role} onChange={e=>setMembreForm(f=>({...f,role:e.target.value}))} placeholder={t2("Role dans l'evenement (ex : Coordinateur, Accueil...)","Role in the event (e.g. Coordinator, Welcome...)")} className="fi" style={{fontSize:12}}/>
                       <textarea value={membreForm.notes_role} onChange={e=>setMembreForm(f=>({...f,notes_role:e.target.value}))} placeholder={t2("Notes d'organisation pour ce role...","Organisation notes for this role...")} rows={2} className="fi" style={{resize:'none'}}/>
-                      <button onClick={()=>saveMembre(m.animateur_id)} style={{alignSelf:'flex-end',padding:'6px 16px',borderRadius:8,background:'#1a1a2e',color:'white',border:'none',fontWeight:700,fontSize:12,cursor:'pointer'}}>{t2('Sauvegarder','Save')}</button>
+                      <button onClick={()=>saveMembre(m.animateur_id)} style={{alignSelf:'flex-end',padding:'6px 16px',borderRadius:8,background:'#17181A',color:'white',border:'none',fontWeight:700,fontSize:12,cursor:'pointer'}}>{t2('Sauvegarder','Save')}</button>
                     </div>
                   )}
                 </div>
@@ -531,7 +531,7 @@ export default function CRMEvenementPage() {
           <div style={{background:'white',borderRadius:16,border:'1.5px solid #E5E5E5',overflow:'hidden'}}>
             <div style={{padding:'14px 18px',borderBottom:'1px solid #F0F0F0',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
               <span style={{fontWeight:800,fontSize:15}}>{t2('Planning partage','Shared planning')}</span>
-              <button onClick={()=>setShowActionModal(true)} style={{padding:'6px 14px',borderRadius:10,background:'#1a1a2e',color:'white',border:'none',fontWeight:600,fontSize:12,cursor:'pointer'}}>+ {t2('Action','Action')}</button>
+              <button onClick={()=>setShowActionModal(true)} style={{padding:'6px 14px',borderRadius:10,background:'#17181A',color:'white',border:'none',fontWeight:600,fontSize:12,cursor:'pointer'}}>+ {t2('Action','Action')}</button>
             </div>
             <div style={{padding:'12px 16px'}}>
               {actions.length===0&&<div style={{textAlign:'center',padding:'16px',color:'#888',fontSize:13}}>{t2('Aucune action planifiee.','No planned actions.')}</div>}
@@ -545,7 +545,7 @@ export default function CRMEvenementPage() {
                       {a.statut==='fait'?'v':''}
                     </button>
                     <div style={{flex:1}}>
-                      <div style={{fontSize:13,fontWeight:600,color:a.statut==='fait'?'#888':'#1a1a2e',textDecoration:a.statut==='fait'?'line-through':'none'}}>{a.titre}</div>
+                      <div style={{fontSize:13,fontWeight:600,color:a.statut==='fait'?'#888':'#17181A',textDecoration:a.statut==='fait'?'line-through':'none'}}>{a.titre}</div>
                       {a.description&&<div style={{fontSize:11,color:'#888'}}>{a.description}</div>}
                     </div>
                     {a.ani&&<Avatar ani={a.ani} size={22}/>}
@@ -561,11 +561,11 @@ export default function CRMEvenementPage() {
         {/* ══ PROSPECTION ══ */}
         {tab==='prospection'&&<div>
           <div style={{display:'flex',gap:6,flexWrap:'wrap',marginBottom:16,alignItems:'center'}}>
-            <button onClick={()=>setSgFilter('global')} style={{padding:'6px 14px',borderRadius:20,border:`1.5px solid ${sgFilter==='global'?'#1a1a2e':'#E5E5E5'}`,background:sgFilter==='global'?'#1a1a2e':'white',color:sgFilter==='global'?'white':'#555',fontSize:12,cursor:'pointer',fontWeight:600}}>Global</button>
+            <button onClick={()=>setSgFilter('global')} style={{padding:'6px 14px',borderRadius:20,border:`1.5px solid ${sgFilter==='global'?'#17181A':'#E5E5E5'}`,background:sgFilter==='global'?'#17181A':'white',color:sgFilter==='global'?'white':'#555',fontSize:12,cursor:'pointer',fontWeight:600}}>Global</button>
             {sousGroupes.map(sg=>(
-              <button key={sg.id} onClick={()=>setSgFilter(sg.id)} style={{padding:'6px 14px',borderRadius:20,border:`1.5px solid ${sgFilter===sg.id?'#534AB7':'#E5E5E5'}`,background:sgFilter===sg.id?'#534AB7':'white',color:sgFilter===sg.id?'white':'#555',fontSize:12,cursor:'pointer',fontWeight:600}}>{sg.name}</button>
+              <button key={sg.id} onClick={()=>setSgFilter(sg.id)} style={{padding:'6px 14px',borderRadius:20,border:`1.5px solid ${sgFilter===sg.id?'#17181A':'#E5E5E5'}`,background:sgFilter===sg.id?'#17181A':'white',color:sgFilter===sg.id?'white':'#555',fontSize:12,cursor:'pointer',fontWeight:600}}>{sg.name}</button>
             ))}
-            <button onClick={()=>{setShowProspectModal(true);setProspectForm(f=>({...f,sous_groupe_id:sgFilter==='global'?'':sgFilter}))}} style={{marginLeft:'auto',padding:'7px 16px',borderRadius:10,background:'#1a1a2e',color:'white',border:'none',fontWeight:700,fontSize:12,cursor:'pointer'}}>+ {t2('Organisation','Organisation')}</button>
+            <button onClick={()=>{setShowProspectModal(true);setProspectForm(f=>({...f,sous_groupe_id:sgFilter==='global'?'':sgFilter}))}} style={{marginLeft:'auto',padding:'7px 16px',borderRadius:10,background:'#17181A',color:'white',border:'none',fontWeight:700,fontSize:12,cursor:'pointer'}}>+ {t2('Organisation','Organisation')}</button>
           </div>
           {STATUT_ORDER.map(statut=>{
             const s=STATUTS[statut as keyof typeof STATUTS]
@@ -584,7 +584,7 @@ export default function CRMEvenementPage() {
                         <div style={{flex:1}}>
                           <div style={{fontWeight:800,fontSize:14,marginBottom:4}}>{p.name}</div>
                           <div style={{display:'flex',gap:4,flexWrap:'wrap'}}>
-                            {p.secteur&&<span style={{padding:'2px 8px',borderRadius:20,background:'#EEEDFE',color:'#3C3489',fontSize:11,fontWeight:600}}>{p.secteur}</span>}
+                            {p.secteur&&<span style={{padding:'2px 8px',borderRadius:20,background:'#FFE9D3',color:'#8A4200',fontSize:11,fontWeight:600}}>{p.secteur}</span>}
                             {p.region&&<span style={{padding:'2px 8px',borderRadius:20,background:'#F0F0F4',color:'#555',fontSize:11}}>{p.region}</span>}
                           </div>
                         </div>
@@ -596,7 +596,7 @@ export default function CRMEvenementPage() {
                           ))}
                         </div>
                       </div>
-                      <button onClick={()=>setExpandedProspect(expandedProspect===p.id?null:p.id)} style={{background:'none',border:'none',cursor:'pointer',fontSize:12,color:'#534AB7',fontWeight:600,padding:0}}>
+                      <button onClick={()=>setExpandedProspect(expandedProspect===p.id?null:p.id)} style={{background:'none',border:'none',cursor:'pointer',fontSize:12,color:'#17181A',fontWeight:600,padding:0}}>
                         {expandedProspect===p.id?t2('Reduire','Collapse'):t2('Voir','View')} ({(p.contacts||[]).length} {t2('contacts','contacts')}, {(p.commentaires||[]).length} {t2('commentaires','comments')})
                       </button>
                     </div>
@@ -627,7 +627,7 @@ export default function CRMEvenementPage() {
                           <div style={{display:'flex',gap:8}}>
                             <Avatar ani={me} size={26}/>
                             <input value={newComment[p.id]||''} onChange={e=>setNewComment(prev=>({...prev,[p.id]:e.target.value}))} placeholder={t2('Ajouter un commentaire...','Add a comment...')} style={{flex:1,padding:'7px 10px',borderRadius:8,border:'1.5px solid #E5E5E5',fontSize:12,outline:'none'}} onKeyDown={e=>{if(e.key==='Enter')postComment(p.id)}}/>
-                            <button onClick={()=>postComment(p.id)} style={{padding:'7px 12px',borderRadius:8,background:'#1a1a2e',color:'white',border:'none',fontSize:12,cursor:'pointer'}}>ok</button>
+                            <button onClick={()=>postComment(p.id)} style={{padding:'7px 12px',borderRadius:8,background:'#17181A',color:'white',border:'none',fontSize:12,cursor:'pointer'}}>ok</button>
                           </div>
                         </div>
                       </div>
@@ -643,7 +643,7 @@ export default function CRMEvenementPage() {
         {/* ══ SOUS-GROUPES ══ */}
         {tab==='sousgroupes'&&<div>
           <div style={{display:'flex',justifyContent:'flex-end',marginBottom:14}}>
-            <button onClick={()=>setShowSGModal(true)} style={{padding:'8px 16px',borderRadius:10,background:'#1a1a2e',color:'white',border:'none',fontWeight:700,fontSize:13,cursor:'pointer'}}>+ {t2('Sous-groupe','Sub-group')}</button>
+            <button onClick={()=>setShowSGModal(true)} style={{padding:'8px 16px',borderRadius:10,background:'#17181A',color:'white',border:'none',fontWeight:700,fontSize:13,cursor:'pointer'}}>+ {t2('Sous-groupe','Sub-group')}</button>
           </div>
           {sousGroupes.length===0&&<div style={{textAlign:'center',padding:'40px',color:'#888',background:'white',borderRadius:16,border:'1.5px solid #E5E5E5'}}><div style={{fontWeight:700}}>{t2('Aucun sous-groupe','No sub-groups')}</div><div style={{fontSize:13,marginTop:4}}>{t2('Creez des sous-ensembles regionaux, thematiques ou par secteur.','Create regional, thematic or sector sub-groups.')}</div></div>}
           <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(250px,1fr))',gap:12}}>
@@ -656,12 +656,12 @@ export default function CRMEvenementPage() {
                       <div style={{fontWeight:800,fontSize:14}}>{sg.name}</div>
                       <button onClick={async()=>{if(!confirm('Supprimer ?')) return;await supabase.from('crm_evenement_sous_groupes').delete().eq('id',sg.id);setSousGroupes(prev=>prev.filter(s=>s.id!==sg.id))}} style={{background:'none',border:'none',cursor:'pointer',color:'#CCC',fontSize:14}}>x</button>
                     </div>
-                    {sg.type&&<span style={{padding:'2px 8px',borderRadius:20,background:'#EEEDFE',color:'#3C3489',fontSize:11,fontWeight:600}}>{sg.type}</span>}
+                    {sg.type&&<span style={{padding:'2px 8px',borderRadius:20,background:'#FFE9D3',color:'#8A4200',fontSize:11,fontWeight:600}}>{sg.type}</span>}
                     {sg.description&&<div style={{fontSize:12,color:'#888',marginTop:6}}>{sg.description}</div>}
                   </div>
                   <div style={{padding:'10px 16px'}}>
                     <div style={{fontSize:12,color:'#888',marginBottom:6}}>{sgp.length} organisation{sgp.length!==1?'s':''}</div>
-                    <button onClick={()=>{setTab('prospection' as typeof tab);setSgFilter(sg.id)}} style={{width:'100%',padding:'7px',borderRadius:8,border:'1.5px solid #E5E5E5',background:'white',fontSize:12,cursor:'pointer',fontWeight:600,color:'#534AB7'}}>{t2('Voir la prospection','View prospecting')}</button>
+                    <button onClick={()=>{setTab('prospection' as typeof tab);setSgFilter(sg.id)}} style={{width:'100%',padding:'7px',borderRadius:8,border:'1.5px solid #E5E5E5',background:'white',fontSize:12,cursor:'pointer',fontWeight:600,color:'#17181A'}}>{t2('Voir la prospection','View prospecting')}</button>
                   </div>
                 </div>
               )
@@ -671,28 +671,28 @@ export default function CRMEvenementPage() {
 
         {/* ══ JOUR J ══ */}
         {tab==='jourj'&&<div>
-          <div style={{background:'#E6F1FB',borderRadius:12,padding:'12px 14px',marginBottom:14,border:'1.5px solid #85B7EB'}}>
-            <div style={{fontWeight:700,fontSize:13,color:'#0C447C',marginBottom:3}}>{t2('Mode Jour J','Day J Mode')}</div>
-            <div style={{fontSize:12,color:'#0C447C'}}>{t2('Enregistrez les personnes rencontrees. Elles pourront etre transferees dans le CRM global.','Record the people you meet. They can be transferred to the global CRM.')}</div>
+          <div style={{background:'#ECEEF0',borderRadius:12,padding:'12px 14px',marginBottom:14,border:'1.5px solid #C4C8CD'}}>
+            <div style={{fontWeight:700,fontSize:13,color:'#3B4046',marginBottom:3}}>{t2('Mode Jour J','Day J Mode')}</div>
+            <div style={{fontSize:12,color:'#3B4046'}}>{t2('Enregistrez les personnes rencontrees. Elles pourront etre transferees dans le CRM global.','Record the people you meet. They can be transferred to the global CRM.')}</div>
           </div>
           <div style={{display:'flex',justifyContent:'flex-end',marginBottom:12}}>
-            <button onClick={()=>setShowJJModal(true)} style={{padding:'8px 16px',borderRadius:10,background:'#1a1a2e',color:'white',border:'none',fontWeight:700,fontSize:13,cursor:'pointer'}}>+ t2('Contact','Contact')</button>
+            <button onClick={()=>setShowJJModal(true)} style={{padding:'8px 16px',borderRadius:10,background:'#17181A',color:'white',border:'none',fontWeight:700,fontSize:13,cursor:'pointer'}}>+ t2('Contact','Contact')</button>
           </div>
           {jourJList.length===0&&<div style={{textAlign:'center',padding:'40px',color:'#888',background:'white',borderRadius:16,border:'1.5px solid #E5E5E5'}}><div style={{fontWeight:700}}>{t2('Aucun contact enregistre','No contacts recorded')}</div></div>}
           {jourJList.map(jj=>(
             <div key={jj.id} style={{background:'white',borderRadius:12,border:`1.5px solid ${jj.transferred?'#58CC02':'#E5E5E5'}`,padding:'12px 16px',display:'flex',gap:12,alignItems:'flex-start',marginBottom:8,animation:'fadeIn .3s ease'}}>
               <div style={{flex:1}}>
                 <div style={{fontWeight:700,fontSize:14}}>{jj.name}</div>
-                {jj.organisation&&<div style={{fontSize:12,color:'#534AB7',fontWeight:600}}>{jj.organisation}</div>}
+                {jj.organisation&&<div style={{fontSize:12,color:'#17181A',fontWeight:600}}>{jj.organisation}</div>}
                 <div style={{display:'flex',gap:10,marginTop:4,flexWrap:'wrap'}}>
-                  {jj.email&&<a href={`mailto:${jj.email}`} style={{fontSize:12,color:'#0C447C',textDecoration:'none'}}>{jj.email}</a>}
-                  {jj.phone&&<a href={`tel:${jj.phone}`} style={{fontSize:12,color:'#0C447C',textDecoration:'none'}}>{jj.phone}</a>}
+                  {jj.email&&<a href={`mailto:${jj.email}`} style={{fontSize:12,color:'#3B4046',textDecoration:'none'}}>{jj.email}</a>}
+                  {jj.phone&&<a href={`tel:${jj.phone}`} style={{fontSize:12,color:'#3B4046',textDecoration:'none'}}>{jj.phone}</a>}
                 </div>
                 {jj.notes&&<div style={{fontSize:12,color:'#888',marginTop:4}}>{jj.notes}</div>}
               </div>
               {jj.transferred
                 ?<span style={{padding:'4px 10px',borderRadius:20,background:'#D7FFB8',color:'#2B7400',fontSize:11,fontWeight:700,flexShrink:0}}>{t2('Dans le CRM','In CRM')}</span>
-                :<button onClick={()=>transferToGlobal(jj)} style={{padding:'5px 12px',borderRadius:8,background:'#1a1a2e',color:'white',border:'none',fontSize:11,cursor:'pointer',fontWeight:600,flexShrink:0}}>{t2('CRM global','Global CRM')}</button>}
+                :<button onClick={()=>transferToGlobal(jj)} style={{padding:'5px 12px',borderRadius:8,background:'#17181A',color:'white',border:'none',fontSize:11,cursor:'pointer',fontWeight:600,flexShrink:0}}>{t2('CRM global','Global CRM')}</button>}
             </div>
           ))}
         </div>}
@@ -725,7 +725,7 @@ export default function CRMEvenementPage() {
             <div><label style={{fontSize:11,fontWeight:600,display:'block',marginBottom:3}}>Deadline</label><input type="date" value={actionForm.deadline} onChange={e=>setActionForm(f=>({...f,deadline:e.target.value}))} className="fi-sm"/></div>
             <div><label style={{fontSize:11,fontWeight:600,display:'block',marginBottom:3}}>Assigne a</label><select value={actionForm.animateur_id} onChange={e=>setActionForm(f=>({...f,animateur_id:e.target.value}))} className="fi-sm"><option value="">Non assigne</option>{membres.map(m=><option key={m.animateur_id} value={m.animateur_id}>{m.ani?.nom}</option>)}</select></div>
           </div>
-          <button onClick={addAction} disabled={!actionForm.titre.trim()} className="btn-main" style={{background:actionForm.titre.trim()?'#1a1a2e':'#E5E5E5',color:actionForm.titre.trim()?'white':'#888'}}>{t2('Ajouter','Add')}</button>
+          <button onClick={addAction} disabled={!actionForm.titre.trim()} className="btn-main" style={{background:actionForm.titre.trim()?'#17181A':'#E5E5E5',color:actionForm.titre.trim()?'white':'#888'}}>{t2('Ajouter','Add')}</button>
         </div>
       </div></div>}
 
@@ -739,7 +739,7 @@ export default function CRMEvenementPage() {
           </div>
           <div><label style={{fontSize:11,fontWeight:600,display:'block',marginBottom:4}}>Statut</label><div style={{display:'flex',gap:5,flexWrap:'wrap'}}>{STATUT_ORDER.map(s=><button key={s} onClick={()=>setProspectForm(f=>({...f,statut:s}))} style={{padding:'4px 10px',borderRadius:20,border:`1.5px solid ${prospectForm.statut===s?STATUTS[s as keyof typeof STATUTS].border:'#E5E5E5'}`,background:prospectForm.statut===s?STATUTS[s as keyof typeof STATUTS].bg:'white',color:prospectForm.statut===s?STATUTS[s as keyof typeof STATUTS].color:'#888',fontSize:11,cursor:'pointer',fontWeight:600}}>{(lang==='en'?STATUTS[s as keyof typeof STATUTS].labelEn:STATUTS[s as keyof typeof STATUTS].labelFr)}</button>)}</div></div>
           {sousGroupes.length>0&&<select value={prospectForm.sous_groupe_id} onChange={e=>setProspectForm(f=>({...f,sous_groupe_id:e.target.value}))} className="fi-sm"><option value="">Global</option>{sousGroupes.map(sg=><option key={sg.id} value={sg.id}>{sg.name}</option>)}</select>}
-          <button onClick={addProspect} disabled={!prospectForm.name.trim()} className="btn-main" style={{background:prospectForm.name.trim()?'#1a1a2e':'#E5E5E5',color:prospectForm.name.trim()?'white':'#888'}}>{t2('Ajouter','Add')}</button>
+          <button onClick={addProspect} disabled={!prospectForm.name.trim()} className="btn-main" style={{background:prospectForm.name.trim()?'#17181A':'#E5E5E5',color:prospectForm.name.trim()?'white':'#888'}}>{t2('Ajouter','Add')}</button>
         </div>
       </div></div>}
 
@@ -749,7 +749,7 @@ export default function CRMEvenementPage() {
           <input value={contactForm.name} onChange={e=>setContactForm(f=>({...f,name:e.target.value}))} placeholder={t2('Nom *','Name *')} className="fi"/>
           <input value={contactForm.role_poste} onChange={e=>setContactForm(f=>({...f,role_poste:e.target.value}))} placeholder={t2('Poste','Position')} className="fi-sm"/>
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}><input type="email" value={contactForm.email} onChange={e=>setContactForm(f=>({...f,email:e.target.value}))} placeholder={t2('Email','Email')} className="fi-sm"/><input type="tel" value={contactForm.phone} onChange={e=>setContactForm(f=>({...f,phone:e.target.value}))} placeholder={t2('Tel','Phone')} className="fi-sm"/></div>
-          <button onClick={()=>addContact(showContactModal)} disabled={!contactForm.name.trim()} className="btn-main" style={{background:contactForm.name.trim()?'#1a1a2e':'#E5E5E5',color:contactForm.name.trim()?'white':'#888'}}>{t2('Ajouter','Add')}</button>
+          <button onClick={()=>addContact(showContactModal)} disabled={!contactForm.name.trim()} className="btn-main" style={{background:contactForm.name.trim()?'#17181A':'#E5E5E5',color:contactForm.name.trim()?'white':'#888'}}>{t2('Ajouter','Add')}</button>
         </div>
       </div></div>}
 
@@ -757,9 +757,9 @@ export default function CRMEvenementPage() {
         <div className="modal-head"><div style={{fontWeight:900,fontSize:15}}>Nouveau sous-groupe</div><button onClick={()=>setShowSGModal(false)} style={{background:'none',border:'none',fontSize:20,cursor:'pointer',color:'#888'}}>x</button></div>
         <div className="modal-body">
           <input value={sgForm.name} onChange={e=>setSgForm(f=>({...f,name:e.target.value}))} placeholder={t2('Nom *','Name *')} className="fi"/>
-          <div><label style={{fontSize:11,fontWeight:600,display:'block',marginBottom:4}}>Type</label><div style={{display:'flex',gap:5,flexWrap:'wrap'}}>{SG_TYPES.map(t=><button key={t} onClick={()=>setSgForm(f=>({...f,type:t}))} style={{padding:'4px 10px',borderRadius:20,border:`1.5px solid ${sgForm.type===t?'#534AB7':'#E5E5E5'}`,background:sgForm.type===t?'#EEEDFE':'white',color:sgForm.type===t?'#3C3489':'#555',fontSize:11,cursor:'pointer',fontWeight:600}}>{t}</button>)}</div></div>
+          <div><label style={{fontSize:11,fontWeight:600,display:'block',marginBottom:4}}>Type</label><div style={{display:'flex',gap:5,flexWrap:'wrap'}}>{SG_TYPES.map(t=><button key={t} onClick={()=>setSgForm(f=>({...f,type:t}))} style={{padding:'4px 10px',borderRadius:20,border:`1.5px solid ${sgForm.type===t?'#17181A':'#E5E5E5'}`,background:sgForm.type===t?'#FFE9D3':'white',color:sgForm.type===t?'#8A4200':'#555',fontSize:11,cursor:'pointer',fontWeight:600}}>{t}</button>)}</div></div>
           <textarea value={sgForm.description} onChange={e=>setSgForm(f=>({...f,description:e.target.value}))} placeholder={t2('Description','Description')} rows={2} className="fi" style={{resize:'none'}}/>
-          <button onClick={addSG} disabled={!sgForm.name.trim()} className="btn-main" style={{background:sgForm.name.trim()?'#1a1a2e':'#E5E5E5',color:sgForm.name.trim()?'white':'#888'}}>{t2('Creer','Create')}</button>
+          <button onClick={addSG} disabled={!sgForm.name.trim()} className="btn-main" style={{background:sgForm.name.trim()?'#17181A':'#E5E5E5',color:sgForm.name.trim()?'white':'#888'}}>{t2('Creer','Create')}</button>
         </div>
       </div></div>}
 
@@ -771,7 +771,7 @@ export default function CRMEvenementPage() {
           <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:8}}><input type="email" value={jjForm.email} onChange={e=>setJjForm(f=>({...f,email:e.target.value}))} placeholder={t2('Email','Email')} className="fi-sm"/><input type="tel" value={jjForm.phone} onChange={e=>setJjForm(f=>({...f,phone:e.target.value}))} placeholder={t2('Tel','Phone')} className="fi-sm"/></div>
           <textarea value={jjForm.notes} onChange={e=>setJjForm(f=>({...f,notes:e.target.value}))} placeholder={t2('Notes...','Notes...')} rows={2} className="fi" style={{resize:'none'}}/>
           {sousGroupes.length>0&&<select value={jjForm.sous_groupe_id} onChange={e=>setJjForm(f=>({...f,sous_groupe_id:e.target.value}))} className="fi-sm"><option value="">Pas de sous-groupe</option>{sousGroupes.map(sg=><option key={sg.id} value={sg.id}>{sg.name}</option>)}</select>}
-          <button onClick={addJourJ} disabled={!jjForm.name.trim()} className="btn-main" style={{background:jjForm.name.trim()?'#1a1a2e':'#E5E5E5',color:jjForm.name.trim()?'white':'#888'}}>{t2('Enregistrer','Save')}</button>
+          <button onClick={addJourJ} disabled={!jjForm.name.trim()} className="btn-main" style={{background:jjForm.name.trim()?'#17181A':'#E5E5E5',color:jjForm.name.trim()?'white':'#888'}}>{t2('Enregistrer','Save')}</button>
         </div>
       </div></div>}
     </div>

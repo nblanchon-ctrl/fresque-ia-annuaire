@@ -1,9 +1,11 @@
 'use client'
 import { useEffect, useState, useRef } from 'react'
-import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/lib/i18n'
 import { createClient } from '@/lib/supabase'
 import Link from 'next/link'
+import { sendNotification } from '@/lib/sendNotification'
+import Icon from '@/app/components/Icon'
+import Avatar from '@/app/components/Avatar'
 
 const SECTEURS = [
   'Agriculture & Agroalimentaire','Collectivités & Service public','Défense & Sécurité',
@@ -38,7 +40,6 @@ type CRMClient = {
 
 export default function CRMPage() {
   const supabase = createClient()
-  const router = useRouter()
   const { lang } = useLanguage()
   const t2 = (fr: string, en: string) => lang === 'en' ? en : fr
   const [clients, setClients] = useState<CRMClient[]>([])
@@ -49,7 +50,6 @@ export default function CRMPage() {
   const [search, setSearch] = useState('')
   const [filterSize, setFilterSize] = useState('')
   const [filterSecteur, setFilterSecteur] = useState('')
-  const [filterStatus, setFilterStatus] = useState('')
   const [showModal, setShowModal] = useState(false)
   const [showStatusPopup, setShowStatusPopup] = useState(false)
   const [newClientId, setNewClientId] = useState<string|null>(null)
@@ -112,6 +112,7 @@ export default function CRMPage() {
     }).select().single()
     setSaving(false)
     if(!error&&data){
+      await sendNotification({type:'crm',titre:`Nouvelle fiche, ${data.name}`,contenu:`Ajoutée par ${me.nom}`,lien:`/crm/clients/${data.id}`})
       setNewClientId(data.id)
       setShowModal(false)
       setShowStatusPopup(true)
@@ -140,7 +141,6 @@ export default function CRMPage() {
     return (!q||c.name.toLowerCase().includes(q)||(c.tags||[]).some(t=>t.toLowerCase().includes(q))||(c.secteur||'').toLowerCase().includes(q))
       &&(!filterSize||c.size===filterSize)
       &&(!filterSecteur||(c.secteur||'').includes(filterSecteur))
-      &&(!filterStatus||c.status===filterStatus)
   })
 
   if(loading) return <div style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:'100vh',color:'#888'}}>Chargement…</div>
@@ -163,127 +163,60 @@ export default function CRMPage() {
         .crm-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.12)!important}
       `}</style>
 
-      {/* HEADER */}
-      <div style={{background:'white',borderBottom:'1px solid #E5E5E5',padding:'0 16px',position:'sticky',top:0,zIndex:30}}>
-        <div className="crm-responsive-header" style={{maxWidth:900,margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'space-between',height:56}}>
-          <div style={{display:'flex',alignItems:'center',gap:12}}>
-            <Link href="/annuaire" style={{color:'#888',textDecoration:'none',fontSize:20}}>←</Link>
-            <span style={{fontSize:20}}>🤝</span>
-            <span style={{fontWeight:900,fontSize:17,color:'#1a1a2e'}}>CRM</span>
-          </div>
-          <div className="crm-responsive-actions" style={{display:'flex',gap:8}}>
-            <Link href="/crm/evenements" style={{padding:'8px 14px',borderRadius:10,background:'#F0F0F4',color:'#1a1a2e',textDecoration:'none',fontWeight:600,fontSize:13}}>
-              🗓 Événements
-            </Link>
-            <Link href="/crm/tdf" style={{padding:'8px 14px',borderRadius:10,background:'#534AB7',color:'white',textDecoration:'none',fontWeight:700,fontSize:13}}>
-              🗺️ Tour de France
-            </Link>
-            <button onClick={()=>setShowModal(true)} style={{padding:'8px 16px',borderRadius:10,background:'#1a1a2e',color:'white',border:'none',fontWeight:700,fontSize:13,cursor:'pointer'}}>
-              + Nouveau client
-            </button>
-          </div>
-        </div>
-      </div>
+      <div className="page">
+        <header className="page-head">
+          <div><h1>{t2('CRM partagé','Shared CRM')}</h1><p>{t2('Qui suit quoi, en un coup d’œil.','Who follows what, at a glance.')}</p></div>
+          <button type="button" className="btn btn-primary" onClick={()=>setShowModal(true)}><Icon name="plus" size={18}/>{t2('Nouveau client','New client')}</button>
+        </header>
 
-      <div style={{maxWidth:900,margin:'0 auto',padding:'20px 16px'}}>
-        {/* SEARCH */}
-        <div style={{position:'relative',marginBottom:14}}>
-          <span style={{position:'absolute',left:14,top:'50%',transform:'translateY(-50%)',color:'#888'}}>🔍</span>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t2('Rechercher par nom, secteur, tags…','Search by name, sector, tags…')}
-            style={{width:'100%',padding:'11px 14px 11px 38px',borderRadius:12,border:'1.5px solid #E5E5E5',fontSize:14,background:'white',boxSizing:'border-box',outline:'none'}}/>
-        </div>
-
-        {/* FILTERS */}
-        <div style={{display:'flex',gap:6,flexWrap:'wrap',marginBottom:16,alignItems:'center'}}>
-          <button onClick={()=>{setFilterStatus('');setFilterSize('');setFilterSecteur('')}}
-            style={{padding:'6px 14px',borderRadius:20,border:'1.5px solid #1a1a2e',background:'#1a1a2e',color:'white',fontSize:12,cursor:'pointer',fontWeight:700}}>Tous</button>
-          <button onClick={()=>setFilterStatus(filterStatus==='client'?'':'client')}
-            style={{padding:'6px 14px',borderRadius:20,border:`1.5px solid ${filterStatus==='client'?'#58CC02':'#E5E5E5'}`,background:filterStatus==='client'?'#58CC02':'#D7FFB8',color:filterStatus==='client'?'white':'#2B7400',fontSize:12,cursor:'pointer',fontWeight:600}}>Client ✓</button>
-          <button onClick={()=>setFilterStatus(filterStatus==='prospect_chaud'?'':'prospect_chaud')}
-            style={{padding:'6px 14px',borderRadius:20,border:`1.5px solid ${filterStatus==='prospect_chaud'?'#FF4B4B':'#E5E5E5'}`,background:filterStatus==='prospect_chaud'?'#FF4B4B':'#FFDFE0',color:filterStatus==='prospect_chaud'?'white':'#CC0000',fontSize:12,cursor:'pointer',fontWeight:600}}>Prospect 🔥</button>
-          <div style={{width:1,height:20,background:'#E5E5E5'}}/>
-          {SIZES.map(s=>(
-            <button key={s.key} onClick={()=>setFilterSize(filterSize===s.key?'':s.key)}
-              style={{padding:'6px 12px',borderRadius:20,border:`1.5px solid ${filterSize===s.key?'#1a1a2e':'#E5E5E5'}`,background:filterSize===s.key?'#1a1a2e':'white',color:filterSize===s.key?'white':'#555',fontSize:12,cursor:'pointer',fontWeight:filterSize===s.key?700:400}}>
-              {s.short}
-            </button>
-          ))}
-          <div style={{width:1,height:20,background:'#E5E5E5'}}/>
-          <select value={filterSecteur} onChange={e=>setFilterSecteur(e.target.value)}
-            style={{padding:'6px 12px',borderRadius:20,border:`1.5px solid ${filterSecteur?'#1a1a2e':'#E5E5E5'}`,fontSize:12,cursor:'pointer',background:filterSecteur?'#1a1a2e':'white',color:filterSecteur?'white':'#555'}}>
-            <option value="">Tous secteurs</option>
-            {SECTEURS.filter(s=>s!=='Autre').map(s=><option key={s} value={s}>{s}</option>)}
+        <div className="toolbar">
+          <div className="search"><Icon name="search"/><input type="search" value={search} onChange={e=>setSearch(e.target.value)} aria-label={t2('Rechercher par nom, secteur, tags…','Search by name, sector, tags…')} placeholder={t2('Rechercher par nom, secteur, tags…','Search by name, sector, tags…')}/></div>
+          <select aria-label={t2('Taille','Size')} value={filterSize} onChange={e=>setFilterSize(e.target.value)}>
+            <option value="">{t2('Toutes les tailles','All sizes')}</option>
+            {SIZES.map(z=><option key={z.key} value={z.key}>{lang==='en'?z.labelEn:z.labelFr}</option>)}
+          </select>
+          <select aria-label={t2('Secteur','Sector')} value={filterSecteur} onChange={e=>setFilterSecteur(e.target.value)}>
+            <option value="">{t2('Tous les secteurs','All sectors')}</option>
+            {SECTEURS.filter(x=>x!=='Autre').map(x=><option key={x} value={x}>{x}</option>)}
           </select>
         </div>
 
-        <div style={{fontSize:12,color:'#888',marginBottom:14}}>
-          {filtered.length} client{filtered.length!==1?'s':''}
-          {(search||filterSize||filterSecteur||filterStatus)?(lang==='en'?' (filtered)':' (filtrés)'):(lang==='en'?' total':' au total')}
-        </div>
-
-        {/* GRID */}
-        <div className="crm-responsive-grid" style={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(260px, 1fr))',gap:14}}>
-          {filtered.map(client=>{
-            const s=STATUS_COLORS[client.status]||STATUS_COLORS.prospect_chaud
-            const sz=SIZES.find(x=>x.key===client.size)
-            const canEdit=isAdmin||client.created_by===me?.id
-            return (
-              <div key={client.id} className="crm-card"
-                onClick={()=>router.push(`/crm/clients/${client.id}`)}
-                style={{background:'white',borderRadius:16,border:'1.5px solid #E5E5E5',overflow:'hidden',animation:'fadeIn .3s ease'}}>
-                <div style={{height:3,background:client.status==='client'?'#58CC02':'#FF4B4B'}}/>
-                <div style={{padding:'14px 14px 10px'}}>
-                  {/* Logo + name */}
-                  <div style={{display:'flex',gap:10,alignItems:'flex-start',marginBottom:10}}>
-                    <div style={{width:52,height:52,borderRadius:12,border:'1.5px solid #E5E5E5',display:'flex',alignItems:'center',justifyContent:'center',background:'white',flexShrink:0,overflow:'hidden'}}>
-                      {client.logo_url&&client.logo_url.startsWith('http')
-                        ?<img src={client.logo_url} alt={client.name}
-                            style={{width:'100%',height:'100%',objectFit:'contain',padding:3}}
-                            onError={e=>{(e.target as HTMLImageElement).style.display='none'}}/>
-                        :<span style={{fontSize:22}}>🏢</span>}
-                    </div>
-                    <div style={{flex:1,minWidth:0}}>
-                      <div style={{fontWeight:800,fontSize:14,color:'#1a1a2e',marginBottom:4,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{client.name}</div>
-                      <div style={{display:'inline-block',padding:'2px 9px',borderRadius:20,background:s.bg,color:s.color,fontSize:11,fontWeight:700}}>{lang==='en'?s.labelEn:s.labelFr}</div>
-                    </div>
-                  </div>
-                  {/* Badges */}
-                  <div style={{display:'flex',flexWrap:'wrap',gap:4,marginBottom:10}}>
-                    {sz&&<span style={{padding:'2px 8px',borderRadius:20,background:'#E6F1FB',color:'#0C447C',fontSize:11,fontWeight:600}}>{lang==='en'?(sz.short==='SME'?sz.short:sz.short):sz.short}</span>}
-                    {client.secteur&&<span style={{padding:'2px 8px',borderRadius:20,background:'#EEEDFE',color:'#3C3489',fontSize:11,fontWeight:600,maxWidth:130,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{client.secteur}</span>}
-                    {client.region&&<span style={{padding:'2px 8px',borderRadius:20,background:'#F0F0F4',color:'#555',fontSize:11}}>{client.region}</span>}
-                    {(client.tags||[]).slice(0,2).map(t=><span key={t} style={{padding:'2px 8px',borderRadius:20,background:'#FFF9E6',color:'#8B5E00',fontSize:11}}>#{t}</span>)}
-                  </div>
-                  {/* Référent */}
-                  {(()=>{const ref=client.referent||client.animateur; return ref&&(
-                    <div style={{display:'flex',alignItems:'center',gap:8,padding:'7px 9px',background:'#F8F8F8',borderRadius:10}}>
-                      <div style={{width:26,height:26,borderRadius:'50%',overflow:'hidden',flexShrink:0,background:'#E5E5E5'}}>
-                        {ref.photo_url?<img src={ref.photo_url} style={{width:'100%',height:'100%',objectFit:'cover'}}/>:<span style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',height:'100%',fontSize:11}}>👤</span>}
+        <div className="lanes">
+          {[
+            {key:'prospect',hot:true,title:t2('Prospects chauds','Hot prospects'),list:filtered.filter(c=>c.status!=='client')},
+            {key:'client',hot:false,title:t2('Clients','Clients'),list:filtered.filter(c=>c.status==='client')},
+          ].map(lane=>(
+            <section key={lane.key} className={lane.hot?'lane hot':'lane'}>
+              <div className={lane.hot?'lane-head hot':'lane-head'}><h2>{lane.title}</h2><span>{lane.list.length} {t2(lane.list.length>1?'fiches':'fiche',lane.list.length>1?'records':'record')}</span></div>
+              {lane.list.length===0&&<p className="row-sub">{clients.length===0?t2('Ajoutez votre première fiche.','Add your first record.'):t2('Aucune fiche à afficher.','Nothing to show.')}</p>}
+              <div className="lane-cards">
+                {lane.list.map(client=>{
+                  const sz=SIZES.find(x=>x.key===client.size)
+                  const size=sz?(lang==='en'?sz.labelEn:sz.labelFr):''
+                  const ref=client.referent||client.animateur
+                  const canEdit=isAdmin||client.created_by===me?.id
+                  return (
+                    <article key={client.id} className="client">
+                      <div className="client-top">
+                        <span className="client-logo" aria-hidden="true">{client.logo_url&&client.logo_url.startsWith('http')?<img src={client.logo_url} alt="" onError={e=>{(e.target as HTMLImageElement).style.display='none'}}/>:client.name.trim()[0]?.toUpperCase()}</span>
+                        <div style={{minWidth:0}}>
+                          <h3><Link href={`/crm/clients/${client.id}`}>{client.name}</Link></h3>
+                          <p className="client-sub">{[client.secteur,size].filter(Boolean).join(', ')}</p>
+                        </div>
                       </div>
-                      <div style={{flex:1,minWidth:0}}>
-                        <div style={{fontSize:10,color:'#888',marginBottom:1}}>Référent</div>
-                        <div style={{fontSize:11,fontWeight:700,color:'#1a1a2e',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{ref.prenom} {ref.nom}</div>
+                      {client.notes&&<p className="client-note">{client.notes}</p>}
+                      {(client.tags||[]).length>0&&<div style={{display:'flex',flexWrap:'wrap',gap:6}}>{client.tags.slice(0,3).map(tag=><span key={tag} className="chip">{tag}</span>)}</div>}
+                      <div className="client-foot">
+                        {ref&&<><Avatar id={ref.id} nom={ref.nom} photo={ref.photo_url} size={28}/><span>{ref.nom}</span></>}
+                        {canEdit&&<button type="button" onClick={e=>deleteClient(e,client.id)}>{t2('Supprimer','Delete')}</button>}
                       </div>
-                      <a href={`mailto:${ref.email}`} style={{fontSize:13,textDecoration:'none',flexShrink:0}} onClick={e=>e.stopPropagation()}>✉️</a>
-                    </div>
-                  )})()}
-                </div>
-                <div style={{borderTop:'1px solid #F0F0F0',padding:'7px 14px',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-                  <span style={{fontSize:11,color:'#888'}}>{t2('Voir détails & commentaires →','View details & comments →')}</span>
-                  {canEdit&&<button onClick={e=>deleteClient(e,client.id)} style={{padding:'3px 9px',borderRadius:8,border:'none',background:'#FFDFE0',color:'#CC0000',fontSize:11,cursor:'pointer',fontWeight:600}}>{t2('Supprimer','Delete')}</button>}
-                </div>
+                    </article>
+                  )
+                })}
               </div>
-            )
-          })}
+            </section>
+          ))}
         </div>
-
-        {filtered.length===0&&(
-          <div style={{textAlign:'center',padding:'60px 20px',color:'#888'}}>
-            <div style={{fontSize:48,marginBottom:12}}>🔍</div>
-            <div style={{fontWeight:700,marginBottom:6}}>Aucun client trouvé</div>
-            <div style={{fontSize:13}}>{clients.length===0?'Ajoutez votre premier client !':'Modifiez vos filtres.'}</div>
-          </div>
-        )}
       </div>
 
       {/* MODAL CREATION */}
@@ -374,7 +307,7 @@ export default function CRMPage() {
                 </select>
               </div>
               <button onClick={handleCreate} disabled={!form.name.trim()||saving}
-                style={{padding:'14px',borderRadius:14,background:form.name.trim()?'#1a1a2e':'#E5E5E5',color:form.name.trim()?'white':'#888',border:'none',fontWeight:800,fontSize:15,cursor:form.name.trim()?'pointer':'default'}}>
+                style={{padding:'14px',borderRadius:14,background:form.name.trim()?'#17181A':'#E5E5E5',color:form.name.trim()?'white':'#888',border:'none',fontWeight:800,fontSize:15,cursor:form.name.trim()?'pointer':'default'}}>
                 {saving?t2('Enregistrement…','Saving…'):t2('Créer le client','Create client')}
               </button>
             </div>

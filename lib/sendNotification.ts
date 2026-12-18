@@ -1,35 +1,22 @@
-// lib/sendNotification.ts
-// Appelez cette fonction après chaque création (veille, agenda, CRM)
-
-export async function sendNotification({
-  type,
-  titre,
-  contenu,
-  lien,
-}: {
+// Prévient les autres membres d'un ajout (veille, agenda, CRM).
+// L'API enregistre la notification ; chaque membre la reçoit dans son app ouverte.
+export async function sendNotification(notification: {
   type: 'veille' | 'agenda' | 'crm'
   titre: string
   contenu?: string
   lien?: string
-}) {
+}): Promise<boolean> {
   try {
-    // 1. Enregistrer en base
-    await fetch('/api/notifications', {
+    const res = await fetch('/api/notifications', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, titre, contenu, lien }),
+      body: JSON.stringify(notification),
+      keepalive: true,
     })
-
-    // 2. Notification navigateur (si permission accordée)
-    if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-      const icon = type === 'veille' ? '📡' : type === 'agenda' ? '📅' : '🤝'
-      const section = type === 'veille' ? 'Veille IA' : type === 'agenda' ? 'Agenda' : 'CRM'
-      new Notification(`${icon} ${section} — ${titre}`, {
-        body: contenu || '',
-        icon: '/favicon.ico',
-      })
-    }
+    if (!res.ok) console.error('Notification non enregistrée', res.status)
+    return res.ok
   } catch (e) {
-    console.error('Notification error:', e)
+    console.error('Notification non enregistrée', e)
+    return false
   }
 }

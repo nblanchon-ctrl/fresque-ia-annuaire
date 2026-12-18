@@ -1,7 +1,10 @@
 'use client'
+import '@fontsource-variable/red-hat-display/wght.css'
+import '@fontsource-variable/red-hat-text/wght.css'
 import './globals.css'
 import { LanguageProvider } from '@/lib/i18n'
 import LegalGate from '@/app/components/LegalGate'
+import AppShell from '@/app/components/AppShell'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -13,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* PWA */}
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#534AB7" />
+        <meta name="theme-color" content="#17181A" />
 
         {/* iOS Safari */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -25,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* Android / Windows */}
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="msapplication-TileColor" content="#534AB7" />
+        <meta name="msapplication-TileColor" content="#17181A" />
         <meta name="msapplication-TileImage" content="/icons/icon-144.png" />
 
         {/* Favicon */}
@@ -46,8 +49,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }
         `}} />
         <LanguageProvider>
-          <LegalGate>{children}</LegalGate>
-          <footer style={{textAlign:"center",padding:"22px 12px",fontSize:12}}><a href="/legal/cgu">CGU</a> · <a href="/legal/confidentialite">Confidentialité espace animateurs</a> · <a href="/legal/confidentialite-galances">Confidentialité Galances</a></footer>
+          <LegalGate><AppShell>{children}</AppShell></LegalGate>
+          <footer className="app-footer"><a href="/legal/cgu">CGU</a> · <a href="/legal/confidentialite">Confidentialité espace animateurs</a> · <a href="/legal/confidentialite-galances">Confidentialité Galances</a></footer>
         </LanguageProvider>
       </body>
     </html>

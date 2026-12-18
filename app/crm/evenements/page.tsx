@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
+import { sendNotification } from '@/lib/sendNotification'
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n'
 
@@ -88,6 +89,8 @@ export default function CRMEvenementsPage() {
       const partRows = selectedParticipants.map(id => ({ evenement_id: data.id, animateur_id: id }))
       await supabase.from('crm_evenement_animateurs').insert(partRows)
 
+      await sendNotification({ type: 'crm', titre: `Espace événement, ${data.name}`, contenu: `Créé par ${me.nom}`, lien: `/crm/evenements/${data.id}` })
+
       // Build mailto for other participants
       const others = animateurs.filter(a => selectedParticipants.includes(a.id) && a.id !== me.id)
       if (others.length > 0) {
@@ -119,10 +122,10 @@ export default function CRMEvenementsPage() {
             <Link href="/crm" style={{ color: '#888', textDecoration: 'none', fontSize: 20 }}>←</Link>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={{ fontSize: 20 }}>🗓</span>
-              <span style={{ fontWeight: 900, fontSize: 17, color: '#1a1a2e' }}>Espaces événements</span>
+              <span style={{ fontWeight: 900, fontSize: 17, color: '#17181A' }}>Espaces événements</span>
             </div>
           </div>
-          <button onClick={() => setShowModal(true)} style={{ padding: '8px 16px', borderRadius: 10, background: '#1a1a2e', color: 'white', border: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>
+          <button onClick={() => setShowModal(true)} style={{ padding: '8px 16px', borderRadius: 10, background: '#17181A', color: 'white', border: 'none', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>
             + Nouvel événement
           </button>
         </div>
@@ -144,7 +147,7 @@ export default function CRMEvenementsPage() {
               onMouseLeave={e => (e.currentTarget.style.boxShadow = 'none')}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontWeight: 800, fontSize: 16, color: '#1a1a2e', marginBottom: 4 }}>{ev.name}</div>
+                  <div style={{ fontWeight: 800, fontSize: 16, color: '#17181A', marginBottom: 4 }}>{ev.name}</div>
                   <div style={{ fontSize: 13, color: '#555', marginBottom: 8 }}>
                     {new Date(ev.date_debut).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
                     {ev.date_fin && ev.date_fin !== ev.date_debut && ` → ${new Date(ev.date_fin).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`}
@@ -215,8 +218,8 @@ export default function CRMEvenementsPage() {
                 <label style={{ fontSize: 13, fontWeight: 600, display: 'block', marginBottom: 8 }}>Animateurs participants</label>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 200, overflowY: 'auto', padding: '4px 0' }}>
                   {animateurs.map(a => (
-                    <label key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 10, background: selectedParticipants.includes(a.id) ? '#E6F1FB' : '#F8F8F8', cursor: 'pointer', transition: 'background .15s' }}>
-                      <input type="checkbox" checked={selectedParticipants.includes(a.id)} onChange={() => toggleParticipant(a.id)} style={{ accentColor: '#1a1a2e' }} />
+                    <label key={a.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 10px', borderRadius: 10, background: selectedParticipants.includes(a.id) ? '#ECEEF0' : '#F8F8F8', cursor: 'pointer', transition: 'background .15s' }}>
+                      <input type="checkbox" checked={selectedParticipants.includes(a.id)} onChange={() => toggleParticipant(a.id)} style={{ accentColor: '#17181A' }} />
                       <div style={{ width: 28, height: 28, borderRadius: '50%', overflow: 'hidden', background: '#E5E5E5', flexShrink: 0 }}>
                         {a.photo_url ? <img src={a.photo_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', fontSize: 12 }}>👤</span>}
                       </div>
@@ -226,13 +229,13 @@ export default function CRMEvenementsPage() {
                   ))}
                 </div>
                 {selectedParticipants.length > 1 && (
-                  <div style={{ marginTop: 8, padding: '8px 12px', background: '#E6F1FB', borderRadius: 8, fontSize: 12, color: '#0C447C' }}>
+                  <div style={{ marginTop: 8, padding: '8px 12px', background: '#ECEEF0', borderRadius: 8, fontSize: 12, color: '#3B4046' }}>
                     Un email sera ouvert pour notifier les {selectedParticipants.length - 1} autre{selectedParticipants.length > 2 ? 's' : ''} animateur{selectedParticipants.length > 2 ? 's' : ''}.
                   </div>
                 )}
               </div>
 
-              <button onClick={handleCreate} disabled={!form.name.trim() || !form.date_debut || saving} style={{ padding: '14px', borderRadius: 14, background: form.name.trim() && form.date_debut ? '#1a1a2e' : '#E5E5E5', color: form.name.trim() && form.date_debut ? 'white' : '#888', border: 'none', fontWeight: 800, fontSize: 15, cursor: form.name.trim() && form.date_debut ? 'pointer' : 'default', marginTop: 4 }}>
+              <button onClick={handleCreate} disabled={!form.name.trim() || !form.date_debut || saving} style={{ padding: '14px', borderRadius: 14, background: form.name.trim() && form.date_debut ? '#17181A' : '#E5E5E5', color: form.name.trim() && form.date_debut ? 'white' : '#888', border: 'none', fontWeight: 800, fontSize: 15, cursor: form.name.trim() && form.date_debut ? 'pointer' : 'default', marginTop: 4 }}>
                 {saving ? 'Création…' : 'Créer l\'espace événement'}
               </button>
             </div>

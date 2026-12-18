@@ -7,17 +7,17 @@ import type { Animateur } from '@/lib/types'
 import { BadgesDisplay } from '@/components/Badges'
 
 const COLORS = [
-  { bg: '#EEEDFE', text: '#3C3489' }, { bg: '#E1F5EE', text: '#085041' },
-  { bg: '#FAECE7', text: '#993C1D' }, { bg: '#E6F1FB', text: '#0C447C' },
+  { bg: '#FFE9D3', text: '#8A4200' }, { bg: '#E1F5EE', text: '#085041' },
+  { bg: '#FAECE7', text: '#993C1D' }, { bg: '#ECEEF0', text: '#3B4046' },
   { bg: '#FAEEDA', text: '#633806' }, { bg: '#FBEAF0', text: '#72243E' },
   { bg: '#EAF3DE', text: '#27500A' }, { bg: '#F1EFE8', text: '#444441' },
 ]
 
 const TAG_COLORS = [
-  { bg: '#EEEDFE', text: '#3C3489', border: '#AFA9EC' },
+  { bg: '#FFE9D3', text: '#8A4200', border: '#FFC48A' },
   { bg: '#E1F5EE', text: '#085041', border: '#5DCAA5' },
   { bg: '#FAECE7', text: '#993C1D', border: '#F0997B' },
-  { bg: '#E6F1FB', text: '#0C447C', border: '#85B7EB' },
+  { bg: '#ECEEF0', text: '#3B4046', border: '#C4C8CD' },
   { bg: '#FAEEDA', text: '#633806', border: '#EF9F27' },
   { bg: '#EAF3DE', text: '#27500A', border: '#97C459' },
 ]
@@ -36,11 +36,11 @@ function CritiqueIABadge({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="100" cy="100" r="96" fill="#FEF9EC" stroke="#C9A84C" strokeWidth="4"/>
-      <ellipse cx="108" cy="68" rx="24" ry="26" fill="#1a1a2e"/>
-      <rect x="97" y="90" width="14" height="12" rx="3" fill="#1a1a2e"/>
-      <path d="M62 104 Q78 98 97 104 L111 104 Q130 106 140 115 L140 144 L62 144 Z" fill="#1a1a2e"/>
-      <path d="M74 112 Q65 116 61 124 Q58 132 65 138 Q70 142 77 138" stroke="#1a1a2e" strokeWidth="8" strokeLinecap="round" fill="none"/>
-      <ellipse cx="80" cy="84" rx="8" ry="6" fill="#1a1a2e"/>
+      <ellipse cx="108" cy="68" rx="24" ry="26" fill="#17181A"/>
+      <rect x="97" y="90" width="14" height="12" rx="3" fill="#17181A"/>
+      <path d="M62 104 Q78 98 97 104 L111 104 Q130 106 140 115 L140 144 L62 144 Z" fill="#17181A"/>
+      <path d="M74 112 Q65 116 61 124 Q58 132 65 138 Q70 142 77 138" stroke="#17181A" strokeWidth="8" strokeLinecap="round" fill="none"/>
+      <ellipse cx="80" cy="84" rx="8" ry="6" fill="#17181A"/>
       <circle cx="148" cy="70" r="6" fill="#C9A84C" opacity="0.9"/>
       <text x="148" y="74" textAnchor="middle" fontSize="7" fill="white" fontWeight="900">I</text>
       <ellipse cx="154" cy="91" rx="7" ry="4" fill="none" stroke="#C9A84C" strokeWidth="1.8"/>

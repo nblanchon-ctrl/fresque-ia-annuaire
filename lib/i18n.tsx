@@ -474,11 +474,11 @@ export function useLanguage() {
 export function LanguageSwitch() {
   const { lang, setLang } = useLanguage()
   return (
-    <div style={{ display: 'flex', background: 'var(--bg2)', borderRadius: 20, padding: 2, gap: 2 }}>
+    <div className="lang-switch" style={{ display: 'flex', background: 'var(--bg2)', borderRadius: 10, padding: 3, gap: 2 }}>
       {(['fr', 'en'] as const).map(l => (
         <button key={l} onClick={() => setLang(l)}
           style={{
-            padding: '4px 10px', borderRadius: 18, border: 'none', cursor: 'pointer',
+            padding: '6px 10px', borderRadius: 8, border: 'none', cursor: 'pointer',
             fontSize: 12, fontWeight: 600,
             background: lang === l ? 'var(--accent)' : 'transparent',
             color: lang === l ? 'white' : 'var(--text2)',

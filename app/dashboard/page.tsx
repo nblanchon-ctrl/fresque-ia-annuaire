@@ -154,7 +154,7 @@ export default function DashboardPage() {
       <form onSubmit={handleSave}>
         <div className="card" style={{ marginBottom: '1rem' }}>
           <div style={{ display: 'flex', gap: '1.25rem', alignItems: 'center', marginBottom: '1.25rem' }}>
-            <div className="avatar avatar-lg" style={{ background: '#EEEDFE', color: '#3C3489', cursor: 'pointer' }}
+            <div className="avatar avatar-lg" style={{ background: '#FFE9D3', color: '#8A4200', cursor: 'pointer' }}
               onClick={() => fileRef.current?.click()}>
               {photoUrl ? <img src={photoUrl} alt="" /> : initials}
             </div>
@@ -168,7 +168,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <aside style={{background:"#F0F5FF",padding:13,borderRadius:9,marginBottom:15,fontSize:13}}><strong>Visibilité de vos coordonnées</strong><p>Votre adresse email et votre numéro de téléphone sont facultatifs. Si vous les renseignez, ils seront visibles par les autres animateurs autorisés à consulter l’annuaire. Vous pouvez les modifier ou les retirer à tout moment.</p></aside>
+          <aside style={{background:"#F3F4F5",padding:13,borderRadius:9,marginBottom:15,fontSize:13}}><strong>Visibilité de vos coordonnées</strong><p>Votre adresse email et votre numéro de téléphone sont facultatifs. Si vous les renseignez, ils seront visibles par les autres animateurs autorisés à consulter l’annuaire. Vous pouvez les modifier ou les retirer à tout moment.</p></aside>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             <div className="form-group">
               <label className="form-label">{t('dashboard.fullName')}</label>
@@ -231,12 +231,12 @@ export default function DashboardPage() {
             {(form.competences || []).map(c => (
               <span key={c} style={{
                 display: 'inline-flex', alignItems: 'center', gap: '4px',
-                background: '#EEEDFE', color: '#3C3489', fontSize: '13px',
-                padding: '3px 10px', borderRadius: '20px', border: '0.5px solid #AFA9EC'
+                background: '#FFE9D3', color: '#8A4200', fontSize: '13px',
+                padding: '3px 10px', borderRadius: '20px', border: '0.5px solid #FFC48A'
               }}>
                 {c}
                 <button type="button" onClick={() => removeCompetence(c)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#534AB7', fontSize: '14px', lineHeight: 1, padding: 0 }}>×</button>
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#17181A', fontSize: '14px', lineHeight: 1, padding: 0 }}>×</button>
               </span>
             ))}
           </div>

@@ -2,6 +2,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { useParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase'
+import { sendNotification } from '@/lib/sendNotification'
 import { safeUrl } from '@/lib/security'
 import type { Animateur } from '@/lib/types'
 import { useLanguage, LanguageSwitch } from '@/lib/i18n'
@@ -26,9 +27,9 @@ const CATEGORIE_CONFIG = {
     icon: '⚖️',
     labelFr: 'Veille IA & Droit',
     labelEn: 'Legal Watch',
-    color: '#E6F1FB',
-    textColor: '#0C447C',
-    border: '#85B7EB',
+    color: '#ECEEF0',
+    textColor: '#3B4046',
+    border: '#C4C8CD',
   },
   usage: {
     icon: '🔍',
@@ -104,7 +105,12 @@ export default function VeilleCategoriePage() {
       setUploading(true)
       const path = `${categorie}/${Date.now()}_${fFichier.name}`
       const { error: upErr } = await supabase.storage.from('documents').upload(path, fFichier)
-      if (!upErr) {
+      if (upErr) {
+        alert('Envoi du fichier impossible : ' + upErr.message)
+        setUploading(false); setSaving(false)
+        return
+      }
+      {
         const { data } = supabase.storage.from('documents').getPublicUrl(path)
         url = data.publicUrl
         nom_fichier = fFichier.name
@@ -112,7 +118,7 @@ export default function VeilleCategoriePage() {
       setUploading(false)
     }
 
-    const { data: newDoc } = await supabase.from('documents').insert({
+    const { data: newDoc, error: docError } = await supabase.from('documents').insert({
       auteur_id: me.id,
       categorie,
       titre: fTitre,
@@ -124,8 +130,10 @@ export default function VeilleCategoriePage() {
       nom_fichier,
     }).select('*, auteur:animateurs(nom)').single()
 
+    if (docError) alert('Enregistrement impossible : ' + docError.message)
     if (newDoc) {
       setDocuments(prev => [newDoc, ...prev])
+      await sendNotification({ type: 'veille', titre: fTitre, contenu: `${config.labelFr}, ajouté par ${me.nom}`, lien: `/veille/${categorie}` })
 
       // Email notification bilingue
       const autresEmails = allEmails.filter(e => e !== me.email)

@@ -1,235 +1,177 @@
 'use client'
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
-import type { Animateur } from '@/lib/types'
-import { useLanguage, LanguageSwitch } from '@/lib/i18n'
+import { useLanguage } from '@/lib/i18n'
+import Icon, { type IconName } from '@/app/components/Icon'
+import Avatar from '@/app/components/Avatar'
+import { useNotifications } from '@/app/components/Notifications'
+import { EXTERNAL } from '@/app/components/AppShell'
 
-type NotifCounts = { veille: number; agenda: number; crm: number }
+type Candidature = { statut: string | null; nom_manuel?: string | null }
+type Event = {
+  id: string; type_evenement: string; lieu: string; date: string; heure: string | null; animateur_id: string
+  animateur: { nom: string } | null; candidatures: Candidature[] | null
+}
+type Member = { id: string; nom: string; ville: string | null; photo_url: string | null }
+type Module = { id: string; titre: string; titre_en: string | null; slug: string | null }
 
-function Badge({ count }: { count: number }) {
-  if (count === 0) return null
+const TYPES: Record<string, [string, string]> = {
+  fresque: ["Fresque de l'IA", 'AI Fresco'], cafe_ia: ['Café IA', 'AI Café'], rencontre: ['Rencontre', 'Meetup'],
+  soiree: ['Soirée', 'Social evening'], seminaire: ['Séminaire', 'Seminar'], autre: ['Événement', 'Event'],
+}
+
+function HeroCard({ top, icon, tone, title, text, href, action, ink }: {
+  top: string; icon: IconName; tone: string; title: string; text: string; href: string; action: string; ink?: boolean
+}) {
   return (
-    <div style={{
-      position: 'absolute', top: -4, right: -4,
-      minWidth: 18, height: 18, borderRadius: 9,
-      background: '#FF4B4B', color: 'white',
-      fontSize: 11, fontWeight: 800,
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      padding: '0 4px', boxShadow: '0 1px 4px rgba(255,75,75,0.5)',
-      border: '2px solid white',
-    }}>
-      {count > 9 ? '9+' : count}
-    </div>
+    <article className="hero-card">
+      <div className="hero-top" style={{ background: tone }}><span>{top}</span><Icon name={icon} size={26} /></div>
+      <div className="hero-body">
+        <h2>{title}</h2><p>{text}</p>
+        <Link href={href} className={ink ? 'btn btn-ink' : 'btn'}>{action}</Link>
+      </div>
+    </article>
   )
 }
 
 export default function EspacePage() {
-  const { t, lang } = useLanguage()
-  const [me, setMe] = useState<Animateur | null>(null)
+  const { lang } = useLanguage()
+  const tr = (fr: string, en: string) => lang === 'en' ? en : fr
+  const { counts, permission, enable } = useNotifications()
+  const [me, setMe] = useState<{ id: string; nom: string; is_admin?: boolean } | null>(null)
+  const [events, setEvents] = useState<Event[]>([])
+  const [members, setMembers] = useState<Member[]>([])
+  const [modules, setModules] = useState<Module[]>([])
+  const [done, setDone] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(true)
-  const [notifs, setNotifs] = useState<NotifCounts>({ veille: 0, agenda: 0, crm: 0 })
-  const [notifPermission, setNotifPermission] = useState<NotificationPermission | null>(null)
-  const supabase = createClient()
 
   useEffect(() => {
+    const supabase = createClient()
     const load = async () => {
       const { data: { user } } = await supabase.auth.getUser()
       if (!user) { window.location.href = '/'; return }
-      const { data } = await supabase.from('animateurs').select('*').eq('id', user.id).single()
-      setMe(data)
-
-      // Charger les compteurs
-      try {
-        const res = await fetch('/api/notifications')
-        const counts = await res.json()
-        setNotifs(counts)
-      } catch {}
-
-      // Vérifier permission notifs
-      if ('Notification' in window) {
-        setNotifPermission(Notification.permission)
-      }
-
+      const now = new Date()
+      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+      const [mine, ev, people, mods, progs] = await Promise.all([
+        supabase.from('animateurs').select('id, nom, is_admin').eq('id', user.id).maybeSingle(),
+        supabase.from('interventions').select('*, animateur:animateurs(nom), candidatures(*)').gte('date', today).order('date').limit(50),
+        supabase.from('animateurs').select('id, nom, ville, photo_url').neq('id', user.id).order('created_at', { ascending: false }).limit(4),
+        supabase.from('modules').select('id, titre, titre_en, slug').eq('actif', true).order('ordre'),
+        supabase.from('progressions').select('module_id').eq('animateur_id', user.id).eq('completed', true),
+      ])
+      setMe(mine.data || { id: user.id, nom: '' })
+      setEvents((ev.data || []) as Event[])
+      setMembers(people.data || [])
+      setModules(mods.data || [])
+      setDone(new Set((progs.data || []).map(p => p.module_id)))
       setLoading(false)
     }
     load()
   }, [])
 
-  async function requestPermission() {
-    if (!('Notification' in window)) return
-    const perm = await Notification.requestPermission()
-    setNotifPermission(perm)
-  }
+  if (loading) return <div className="page"><p>{tr('Chargement…', 'Loading…')}</p></div>
 
-  async function markRead(type: 'veille' | 'agenda' | 'crm') {
-    if (notifs[type] === 0) return
-    setNotifs(prev => ({ ...prev, [type]: 0 }))
-    try {
-      await fetch('/api/notifications', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type }),
-      })
-    } catch {}
-  }
+  const locale = lang === 'en' ? 'en-GB' : 'fr-FR'
+  const day = (d: string) => new Date(d + 'T12:00:00')
+  const short = (d: string) => day(d).toLocaleDateString(locale, { day: 'numeric', month: 'short' })
+  const typeOf = (e: Event) => (TYPES[e.type_evenement] || TYPES.autre)[lang === 'en' ? 1 : 0]
+  const hour = (e: Event) => e.heure ? e.heure.slice(0, 5) : ''
 
-  const handleLogout = async () => {
-    await supabase.auth.signOut()
-    window.location.href = '/'
-  }
+  const pendingOf = (e: Event) => (e.candidatures || []).filter(c => c.statut === 'en_attente').length
+  const own = events.filter(e => e.animateur_id === me?.id)
+  const mineNext = own.find(e => pendingOf(e) > 0) || own[0]
+  const pending = mineNext ? pendingOf(mineNext) : 0
+  const next = mineNext || events[0]
 
-  if (loading) return <div className="container"><div className="empty"><p>{t('common.loading')}</p></div></div>
-
-  const buttons = [
-    {
-      href: '/fresqueurs', icon: '👥',
-      label: lang === 'en' ? 'Directory' : 'Annuaire',
-      desc: lang === 'en' ? 'Find all facilitators, their profiles and skills.' : 'Retrouvez tous les animateurs de la communauté.',
-      color: '#EEEDFE', textColor: '#3C3489', border: '#AFA9EC',
-      notifType: null as null | 'veille' | 'agenda' | 'crm',
-    },
-    {
-      href: '/agenda', icon: '📅',
-      label: lang === 'en' ? 'Calendar' : 'Agenda',
-      desc: lang === 'en' ? 'Upcoming events, workshops and meetups.' : 'Événements, interventions et rencontres à venir.',
-      color: '#E1F5EE', textColor: '#085041', border: '#5DCAA5',
-      notifType: 'agenda' as const,
-    },
-    {
-      href: '/veille', icon: '📡',
-      label: lang === 'en' ? 'AI Watch' : 'Veille IA',
-      desc: lang === 'en' ? 'Legal and use cases watch documents.' : "Documents de veille IA droit et cas d'usage.",
-      color: '#FAEEDA', textColor: '#633806', border: '#EF9F27',
-      notifType: 'veille' as const,
-    },
-    {
-      href: '/crm', icon: '🤝',
-      label: 'CRM',
-      desc: lang === 'en' ? 'Clients, prospects and event spaces.' : 'Clients, prospects et espaces de prospection.',
-      color: '#E1F0FF', textColor: '#1a4a7a', border: '#5B9BD5',
-      notifType: 'crm' as const,
-    },
-    {
-      href: 'https://community.lafresquedelia.com/la-fresque-de-lia/channels/town-square',
-      icon: '💬', label: 'Mattermost',
-      desc: lang === 'en' ? "Fresque de l'IA community chat." : "Chat de la communauté Fresque de l'IA.",
-      color: '#E6F1FB', textColor: '#0C447C', border: '#85B7EB',
-      external: true, notifType: null as null | 'veille' | 'agenda' | 'crm',
-    },
-    {
-      href: 'https://drive.google.com/drive/u/0/folders/15CjtB5Mw-vdrBguv4VdQtWgMU7A6lEq4',
-      icon: '📁', label: 'Drive',
-      desc: lang === 'en' ? 'Community resources and tools.' : 'Ressources documentaires et outils de la communauté.',
-      color: '#EAF3DE', textColor: '#27500A', border: '#97C459',
-      external: true, notifType: null as null | 'veille' | 'agenda' | 'crm',
-    },
-    {
-      href: 'https://fresquedelia.ovh/', icon: '🃏',
-      label: lang === 'en' ? 'Fresco cards' : 'Cartes de la fresque',
-      desc: lang === 'en' ? 'Access the complete card reference.' : 'Accédez au référentiel complet des cartes.',
-      color: '#FBEAF0', textColor: '#72243E', border: '#F0997B',
-      external: true, notifType: null as null | 'veille' | 'agenda' | 'crm',
-    },
-  ]
-
-  const totalNotifs = notifs.veille + notifs.agenda + notifs.crm
+  const doneCount = modules.filter(m => done.has(m.id)).length
+  const todo = modules.find(m => !done.has(m.id))
+  const firstName = (me?.nom || '').trim().split(/\s+/)[0]
 
   return (
-    <div className="container" style={{ maxWidth: 700 }}>
-      <aside style={{background:"#F0F5FF",padding:14,borderRadius:10,marginBottom:16,fontSize:13,lineHeight:1.6}}><strong>Annuaire des animateurs</strong><p>Réservé aux membres autorisés du réseau. Les fiches présentent l’identité, la biographie et les compétences ; l’email et le téléphone sont facultatifs. Ces informations sont destinées à la collaboration professionnelle. Leur extraction massive, leur diffusion hors du réseau et leur utilisation pour des sollicitations commerciales non autorisées sont interdites.</p></aside>
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '2rem', flexWrap: 'wrap', gap: 12 }}>
+    <div className="page">
+      <header className="page-head">
         <div>
-          <div style={{ fontSize: 13, color: 'var(--text2)', marginBottom: 4 }}>
-            {lang === 'en' ? 'Hello' : 'Bonjour'}, <strong>{me?.nom}</strong>
-            {me?.is_admin && <span className="badge badge-admin" style={{ marginLeft: 8 }}>Admin</span>}
-          </div>
-          <h1 style={{ fontSize: 24, fontWeight: 600, color: 'var(--text)' }}>
-            {lang === 'en' ? 'My facilitator space' : 'Mon espace fresqueur'}
-          </h1>
+          <h1>{tr('Bonjour', 'Hello')} {firstName}</h1>
+          <p>{tr('Voici ce qui vous attend.', 'Here is what is coming up.')}</p>
         </div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <LanguageSwitch />
-          <a href="/formation" className="btn btn-sm btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-            🎓 {lang === 'en' ? 'Training' : 'Se former'}
-          </a>
-          <a href="/dashboard" className="btn btn-sm">{t('nav.myProfile')}</a>
-          {me?.is_admin && <a href="/admin" className="btn btn-sm">{t('nav.admin')}</a>}
-          <button className="btn btn-sm" onClick={handleLogout}>{t('nav.logout')}</button>
-        </div>
-      </div>
+        <Link href="/agenda?nouveau=1" className="btn btn-primary"><Icon name="plus" size={18} />{tr('Nouvel événement', 'New event')}</Link>
+      </header>
 
-      {/* Demande de permission notifications navigateur */}
-      {notifPermission === 'default' && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', background: '#E6F1FB', borderRadius: 12, border: '1.5px solid #85B7EB', marginBottom: '1.25rem' }}>
-          <span style={{ fontSize: 22 }}>🔔</span>
-          <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 13, fontWeight: 700, color: '#0C447C' }}>Activez les notifications</div>
-            <div style={{ fontSize: 12, color: '#0C447C' }}>Soyez alerté dans votre navigateur quand un document, événement ou client est ajouté.</div>
-          </div>
-          <button onClick={requestPermission} style={{ padding: '7px 16px', borderRadius: 10, background: '#1a1a2e', color: 'white', border: 'none', fontWeight: 700, fontSize: 12, cursor: 'pointer', flexShrink: 0 }}>
-            Activer
-          </button>
+      {permission === 'default' && (
+        <div className="notice">
+          <Icon name="bell" size={24} />
+          <div><strong>{tr('Recevoir les alertes', 'Get alerts')}</strong><div className="row-sub">{tr('Nouveaux événements, clients et documents, tant que l’application est ouverte.', 'New events, clients and documents, while the app is open.')}</div></div>
+          <button type="button" className="btn btn-ink" onClick={enable}>{tr('Activer', 'Turn on')}</button>
         </div>
       )}
-
-      {/* Résumé notifications non lues */}
-      {totalNotifs > 0 && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', background: '#FFF9E6', borderRadius: 12, border: '1.5px solid #FFC800', marginBottom: '1.25rem' }}>
-          <span style={{ fontSize: 18 }}>🔔</span>
-          <div style={{ fontSize: 13, color: '#8B5E00' }}>
-            <strong>{totalNotifs} nouvelle{totalNotifs > 1 ? 's' : ''} notification{totalNotifs > 1 ? 's' : ''}</strong> depuis votre dernière visite
-          </div>
-        </div>
+      {permission === 'denied' && (
+        <p className="page-note">{tr('Les alertes sont bloquées dans votre navigateur. Vous pouvez les réautoriser dans les réglages de ce site.', 'Alerts are blocked in your browser. You can allow them again in this site’s settings.')}</p>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        {buttons.map((b, i) => (
-          <a
-            key={i}
-            href={b.href}
-            target={b.external ? '_blank' : undefined}
-            rel={b.external ? 'noopener noreferrer' : undefined}
-            onClick={() => { if (b.notifType) markRead(b.notifType) }}
-            style={{
-              display: 'flex', alignItems: 'center', gap: 18,
-              padding: '1.25rem 1.5rem',
-              background: 'var(--bg)',
-              border: '0.5px solid var(--border)',
-              borderRadius: 'var(--radius-lg)',
-              textDecoration: 'none', color: 'inherit',
-              transition: 'border-color .15s, transform .1s, box-shadow .15s',
-              cursor: 'pointer',
-            }}
-            onMouseEnter={e => {
-              const el = e.currentTarget as HTMLAnchorElement
-              el.style.borderColor = b.border
-              el.style.transform = 'translateY(-1px)'
-              el.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)'
-            }}
-            onMouseLeave={e => {
-              const el = e.currentTarget as HTMLAnchorElement
-              el.style.borderColor = 'var(--border)'
-              el.style.transform = 'translateY(0)'
-              el.style.boxShadow = 'none'
-            }}
-          >
-            <div style={{ position: 'relative', width: 52, height: 52, flexShrink: 0 }}>
-              <div style={{ width: 52, height: 52, borderRadius: 14, background: b.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>
-                {b.icon}
-              </div>
-              {b.notifType && <Badge count={notifs[b.notifType]} />}
-            </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 2 }}>
-                {b.label}
-                {b.external && <span style={{ fontSize: 11, color: 'var(--text3)', marginLeft: 6 }}>↗</span>}
-              </div>
-              <div style={{ fontSize: 13, color: 'var(--text2)' }}>{b.desc}</div>
-            </div>
-            <div style={{ color: 'var(--text3)', fontSize: 20 }}>›</div>
-          </a>
-        ))}
+      <section className="hero" aria-label={tr('À suivre', 'Up next')}>
+        <svg aria-hidden="true" viewBox="0 0 1100 400" preserveAspectRatio="none">
+          <path d="M-20 90C70 40 250 330 362 300S500 60 600 60 660 330 738 300 900 40 1120 130" fill="none" stroke="#FF8002" strokeWidth="10" strokeLinecap="round" />
+        </svg>
+        <div className="hero-cards">
+          <HeroCard top={next ? short(next.date) : tr('Agenda', 'Calendar')} icon="calendar" tone="#FF8002" ink
+            title={next ? `${typeOf(next)}, ${next.lieu}` : tr('Aucun événement prévu', 'Nothing planned yet')}
+            text={!next ? tr('Proposez une date à la communauté.', 'Suggest a date to the community.')
+              : pending > 0 ? tr(`${pending} candidature${pending > 1 ? 's attendent' : ' attend'} votre réponse.`, `${pending} application${pending > 1 ? 's are' : ' is'} waiting for your answer.`)
+              : mineNext ? tr('Votre prochain rendez-vous.', 'Your next event.')
+              : tr(`Organisé par ${next.animateur?.nom || 'la communauté'}.`, `Hosted by ${next.animateur?.nom || 'the community'}.`)}
+            href={next ? `/agenda?evenement=${next.id}` : '/agenda'} action={pending > 0 ? tr('Répondre', 'Answer') : tr('Voir', 'View')} />
+          <HeroCard top={modules.length ? tr(`${doneCount} sur ${modules.length}`, `${doneCount} of ${modules.length}`) : tr('Formation', 'Training')} icon="cap" tone="#FFE9D3"
+            title={todo ? (lang === 'en' && todo.titre_en ? todo.titre_en : todo.titre) : modules.length ? tr('Parcours terminé', 'Training complete') : tr('Se former', 'Training')}
+            text={todo ? tr('Le prochain module de votre parcours.', 'The next module on your path.') : tr('Retrouvez vos modules et vos badges.', 'Find your modules and badges.')}
+            href={todo ? `/formation/modules/${todo.slug || todo.id}` : '/formation'} action={todo ? (doneCount ? tr('Continuer', 'Continue') : tr('Commencer', 'Start')) : tr('Voir', 'View')} />
+          <HeroCard top={counts.veille ? tr(`${counts.veille} doc${counts.veille > 1 ? 's' : ''}`, `${counts.veille} doc${counts.veille > 1 ? 's' : ''}`) : tr('Veille', 'Watch')} icon="news" tone="#DDE0E3"
+            title={counts.veille ? tr('Du nouveau en veille', 'New in AI Watch') : tr('Veille IA', 'AI Watch')}
+            text={counts.veille ? tr('Ajoutés depuis votre dernière visite.', 'Added since your last visit.') : tr('Droit, cas d’usage et RSE.', 'Law, use cases and CSR.')}
+            href="/veille" action={tr('Lire', 'Read')} />
+        </div>
+      </section>
+
+      <div className="home-grid">
+        <section className="panel">
+          <div className="panel-head"><h2>{tr('Prochains rendez-vous', 'Upcoming events')}</h2><Link href="/agenda" className="link">{tr('Tout l’agenda', 'Full calendar')}</Link></div>
+          {events.length === 0 ? <p className="row-sub">{tr('Aucun événement à venir.', 'No upcoming events.')}</p> : (
+            <ul className="rows">
+              {events.slice(0, 4).map(e => (
+                <li key={e.id}><Link href={`/agenda?evenement=${e.id}`} className="row">
+                  <span className="row-date"><b>{day(e.date).getDate()}</b>{day(e.date).toLocaleDateString(locale, { month: 'short' })}</span>
+                  <span className="row-main"><span className="row-title">{typeOf(e)}, {e.lieu}</span><br />
+                    <span className="row-sub">{hour(e)}{e.animateur && e.animateur_id !== me?.id ? ` · ${e.animateur.nom}` : ''}</span></span>
+                  {e.animateur_id === me?.id && <span className="chip chip-hot">{tr('Vous organisez', 'You host')}</span>}
+                </Link></li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="panel">
+          <div className="panel-head"><h2>{tr('Derniers arrivés', 'New members')}</h2><Link href="/fresqueurs" className="link">{tr('Annuaire', 'Directory')}</Link></div>
+          <ul className="rows">
+            {members.map(m => (
+              <li key={m.id}><Link href={`/profile/${m.id}`} className="row">
+                <Avatar id={m.id} nom={m.nom} photo={m.photo_url} size={46} />
+                <span className="row-main"><span className="row-title">{m.nom}</span>{m.ville && <><br /><span className="row-sub">{m.ville}</span></>}</span>
+              </Link></li>
+            ))}
+          </ul>
+        </section>
       </div>
+
+      <section className="panel only-mobile">
+        <h2>{tr('Ressources', 'Resources')}</h2>
+        <ul className="rows" style={{ marginTop: 10 }}>
+          <li><Link href="/veille" className="row"><span className="tile"><Icon name="news" /></span><span className="row-main row-title">{tr('Veille IA', 'AI Watch')}</span><Icon name="right" size={18} /></Link></li>
+          {EXTERNAL.map(e => <li key={e.href}><a href={e.href} target="_blank" rel="noopener noreferrer" className="row"><span className="tile"><Icon name={e.icon} /></span><span className="row-main row-title">{lang === 'en' ? e.en : e.fr}</span><Icon name="right" size={18} /></a></li>)}
+          {me?.is_admin && <li><Link href="/admin" className="row"><span className="tile"><Icon name="shield" /></span><span className="row-main row-title">Administration</span><Icon name="right" size={18} /></Link></li>}
+          <li><button type="button" className="row" style={{ width: '100%', border: 0, background: 'none', color: 'inherit', textAlign: 'left', cursor: 'pointer' }}
+            onClick={async () => { await createClient().auth.signOut(); window.location.href = '/' }}><span className="tile"><Icon name="logout" /></span><span className="row-main row-title">{tr('Se déconnecter', 'Log out')}</span></button></li>
+        </ul>
+      </section>
     </div>
   )
 }

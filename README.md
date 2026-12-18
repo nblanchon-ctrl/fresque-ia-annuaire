@@ -25,7 +25,7 @@ Application web pour l'annuaire des animateurs de la Fresque de l'IA.
 1. Dans Supabase, aller dans **SQL Editor** (menu de gauche)
 2. Cliquer **New query**
 3. Copier-coller tout le contenu du fichier `supabase/migrations/001_init.sql`
-4. Cliquer **Run** (bouton vert)
+4. Cliquer **Run** (bouton vert), puis exécuter les fichiers de `supabase/correctifs/`
 5. Vérifier que le message "Success. No rows returned" apparaît
 
 ### Étape 3 — Récupérer les clés Supabase
@@ -67,7 +67,7 @@ Application web pour l'annuaire des animateurs de la Fresque de l'IA.
 
 ### Étape 7 — Créer le premier compte admin
 
-1. S'inscrire sur votre app via `/register`
+1. Dans Supabase → **Authentication** → **Users** → **Add user** → **Create new user**
 2. Dans Supabase → **Table Editor** → table `animateurs`
 3. Trouver votre ligne → mettre `is_admin` à `true`
 4. Vous avez maintenant accès à la page `/admin`
@@ -93,10 +93,11 @@ npm run dev
 
 ## Fonctionnalités
 
-- **Annuaire public** — recherche par nom, région, compétence
-- **Inscription / connexion** — chaque animateur crée son compte
+- **Annuaire réservé aux membres** — recherche par nom, région, compétence
+- **Connexion** — les comptes sont créés par l'administrateur
+- **Notifications** — agenda, CRM et veille, vérifiées chaque minute tant que l'app est ouverte
 - **Profil personnel** — modification du nom, titre, email, téléphone, région, ville, bio, photo, compétences
-- **Page profil publique** — visible par tous
+- **Page profil** — visible par les membres connectés
 - **Administration** — gestion des comptes, attribution des droits admin
 
 ---
@@ -105,10 +106,11 @@ npm run dev
 
 ```
 app/
-  page.tsx          → Annuaire public
+  page.tsx          → Connexion
   layout.tsx        → Navigation globale
-  login/page.tsx    → Connexion
-  register/page.tsx → Inscription
+  components/       → Menu, icônes, notifications
+  annuaire/page.tsx → Accueil
+  fresqueurs/page.tsx → Annuaire
   dashboard/page.tsx → Édition de son profil
   profile/[id]/page.tsx → Profil public d'un animateur
   admin/page.tsx    → Administration (admins uniquement)

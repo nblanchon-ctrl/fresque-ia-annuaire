@@ -2,7 +2,7 @@ import React from 'react'
 import { useLanguage } from '@/lib/i18n'
 
 export const BADGE_KEYS = [
-  { key: 'badge_observateur', labelKey: 'badge.observer', descKey: 'badge.observerDesc', icon: '👁', bg: '#E6F1FB', text: '#0C447C', border: '#85B7EB' },
+  { key: 'badge_observateur', labelKey: 'badge.observer', descKey: 'badge.observerDesc', icon: '👁', bg: '#ECEEF0', text: '#3B4046', border: '#C4C8CD' },
   { key: 'badge_coanimateur', labelKey: 'badge.coanimator', descKey: 'badge.coanimatorDesc', icon: '⚡', bg: '#E1F5EE', text: '#085041', border: '#5DCAA5' },
 ]
 

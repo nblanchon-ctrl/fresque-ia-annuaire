@@ -46,7 +46,7 @@ const PHASE_CELEBRATIONS = [
   { atStep: 4, icon: "⚖️", title: "Bonne base juridique !", sub: "Tu comprends pourquoi les IA ne repondent pas de leurs actes. Passons a la conscience.", color: "#0C447C", bg: "#E6F1FB" },
   { atStep: 8, icon: "🎯", title: "Question centrale atteinte !", sub: "Si la machine ne repond pas, qui repond ? On explore maintenant les droits fondamentaux.", color: "#2B7400", bg: "#D7FFB8" },
   { atStep: 12, icon: "🏛️", title: "Contexte historique maitrise !", sub: "Tu saisis comment des textes anciens s'appliquent a des technologies nouvelles. Place au RGPD.", color: "#633806", bg: "#FAEEDA" },
-  { atStep: 16, icon: "🌍", title: "Introduction complete !", sub: "Tu es pret a explorer les mecanismes juridiques concrets. Le quiz t'attend !", color: "#534AB7", bg: "#EEEDFE" },
+  { atStep: 16, icon: "🌍", title: "Introduction complete !", sub: "Tu es pret a explorer les mecanismes juridiques concrets. Le quiz t'attend !", color: "#17181A", bg: "#FFE9D3" },
 ]
 
 
@@ -97,7 +97,7 @@ function CelebrationModal({ data, onContinue, lang }: { data: typeof PHASE_CELEB
         <div style={{ background: 'white', borderRadius: 28, padding: '40px 32px', textAlign: 'center', maxWidth: 360, width: '100%', animation: 'popIn 0.45s cubic-bezier(0.34,1.56,0.64,1) forwards', boxShadow: '0 28px 64px rgba(0,0,0,0.35)', position: 'relative' }}>
           <div style={{ fontSize: 68, marginBottom: 8, animation: 'bounceIcon 1.2s 0.5s ease-in-out infinite', display: 'block' }}>{data.icon}</div>
           <div style={{ display: 'inline-block', background: data.bg, color: data.color, fontSize: 11, fontWeight: 800, padding: '4px 16px', borderRadius: 20, marginBottom: 14, letterSpacing: 1, textTransform: 'uppercase' as const }}>Phase complete !</div>
-          <h2 style={{ fontSize: 22, fontWeight: 900, color: '#1a1a2e', marginBottom: 10, lineHeight: 1.3 }}>{data.title}</h2>
+          <h2 style={{ fontSize: 22, fontWeight: 900, color: '#17181A', marginBottom: 10, lineHeight: 1.3 }}>{data.title}</h2>
           <p style={{ fontSize: 14, color: '#666', lineHeight: 1.65, marginBottom: 28 }}>{data.sub}</p>
           <button onClick={onContinue} style={{ width: '100%', padding: '16px', borderRadius: 16, background: '#58CC02', color: 'white', border: 'none', fontWeight: 800, fontSize: 16, cursor: 'pointer', boxShadow: '0 4px 0 #3D8A00' }}>
             {lang === 'en' ? 'Continue →' : 'Continuer →'}
@@ -256,7 +256,7 @@ export default function ModulePage() {
         {celebration && <CelebrationModal data={celebration} onContinue={closeCelebration} lang={lang}/>}
         {header}
         <div style={{ padding: '20px 16px 120px', maxWidth: 700, margin: '0 auto' }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: '#534AB7', marginBottom: 12 }}>{t2('Question','Question')} {qIdx + 1} / {activeQuiz.length}&nbsp;·&nbsp;{t2('Score','Score')} {score}</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: '#17181A', marginBottom: 12 }}>{t2('Question','Question')} {qIdx + 1} / {activeQuiz.length}&nbsp;·&nbsp;{t2('Score','Score')} {score}</div>
           <h3 style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.5, marginBottom: 20 }}>{q.q}</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {q.opts.map((opt, i) => {
@@ -264,7 +264,7 @@ export default function ModulePage() {
               return (
                 <button key={i} onClick={() => pickAnswer(i)} disabled={shown} style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '16px 18px', borderRadius: 14, border: `2.5px solid ${!shown ? '#E5E5E5' : cor ? '#58CC02' : sel ? '#FF4B4B' : '#E5E5E5'}`, background: !shown ? 'white' : cor ? '#D7FFB8' : sel ? '#FFDFE0' : 'white', cursor: shown ? 'default' : 'pointer', textAlign: 'left', width: '100%' }}>
                   <span style={{ minWidth: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 13, flexShrink: 0, background: !shown ? '#F0F0F0' : cor ? '#58CC02' : sel ? '#FF4B4B' : '#F0F0F0', color: !shown ? '#888' : (cor || sel) ? 'white' : '#888' }}>{!shown ? labels[i] : cor ? '✓' : sel ? '✗' : labels[i]}</span>
-                  <span style={{ fontSize: 15, lineHeight: 1.5, color: '#1a1a2e', fontWeight: 500 }}>{opt}</span>
+                  <span style={{ fontSize: 15, lineHeight: 1.5, color: '#17181A', fontWeight: 500 }}>{opt}</span>
                 </button>
               )
             })}
@@ -296,7 +296,7 @@ export default function ModulePage() {
             ) : (
               <div>
                 <div style={{ fontSize: 52, marginBottom: 12 }}>{pct >= 80 ? '🎯' : '💪'}</div>
-                <div style={{ fontSize: 32, fontWeight: 900, color: '#534AB7', marginBottom: 8 }}>{total} / {activeQuiz.length}</div>
+                <div style={{ fontSize: 32, fontWeight: 900, color: '#17181A', marginBottom: 8 }}>{total} / {activeQuiz.length}</div>
                 <p style={{ fontSize: 14, color: '#555', lineHeight: 1.6 }}>{pct >= 80 ? t2('Beau parcours !','Great work!') : t2('Continue a apprendre !','Keep learning!')}</p>
               </div>
             )}
@@ -347,17 +347,17 @@ export default function ModulePage() {
         <Tag color="#E6F1FB"><span style={{ color: '#0C447C' }}>⚖️ PARTIE 1 — Responsabilite</span></Tag>
         <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 12, lineHeight: 1.3 }}>{t2('Une IA peut agir…','An AI can act…')}<br/>{t2('mais peut-elle repondre de ses actes ?','but can it be held accountable?')}</h2>
         <p style={{ fontSize: 14, color: '#444', lineHeight: 1.7, marginBottom: 16 }}>{t2("Lorsqu'on parle d'IA et de droit, une question surgit immediatement : ","When discussing AI and law, one question immediately arises: ")}<strong>{t2('celle de la responsabilite.','that of liability.')}</strong></p>
-        <div style={{ background: '#1a1a2e', borderRadius: 16, padding: '18px 20px', marginBottom: 16 }}>
+        <div style={{ background: '#17181A', borderRadius: 16, padding: '18px 20px', marginBottom: 16 }}>
           <div style={{ fontWeight: 800, fontSize: 17, color: 'white', textAlign: 'center', lineHeight: 1.5 }}>{t2("Aujourd'hui, une IA n'est pas juridiquement responsable.","Today, an AI system is not legally responsible.")}</div>
         </div>
         <p style={{ fontSize: 14, color: '#444', lineHeight: 1.7 }}>{t2("Pourquoi ? Parce qu'une IA n'a pas de ","Why? Because an AI has no ")}<strong>{t2('personnalite juridique','legal personality')}</strong>{t2(". En droit, cette personnalite appartient aux ",". In law, this personality belongs to ")}<strong>{t2('personnes physiques','natural persons')}</strong>{t2(' (etres humains) et ',' (human beings) and ')}<strong>{t2('morales','legal persons')}</strong>{t2(" (entreprises, associations). Une IA n'entre dans aucune de ces categories."," (companies, organisations). An AI falls into neither category.")}</p>
       </Wrap>}
 
       {s === 2 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>Peut-on condamner ChatGPT ?</h3>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>Peut-on condamner ChatGPT ?</h3>
         <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65, marginBottom: 16 }}>Etre responsable signifie que le droit peut imputer a une personne les consequences de certains actes. Selon les situations :</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 16 }}>
-          {[['👤','Personne physique','Amende, indemnisation, prison','#EEEDFE','#3C3489'],['🏢','Personne morale','Sanctions financieres, interdictions, dissolution','#E1F5EE','#085041'],['🤖','Intelligence artificielle','???','#FFDFE0','#CC0000']].map(([icon,type,sanction,bg,color]) => (
+          {[['👤','Personne physique','Amende, indemnisation, prison','#FFE9D3','#8A4200'],['🏢','Personne morale','Sanctions financieres, interdictions, dissolution','#E1F5EE','#085041'],['🤖','Intelligence artificielle','???','#FFDFE0','#CC0000']].map(([icon,type,sanction,bg,color]) => (
             <div key={String(type)} style={{ padding: '14px 16px', background: bg as string, borderRadius: 14 }}>
               <div style={{ fontWeight: 800, fontSize: 14, color: color as string, marginBottom: 4 }}>{icon} {type}</div>
               <div style={{ fontSize: 13, color: color as string }}>{sanction}</div>
@@ -370,23 +370,23 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 3 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>Et demain ? Une personnalite juridique pour les machines ?</h3>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>Et demain ? Une personnalite juridique pour les machines ?</h3>
         <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65, marginBottom: 14 }}>La question est plus profonde qu'il n'y parait. La litterature juridique s'interroge sur l'eventualite de reconnaitre une personnalite juridique a certaines machines.</p>
         <div style={{ background: 'white', borderRadius: 16, border: '1.5px solid #E5E5E5', overflow: 'hidden', marginBottom: 14 }}>
-          <div style={{ padding: '12px 16px', background: '#534AB7', color: 'white' }}>
+          <div style={{ padding: '12px 16px', background: '#17181A', color: 'white' }}>
             <div style={{ fontWeight: 800, fontSize: 14 }}>Parlement europeen, 2017</div>
           </div>
           <div style={{ padding: '14px 16px' }}>
             <p style={{ fontSize: 13, color: '#444', lineHeight: 1.7, margin: 0 }}>Dans une resolution sur la robotique, le Parlement europeen a evoque la possibilite d'examiner un <strong>statut juridique specifique</strong> pour certains robots autonomes. Cette piste n'est pas devenue droit positif, mais elle ouvre une reflexion importante.</p>
           </div>
         </div>
-        <div style={{ background: '#F8F9FF', borderRadius: 14, padding: '14px 16px', border: '1.5px solid #AFA9EC' }}>
-          <p style={{ fontSize: 13, color: '#534AB7', lineHeight: 1.7, margin: 0 }}>A quelles conditions accepterions-nous qu'une machine reponde elle-meme de ses actes ? Si elle ne comprend pas ce qu'elle fait, n'eprouve aucune intention et ne possede aucune conscience… dans quelle mesure aurait-il du sens de la punir ?</p>
+        <div style={{ background: '#FFF8F1', borderRadius: 14, padding: '14px 16px', border: '1.5px solid #FFC48A' }}>
+          <p style={{ fontSize: 13, color: '#17181A', lineHeight: 1.7, margin: 0 }}>A quelles conditions accepterions-nous qu'une machine reponde elle-meme de ses actes ? Si elle ne comprend pas ce qu'elle fait, n'eprouve aucune intention et ne possede aucune conscience… dans quelle mesure aurait-il du sens de la punir ?</p>
         </div>
       </Wrap>}
 
       {s === 4 && <Wrap onNext={next} onPrev={prev} nextLabel={lang==='en'?'Next phase →':'Phase suivante →'}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>La question de la conscience</h3>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>La question de la conscience</h3>
         <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65, marginBottom: 14 }}>La conscience des machines pose une difficulte fondamentale : nous ne disposons meme pas d'une definition universelle de ce qu'est la conscience humaine.</p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 14 }}>
           <div style={{ padding: 14, background: '#E1F5EE', borderRadius: 14, border: '1.5px solid #5DCAA5' }}>
@@ -412,15 +412,15 @@ export default function ModulePage() {
         <p style={{ fontSize: 14, color: '#444', lineHeight: 1.7, marginBottom: 16 }}>C'est <strong>la question centrale de ce module.</strong> Le droit doit chercher la responsabilite ailleurs.</p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {['Son concepteur ?','L\'entreprise qui commercialise le systeme ?','L\'organisation qui decide de l\'utiliser ?','Le professionnel qui s\'appuie sur sa recommandation ?','Plusieurs acteurs simultanement ?'].map((q, i) => (
-            <div key={i} style={{ padding: '10px 14px', background: 'white', borderRadius: 10, border: '0.5px solid #E5E5E5', fontSize: 13, color: '#1a1a2e', display: 'flex', gap: 10, alignItems: 'center' }}>
-              <span style={{ color: '#534AB7', fontWeight: 800 }}>→</span>{q}
+            <div key={i} style={{ padding: '10px 14px', background: 'white', borderRadius: 10, border: '0.5px solid #E5E5E5', fontSize: 13, color: '#17181A', display: 'flex', gap: 10, alignItems: 'center' }}>
+              <span style={{ color: '#17181A', fontWeight: 800 }}>→</span>{q}
             </div>
           ))}
         </div>
       </Wrap>}
 
       {s === 6 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>Le droit surgit quand quelque chose se passe mal</h3>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>Le droit surgit quand quelque chose se passe mal</h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
           {[['💼','Un algorithme refuse votre candidature a un emploi'],['🏦','Un systeme vous refuse un credit'],['🏥','Une IA medicale contribue a une mauvaise decision'],['👤','Un systeme de reconnaissance faciale vous identifie a tort'],['⚠️','Un algorithme reproduit une discrimination a votre encontre']].map(([icon,txt]) => (
             <div key={String(txt)} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '10px 14px', background: '#FFF9E6', borderRadius: 12, border: '1px solid #FFC800' }}>
@@ -429,20 +429,20 @@ export default function ModulePage() {
             </div>
           ))}
         </div>
-        <div style={{ background: '#1a1a2e', borderRadius: 14, padding: '16px 18px' }}>
+        <div style={{ background: '#17181A', borderRadius: 14, padding: '16px 18px' }}>
           <div style={{ fontWeight: 800, fontSize: 16, color: 'white', textAlign: 'center', marginBottom: 4 }}>Qui est responsable ?</div>
           <div style={{ fontWeight: 600, fontSize: 14, color: 'rgba(255,255,255,0.7)', textAlign: 'center' }}>Quels sont mes droits ?</div>
         </div>
       </Wrap>}
 
       {s === 7 && <Wrap onNext={next} onPrev={prev} nextLabel={lang==='en'?'Next phase →':'Phase suivante →'}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>Avant les regles sur l'IA : les droits fondamentaux</h3>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>Avant les regles sur l'IA : les droits fondamentaux</h3>
         <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65, marginBottom: 14 }}>Notre parcours remonte d'abord a la hierarchie des normes :</p>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 14 }}>
           {[['🕊️','Dignite humaine'],['🗽','Liberte'],['⚖️','Egalite'],['🚫','Non-discrimination'],['🔒','Vie privee'],['📊','Protection des donnees'],['📢','Liberte d\'expression'],['🏛️','Droit a un recours']].map(([icon,label]) => (
             <div key={String(label)} style={{ padding: '10px 12px', background: 'white', borderRadius: 12, border: '0.5px solid #E5E5E5', display: 'flex', gap: 8, alignItems: 'center' }}>
               <span style={{ fontSize: 18 }}>{icon}</span>
-              <span style={{ fontSize: 12, fontWeight: 600, color: '#1a1a2e' }}>{label}</span>
+              <span style={{ fontSize: 12, fontWeight: 600, color: '#17181A' }}>{label}</span>
             </div>
           ))}
         </div>
@@ -458,9 +458,9 @@ export default function ModulePage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
           {[['1789','Declaration des droits de l\'homme','Revolution francaise'],['1950','Convention europeenne des droits de l\'homme','Apres la 2e Guerre mondiale'],['2000','Charte des droits fondamentaux de l\'UE','Traite de Lisbonne (2009)']].map(([year,text,ctx]) => (
             <div key={year} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 14px', background: 'white', borderRadius: 12, border: '0.5px solid #E5E5E5' }}>
-              <div style={{ fontSize: 22, fontWeight: 900, color: '#AFA9EC', minWidth: 48, textAlign: 'center' }}>{year}</div>
+              <div style={{ fontSize: 22, fontWeight: 900, color: '#FFC48A', minWidth: 48, textAlign: 'center' }}>{year}</div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 13, color: '#1a1a2e' }}>{text}</div>
+                <div style={{ fontWeight: 700, fontSize: 13, color: '#17181A' }}>{text}</div>
                 <div style={{ fontSize: 11, color: '#888', marginTop: 2 }}>{ctx}</div>
               </div>
             </div>
@@ -472,24 +472,24 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 9 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>De la puissance publique… aux pouvoirs numeriques</h3>
-        <div style={{ background: '#1a1a2e', borderRadius: 14, padding: '16px 18px', marginBottom: 14, textAlign: 'center' }}>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>De la puissance publique… aux pouvoirs numeriques</h3>
+        <div style={{ background: '#17181A', borderRadius: 14, padding: '16px 18px', marginBottom: 14, textAlign: 'center' }}>
           <div style={{ fontWeight: 800, fontSize: 16, color: 'white', marginBottom: 4 }}>Comment empecher l'Etat d'abuser de son pouvoir ?</div>
           <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)' }}>Police · Justice · Administration · Norme</div>
         </div>
         <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65, marginBottom: 14 }}>Cette question reste fondamentale. Mais la numerisation en a fait apparaitre une autre :</p>
-        <div style={{ background: '#534AB7', borderRadius: 14, padding: '16px 18px', textAlign: 'center' }}>
+        <div style={{ background: '#17181A', borderRadius: 14, padding: '16px 18px', textAlign: 'center' }}>
           <div style={{ fontWeight: 800, fontSize: 14, color: 'white', lineHeight: 1.5 }}>Comment proteger l'individu lorsque certains pouvoirs autrefois reserves aux Etats sont detenus par des acteurs prives transnationaux ?</div>
         </div>
       </Wrap>}
 
       {s === 10 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>Les nouveaux pouvoirs numeriques</h3>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>Les nouveaux pouvoirs numeriques</h3>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
           {[['🔍','Pouvoir de selectionner l\'information et rendre un contenu visible ou invisible'],['📊','Pouvoir de collecter, exploiter des donnees et profiler des individus'],['🎯','Pouvoir d\'influencer certaines decisions'],['🤖','Avec l\'IA : pouvoir de participer directement a la prise de decision']].map(([icon,txt]) => (
-            <div key={String(txt)} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 14px', background: '#EEEDFE', borderRadius: 12, border: '1px solid #AFA9EC' }}>
+            <div key={String(txt)} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 14px', background: '#FFE9D3', borderRadius: 12, border: '1px solid #FFC48A' }}>
               <span style={{ fontSize: 18, flexShrink: 0 }}>{icon}</span>
-              <span style={{ fontSize: 13, color: '#3C3489', lineHeight: 1.55 }}>{txt}</span>
+              <span style={{ fontSize: 13, color: '#8A4200', lineHeight: 1.55 }}>{txt}</span>
             </div>
           ))}
         </div>
@@ -499,7 +499,7 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 11 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>Le droit n'est pas reste immobile : le RGPD</h3>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>Le droit n'est pas reste immobile : le RGPD</h3>
         <div style={{ background: 'white', borderRadius: 16, border: '1.5px solid #E5E5E5', overflow: 'hidden', marginBottom: 14 }}>
           <div style={{ padding: '12px 16px', background: '#003189', display: 'flex', gap: 10, alignItems: 'center' }}>
             <span style={{ fontSize: 24 }}>🇪🇺</span>
@@ -522,11 +522,11 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 12 && <Wrap onNext={next} onPrev={prev} nextLabel={lang==='en'?'Next phase →':'Phase suivante →'}>
-        <Tag color="#EEEDFE"><span style={{ color: '#3C3489' }}>PARTIE 4 — AI Act & geopolitique</span></Tag>
+        <Tag color="#FFE9D3"><span style={{ color: '#8A4200' }}>PARTIE 4 — AI Act & geopolitique</span></Tag>
         <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 12, lineHeight: 1.3 }}>Puis arrive l'AI Act</h2>
         <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65, marginBottom: 14 }}>Sa logique est differente du RGPD. Il construit un cadre autour des <strong>systemes d'IA, de leurs usages et des risques qu'ils generent.</strong></p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 14 }}>
-          {[['🚫','Certaines pratiques sont interdites','#FFDFE0','#CC0000'],['⚠️','Certains systemes = haut risque avec obligations renforcees','#FAEEDA','#633806'],['ℹ️','Certaines utilisations = obligations de transparence','#E6F1FB','#0C447C'],['🤖','Modeles a usage general = regles specifiques','#EEEDFE','#3C3489']].map(([icon,txt,bg,color]) => (
+          {[['🚫','Certaines pratiques sont interdites','#FFDFE0','#CC0000'],['⚠️','Certains systemes = haut risque avec obligations renforcees','#FAEEDA','#633806'],['ℹ️','Certaines utilisations = obligations de transparence','#E6F1FB','#0C447C'],['🤖','Modeles a usage general = regles specifiques','#FFE9D3','#8A4200']].map(([icon,txt,bg,color]) => (
             <div key={String(txt)} style={{ padding: '12px 14px', background: bg as string, borderRadius: 12, display: 'flex', gap: 10, alignItems: 'center' }}>
               <span style={{ fontSize: 20, flexShrink: 0 }}>{icon}</span>
               <span style={{ fontSize: 13, color: color as string, fontWeight: 600, lineHeight: 1.4 }}>{txt}</span>
@@ -536,7 +536,7 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 13 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>De quoi le legislateur cherche-t-il a nous proteger ?</h3>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>De quoi le legislateur cherche-t-il a nous proteger ?</h3>
         <div style={{ background: '#003189', borderRadius: 16, padding: '20px', marginBottom: 16, textAlign: 'center' }}>
           <div style={{ fontSize: 28, marginBottom: 10 }}>🇪🇺</div>
           <p style={{ fontSize: 14, color: 'white', lineHeight: 1.7, fontStyle: 'italic', margin: 0 }}>Promouvoir une intelligence artificielle centree sur l'humain et digne de confiance, tout en assurant un niveau eleve de protection des droits fondamentaux.</p>
@@ -548,11 +548,11 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 14 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>Cette conception europeenne est sous tension</h3>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>Cette conception europeenne est sous tension</h3>
         <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65, marginBottom: 14 }}>Depuis l'entree en vigueur de l'AI Act, sa mise en oeuvre fait l'objet de discussions et de mesures de simplification.</p>
         <div style={{ background: 'white', borderRadius: 16, border: '1.5px solid #E5E5E5', overflow: 'hidden', marginBottom: 14 }}>
           <div style={{ padding: '12px 16px', background: '#F0F0F4', borderBottom: '1px solid #E5E5E5' }}>
-            <div style={{ fontWeight: 800, fontSize: 13, color: '#1a1a2e' }}>Le Digital Omnibus</div>
+            <div style={{ fontWeight: 800, fontSize: 13, color: '#17181A' }}>Le Digital Omnibus</div>
           </div>
           <div style={{ padding: '14px 16px' }}>
             <p style={{ fontSize: 13, color: '#444', lineHeight: 1.7, margin: 0 }}>La Commission europeenne a propose des mesures visant a <strong>simplifier</strong> l'application du cadre numerique et de l'AI Act. Derriere se joue un debat plus large.</p>
@@ -560,7 +560,7 @@ export default function ModulePage() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {['Comment proteger les citoyens sans freiner l\'innovation ?','Comment imposer des obligations face a la concurrence americaine et chinoise ?','Comment preserver les droits fondamentaux tout en developpant une industrie competitive ?'].map((q, i) => (
-            <div key={i} style={{ padding: '10px 14px', background: '#F8F9FF', borderRadius: 10, border: '1px solid #AFA9EC', fontSize: 13, color: '#534AB7', display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+            <div key={i} style={{ padding: '10px 14px', background: '#FFF8F1', borderRadius: 10, border: '1px solid #FFC48A', fontSize: 13, color: '#17181A', display: 'flex', gap: 8, alignItems: 'flex-start' }}>
               <span style={{ fontWeight: 800, flexShrink: 0 }}>?</span>{q}
             </div>
           ))}
@@ -568,19 +568,19 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 15 && <Wrap onNext={next} onPrev={prev} nextLabel={lang==='en'?'Take the quiz →':'Passer au quiz →'}>
-        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#1a1a2e' }}>Le voyage que nous allons faire</h3>
-        <div style={{ background: '#1a1a2e', borderRadius: 14, padding: '16px 18px', marginBottom: 16, textAlign: 'center' }}>
+        <h3 style={{ fontSize: 18, fontWeight: 800, marginBottom: 14, color: '#17181A' }}>Le voyage que nous allons faire</h3>
+        <div style={{ background: '#17181A', borderRadius: 14, padding: '16px 18px', marginBottom: 16, textAlign: 'center' }}>
           <div style={{ fontWeight: 800, fontSize: 16, color: 'white', lineHeight: 1.5 }}>Qui est responsable lorsqu'une IA produit un dommage ?</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
           {[['⚖️','Personnalite juridique, responsabilite, conscience'],['👥','De la machine aux humains et organisations'],['🛡️','Droits fondamentaux et role du juge'],['📋','RGPD et AI Act : les reponses concretes'],['🌍','Innovation, competitivite et droits fondamentaux']].map(([icon,txt], i) => (
             <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '10px 14px', background: 'white', borderRadius: 12, border: '0.5px solid #E5E5E5' }}>
               <span style={{ fontSize: 20, flexShrink: 0 }}>{icon}</span>
-              <span style={{ fontSize: 13, fontWeight: 500, color: '#1a1a2e' }}>{txt}</span>
+              <span style={{ fontSize: 13, fontWeight: 500, color: '#17181A' }}>{txt}</span>
             </div>
           ))}
         </div>
-        <div style={{ background: '#534AB7', borderRadius: 14, padding: '16px 18px', textAlign: 'center' }}>
+        <div style={{ background: '#17181A', borderRadius: 14, padding: '16px 18px', textAlign: 'center' }}>
           <div style={{ fontWeight: 800, fontSize: 15, color: 'white', lineHeight: 1.5 }}>Quelle place voulons-nous donner a la machine dans les decisions qui concernent les etres humains ?</div>
         </div>
       </Wrap>}

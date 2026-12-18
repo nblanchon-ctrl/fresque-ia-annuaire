@@ -22,8 +22,8 @@ const REGIONS: Region[] = [
 
 const STATUTS: Record<string,{label:string;bg:string;color:string;border:string;next?:string}> = {
   prospect:     {label:'Prospect',      bg:'#F0F0F4',color:'#555',   border:'#CCC',    next:'contacte'},
-  contacte:     {label:'Contacté',      bg:'#E6F1FB',color:'#0C447C',border:'#85B7EB', next:'rdv_planifie'},
-  rdv_planifie: {label:'RDV planifié',  bg:'#EEEDFE',color:'#534AB7',border:'#AFA9EC', next:'rdv_fait'},
+  contacte:     {label:'Contacté',      bg:'#ECEEF0',color:'#3B4046',border:'#C4C8CD', next:'rdv_planifie'},
+  rdv_planifie: {label:'RDV planifié',  bg:'#FFE9D3',color:'#17181A',border:'#FFC48A', next:'rdv_fait'},
   rdv_fait:     {label:'RDV fait',      bg:'#FAEEDA',color:'#633806',border:'#EF9F27', next:'accepte'},
   accepte:      {label:'Accepté ✓',    bg:'#D7FFB8',color:'#2B7400',border:'#58CC02'},
   refuse:       {label:'Refusé',        bg:'#FFDFE0',color:'#CC0000',border:'#FF4B4B'},
@@ -52,11 +52,11 @@ function FranceMap({selected,counts,onSelect}:{selected:string|null;counts:Recor
         .tdf-map .region-shape { transition:fill .18s ease,stroke .18s ease; }
         .tdf-map .region:focus { outline:none; }
         .tdf-map .region:focus-visible .region-shape { stroke:#172554;stroke-width:3; }
-        .tdf-map select:focus-visible { outline:3px solid #A5B4FC;outline-offset:3px; }
+        .tdf-map select:focus-visible { outline:3px solid #C4C8CD;outline-offset:3px; }
         @media(prefers-reduced-motion:reduce){.tdf-map .region-shape{transition:none;}}
       `}</style>
       <div style={{padding:'14px 20px 0'}}>
-        <div style={{fontSize:10,fontWeight:800,letterSpacing:2,color:'#6366F1',textTransform:'uppercase'}}>Le Tour de France · 2027</div>
+        <div style={{fontSize:10,fontWeight:800,letterSpacing:2,color:'#17181A',textTransform:'uppercase'}}>Le Tour de France · 2027</div>
         <div style={{fontSize:19,fontWeight:800,color:'#1E293B',marginTop:6}}>À chaque région, son équipe</div>
         <div style={{fontSize:12,color:'#64748B',marginTop:7,lineHeight:1.6}}>Explorez les territoires et coordonnez la prospection.</div>
       </div>
@@ -65,7 +65,7 @@ function FranceMap({selected,counts,onSelect}:{selected:string|null;counts:Recor
         <desc id={`${uid}-desc`}>Sélectionnez une région au clic ou avec Tab puis Entrée. Les cinq régions d’outre-mer sont accessibles par des boutons sous la carte. Les badges indiquent le nombre d’organisations.</desc>
         <defs>
           <radialGradient id={`${uid}-sea`}><stop stopColor="#F1F5FC"/><stop offset="1" stopColor="#FFFFFF"/></radialGradient>
-          <linearGradient id={`${uid}-selected`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#6366F1"/><stop offset="1" stopColor="#4338CA"/></linearGradient>
+          <linearGradient id={`${uid}-selected`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#17181A"/><stop offset="1" stopColor="#17181A"/></linearGradient>
         </defs>
         <rect width="660" height="640" fill={`url(#${uid}-sea)`}/>
         <g fill="#94A3B8" fontSize="10" fontStyle="italic" letterSpacing="1.2" aria-hidden="true">
@@ -73,21 +73,21 @@ function FranceMap({selected,counts,onSelect}:{selected:string|null;counts:Recor
           <text x="38" y="365" transform="rotate(-90 38 365)">OCÉAN ATLANTIQUE</text>
           <text x="365" y="590">MER MÉDITERRANÉE</text>
         </g>
-        {Object.entries(REG).filter(([id])=>!(['gua','mar','guy','reu','may'].includes(id))).map(([id,{d,cx,cy,lines}])=>{
+        {Object.entries(REG).filter(([id])=>!(['gua','mar','guy','reu','may'].includes(id))).sort(([a],[b])=>Number(a==='idf')-Number(b==='idf')).map(([id,{d,cx,cy,lines}])=>{
           const sel = id===selected
           const hover = id===hovered
           const n = counts[id]||0
           return <g key={id} className="region" role="button" tabIndex={0} aria-pressed={sel} aria-label={`${name(id)}, ${countText(id)}`} onClick={()=>onSelect(id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onSelect(id)}}} onMouseEnter={()=>setHovered(id)} onMouseLeave={()=>setHovered(null)} onFocus={()=>setHovered(id)} onBlur={()=>setHovered(null)} style={{cursor:'pointer'}}>
             <title>{name(id)} · {countText(id)}</title>
-            <path className="region-shape" d={d} fill={sel?`url(#${uid}-selected)`:hover?'#C7D2FE':n>0?'#DCE3FF':'#E8EDF4'} stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" fillRule="evenodd"/>
+            <path className="region-shape" d={d} fill={sel?`url(#${uid}-selected)`:hover?'#FFD3A8':n>0?'#FFE9D3':'#E8EDF4'} stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" fillRule="evenodd"/>
             <g pointerEvents="none" aria-hidden="true">
               {id==='idf' ? <>
-                <path d={`M${cx},${cy} L${cx+35},${cy-25} L${cx+80},${cy-25}`} fill="none" stroke={sel?'#4338CA':'#64748B'} strokeWidth="1"/>
-                <rect x={cx+32} y={cy-46} width="99" height="25" rx="8" fill={sel?'#4338CA':'white'} stroke="#E2E8F0"/>
+                <path d={`M${cx},${cy} L${cx+35},${cy-25} L${cx+80},${cy-25}`} fill="none" stroke={sel?'#17181A':'#64748B'} strokeWidth="1"/>
+                <rect x={cx+32} y={cy-46} width="99" height="25" rx="8" fill={sel?'#17181A':'white'} stroke="#E2E8F0"/>
                 <text x={cx+81} y={cy-30} textAnchor="middle" fill={sel?'white':'#334155'} fontSize="10" fontWeight="700">Île-de-France{n>0?` · ${n}`:''}</text>
               </> : <>
                 {lines.map((line,i)=><text key={line} x={cx} y={cy+i*13-(lines.length-1)*6.5} textAnchor="middle" fontSize="10.5" fontWeight="650" fill={sel?'white':'#334155'}>{line}</text>)}
-                {n>0&&<g transform={`translate(${cx},${cy+lines.length*7+12})`}><rect x="-14" y="-10" width="28" height="20" rx="10" fill={sel?'white':'#6366F1'}/><text y="3.5" textAnchor="middle" fontSize="10" fontWeight="800" fill={sel?'#4338CA':'white'}>{n>99?'99+':n}</text></g>}
+                {n>0&&<g transform={`translate(${cx},${cy+lines.length*7+12})`}><rect x="-14" y="-10" width="28" height="20" rx="10" fill={sel?'white':'#17181A'}/><text y="3.5" textAnchor="middle" fontSize="10" fontWeight="800" fill={sel?'#17181A':'white'}>{n>99?'99+':n}</text></g>}
               </>}
             </g>
           </g>
@@ -105,8 +105,8 @@ function FranceMap({selected,counts,onSelect}:{selected:string|null;counts:Recor
             onFocus={()=>setHovered(id)} onBlur={()=>setHovered(null)}
             aria-pressed={selected===id} title={`${label} · ${countText(id)}`}
             style={{minWidth:0,minHeight:48,padding:'7px 2px',borderRadius:9,cursor:'pointer',
-              border:`1px solid ${selected===id?'#4338CA':'#C5D0E8'}`,
-              background:selected===id?'#4338CA':hovered===id?'#E0E7FF':'#F8FAFC',
+              border:`1px solid ${selected===id?'#17181A':'#C5D0E8'}`,
+              background:selected===id?'#17181A':hovered===id?'#E0E7FF':'#F8FAFC',
               color:selected===id?'white':'#334155',fontSize:9,fontWeight:700,overflowWrap:'anywhere'}}>
             {label}<span style={{display:'block',fontSize:10,marginTop:3}}>{counts[id]||0}</span>
           </button>)}
@@ -117,7 +117,7 @@ function FranceMap({selected,counts,onSelect}:{selected:string|null;counts:Recor
         <span style={{fontSize:11,color:'#64748B',whiteSpace:'nowrap'}}>{active?countText(active):'18 régions'}</span>
       </div>
       <div style={{display:'flex',flexWrap:'wrap',gap:14,padding:'16px 24px',fontSize:10,color:'#64748B'}}>
-        {[['#E8EDF4','À développer'],['#DCE3FF','Organisations recensées'],['#4338CA','Région sélectionnée']].map(([color,label])=><span key={label} style={{display:'inline-flex',alignItems:'center',gap:5}}><span style={{width:8,height:8,borderRadius:3,background:color}}/>{label}</span>)}
+        {[['#E8EDF4','À développer'],['#FFE9D3','Organisations recensées'],['#17181A','Région sélectionnée']].map(([color,label])=><span key={label} style={{display:'inline-flex',alignItems:'center',gap:5}}><span style={{width:8,height:8,borderRadius:3,background:color}}/>{label}</span>)}
       </div>
       <div style={{padding:'0 20px 20px'}}>
         <label htmlFor={`${uid}-region`} style={{display:'block',fontSize:11,color:'#64748B',marginBottom:7}}>Accès direct à une région</label>
@@ -289,7 +289,7 @@ export default function TDFPage() {
   if(error)return<div className="container"><div className="card" style={{background:'#FFDFE0',border:'1.5px solid #FF4B4B',marginTop:24}}><div style={{fontWeight:700,color:'#CC0000',marginBottom:8}}>⚠️ {error}</div></div><a href="/crm" className="btn" style={{marginTop:16,display:'inline-flex'}}>← Retour</a></div>
 
   return(
-    <div className="tdf-page-root" style={{minHeight:'100vh',background:'#F1F5FB'}}>
+    <div className="tdf-page-root" style={{minHeight:'100vh',background:'#F3F4F5'}}>
       <style>{`
 
       .tdf-page-root{min-width:0;overflow-x:clip}
@@ -333,23 +333,23 @@ export default function TDFPage() {
         .tdf-responsive-detail-pane input,.tdf-responsive-detail-pane select,.tdf-responsive-detail-pane textarea{max-width:100%;box-sizing:border-box}
         .tdf-map{max-width:100%!important}
       }
-      .ttab{padding:9px 14px;border:none;background:none;cursor:pointer;font-weight:600;font-size:13px;border-bottom:2.5px solid transparent;color:#888;transition:all .15s}.ttab.act{border-bottom-color:#4338CA;color:#4338CA}@keyframes slIn{from{transform:translateX(30px);opacity:0}to{transform:translateX(0);opacity:1}}`}</style>
+      .ttab{padding:9px 14px;border:none;background:none;cursor:pointer;font-weight:600;font-size:13px;border-bottom:2.5px solid transparent;color:#888;transition:all .15s}.ttab.act{border-bottom-color:#17181A;color:#17181A}@keyframes slIn{from{transform:translateX(30px);opacity:0}to{transform:translateX(0);opacity:1}}`}</style>
 
       {/* Header */}
-      <div className="tdf-header" style={{background:'white',borderBottom:'1px solid #E5E5E5',padding:'14px 24px',display:'flex',alignItems:'center',gap:14,position:'sticky',top:0,zIndex:30,boxShadow:'0 1px 6px rgba(67,56,202,0.08)'}}>
+      <div className="tdf-header" style={{background:'white',borderBottom:'1px solid #E5E5E5',padding:'14px 24px',display:'flex',alignItems:'center',gap:14,position:'sticky',top:0,zIndex:30,boxShadow:'0 1px 6px rgba(23,24,26,0.08)'}}>
         <a href="/crm" style={{color:'#888',fontSize:18,textDecoration:'none',fontWeight:700}}>←</a>
         <div style={{flex:1}}>
-          <div style={{fontWeight:800,fontSize:17,color:'#1a1a2e'}}>🗺️ Tour de France — Fresque de l'IA</div>
+          <div style={{fontWeight:800,fontSize:17,color:'#17181A'}}>🗺️ Tour de France — Fresque de l'IA</div>
           <div style={{fontSize:11,color:'#888',marginTop:1}}>Cliquez sur une région pour gérer l'équipe et la prospection</div>
         </div>
         <div className="tdf-header-actions" style={{display:'flex',gap:14,alignItems:'center'}}>
           <div style={{display:'flex',gap:10,fontSize:12}}>
-            <span style={{fontWeight:700,color:'#4338CA'}}>👥 {tdfAnims.length}</span>
-            <span style={{fontWeight:700,color:'#1E3A5F'}}>🏢 {orgs.length}</span>
+            <span style={{fontWeight:700,color:'#17181A'}}>👥 {tdfAnims.length}</span>
+            <span style={{fontWeight:700,color:'#3B4046'}}>🏢 {orgs.length}</span>
             <span style={{fontWeight:700,color:'#2B7400'}}>✅ {orgs.filter(o=>o.statut==='accepte').length}</span>
           </div>
           {me?.is_admin&&(
-            <label style={{display:'flex',gap:6,padding:'6px 14px',background:'#4338CA',color:'white',borderRadius:8,fontSize:12,fontWeight:700,cursor:'pointer',alignItems:'center'}}>
+            <label style={{display:'flex',gap:6,padding:'6px 14px',background:'#17181A',color:'white',borderRadius:8,fontSize:12,fontWeight:700,cursor:'pointer',alignItems:'center'}}>
               {docUploading?'⏳ Envoi en cours...':'+ Doc global'}
               <input ref={fileGlobalRef} type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" style={{display:'none'}} onChange={e=>{if(e.target.files?.[0])uploadDoc(e.target.files[0],true)}}/>
             </label>
@@ -357,7 +357,7 @@ export default function TDFPage() {
         </div>
       </div>
 
-      {!selected&&<div style={{display:'flex',justifyContent:'center',padding:'15px 14px 0'}}><button onClick={()=>setEditorialOpen(v=>!v)} style={{background:editorialOpen?'#eef0ff':'#4338CA',color:editorialOpen?'#4338CA':'white',border:'1px solid #4338CA',borderRadius:12,padding:'12px 20px',fontWeight:800,fontSize:14,cursor:'pointer',boxShadow:'0 3px 12px #4338ca22'}}>📅 {editorialOpen?'Retour à la carte':'Planning éditorial'}</button></div>}
+      {!selected&&<div style={{display:'flex',justifyContent:'center',padding:'15px 14px 0'}}><button onClick={()=>setEditorialOpen(v=>!v)} style={{background:editorialOpen?'#eef0ff':'#17181A',color:editorialOpen?'#17181A':'white',border:'1px solid #17181A',borderRadius:12,padding:'12px 20px',fontWeight:800,fontSize:14,cursor:'pointer',boxShadow:'0 3px 12px #4338ca22'}}>📅 {editorialOpen?'Retour à la carte':'Planning éditorial'}</button></div>}
       {editorialOpen ? (
         <EditorialPlanning onBack={()=>setEditorialOpen(false)} />
       ) : (
@@ -368,7 +368,7 @@ export default function TDFPage() {
           <FranceMap selected={selected} counts={orgCounts} onSelect={id=>{ setSelected(s=>s===id?null:id); setTab('equipe'); setExpandedOrg(null) }}/>
           {!selected&&(
             <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:10,width:'100%',maxWidth:460}}>
-              {[{icon:'👥',val:tdfAnims.length,label:'Animateurs inscrits',color:'#4338CA'},{icon:'🏢',val:orgs.length,label:'Organisations',color:'#1E3A5F'},{icon:'✅',val:orgs.filter(o=>o.statut==='accepte').length,label:'Acceptées',color:'#2B7400'}].map(s=>(
+              {[{icon:'👥',val:tdfAnims.length,label:'Animateurs inscrits',color:'#17181A'},{icon:'🏢',val:orgs.length,label:'Organisations',color:'#3B4046'},{icon:'✅',val:orgs.filter(o=>o.statut==='accepte').length,label:'Acceptées',color:'#2B7400'}].map(s=>(
                 <div key={s.label} style={{background:'white',borderRadius:14,padding:'14px',textAlign:'center',border:'1px solid #E5E5E5',boxShadow:'0 2px 8px rgba(0,0,0,0.04)'}}>
                   <div style={{fontSize:22}}>{s.icon}</div>
                   <div style={{fontWeight:800,fontSize:22,color:s.color}}>{s.val}</div>
@@ -381,11 +381,11 @@ export default function TDFPage() {
 
         {/* Panneau région */}
         {selected&&reg&&(
-          <div className="tdf-responsive-detail-pane" style={{flex:1,background:'white',borderLeft:'1px solid #E8EDF8',display:'flex',flexDirection:'column',animation:'slIn .2s ease',minWidth:0,boxShadow:'-4px 0 16px rgba(67,56,202,0.06)'}}>
+          <div className="tdf-responsive-detail-pane" style={{flex:1,background:'white',borderLeft:'1px solid #E8EDF8',display:'flex',flexDirection:'column',animation:'slIn .2s ease',minWidth:0,boxShadow:'-4px 0 16px rgba(23,24,26,0.06)'}}>
             <div style={{padding:'14px 20px 0',borderBottom:'1px solid #E8EDF8',flexShrink:0}}>
               <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:10}}>
                 <div>
-                  <div style={{fontWeight:800,fontSize:16,color:'#1a1a2e'}}>{reg.nom}</div>
+                  <div style={{fontWeight:800,fontSize:16,color:'#17181A'}}>{reg.nom}</div>
                   <div style={{fontSize:11,color:'#888'}}>{regAnims.length} animateur(s) · {regOrgs.length} organisation(s)</div>
                 </div>
                 <button onClick={()=>setSelected(null)} style={{background:'none',border:'none',fontSize:22,color:'#888',cursor:'pointer'}}>×</button>
@@ -404,10 +404,10 @@ export default function TDFPage() {
               {tab==='equipe'&&(
                 <div>
                   {!isMember?(
-                    <div style={{background:'#F0F1FF',borderRadius:14,padding:'14px',marginBottom:14,border:'1px solid #C7D2FE'}}>
-                      <div style={{fontWeight:700,fontSize:14,color:'#4338CA',marginBottom:8}}>Rejoindre cette région</div>
-                      <input value={myRole} onChange={e=>setMyRole(e.target.value)} placeholder="Rôle (optionnel)" style={{width:'100%',padding:'8px 10px',borderRadius:8,border:'1.5px solid #A5B4FC',fontSize:13,marginBottom:8,boxSizing:'border-box' as const}}/>
-                      <button onClick={joinRegion} disabled={saving} style={{padding:'8px 16px',background:'#4338CA',color:'white',border:'none',borderRadius:8,fontWeight:700,fontSize:13,cursor:'pointer'}}>{saving?'...':'M\'inscrire →'}</button>
+                    <div style={{background:'#F0F1FF',borderRadius:14,padding:'14px',marginBottom:14,border:'1px solid #FFD3A8'}}>
+                      <div style={{fontWeight:700,fontSize:14,color:'#17181A',marginBottom:8}}>Rejoindre cette région</div>
+                      <input value={myRole} onChange={e=>setMyRole(e.target.value)} placeholder="Rôle (optionnel)" style={{width:'100%',padding:'8px 10px',borderRadius:8,border:'1.5px solid #C4C8CD',fontSize:13,marginBottom:8,boxSizing:'border-box' as const}}/>
+                      <button onClick={joinRegion} disabled={saving} style={{padding:'8px 16px',background:'#17181A',color:'white',border:'none',borderRadius:8,fontWeight:700,fontSize:13,cursor:'pointer'}}>{saving?'...':'M\'inscrire →'}</button>
                     </div>
                   ):(
                     <div style={{background:'#E0F2FE',borderRadius:10,padding:'10px 14px',marginBottom:14,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
@@ -420,15 +420,15 @@ export default function TDFPage() {
                     const a=ta.animateur
                     const ini=a.nom.split(' ').map((w:string)=>w[0]).join('').toUpperCase().slice(0,2)
                     return(
-                      <div key={ta.id} style={{display:'flex',gap:12,alignItems:'center',padding:'10px 12px',background:'#F8F9FF',borderRadius:12,border:'0.5px solid #E5E5E5',marginBottom:8}}>
-                        <div style={{width:36,height:36,borderRadius:'50%',background:'#E0E7FF',color:'#4338CA',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:13,flexShrink:0,overflow:'hidden'}}>
+                      <div key={ta.id} style={{display:'flex',gap:12,alignItems:'center',padding:'10px 12px',background:'#FFF8F1',borderRadius:12,border:'0.5px solid #E5E5E5',marginBottom:8}}>
+                        <div style={{width:36,height:36,borderRadius:'50%',background:'#E0E7FF',color:'#17181A',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:13,flexShrink:0,overflow:'hidden'}}>
                           {a.photo_url?<img src={a.photo_url} alt={a.nom} style={{width:'100%',height:'100%',objectFit:'cover'}}/>:ini}
                         </div>
                         <div style={{flex:1}}>
                           <div style={{fontWeight:600,fontSize:13}}>{a.nom}</div>
                           {ta.role&&<div style={{fontSize:11,color:'#888'}}>{ta.role}</div>}
                         </div>
-                        {a.is_admin&&<span style={{fontSize:10,background:'#4338CA',color:'white',padding:'2px 6px',borderRadius:20,fontWeight:700}}>Admin</span>}
+                        {a.is_admin&&<span style={{fontSize:10,background:'#17181A',color:'white',padding:'2px 6px',borderRadius:20,fontWeight:700}}>Admin</span>}
                       </div>
                     )
                   })}
@@ -440,11 +440,11 @@ export default function TDFPage() {
                   <div style={{display:'flex',gap:5,flexWrap:'wrap' as const,marginBottom:12}}>
                     {Object.entries(STATUTS).map(([k,s])=>{const n=regOrgs.filter(o=>o.statut===k).length;return n>0?<span key={k} style={{padding:'3px 9px',borderRadius:20,background:s.bg,color:s.color,border:`1px solid ${s.border}`,fontSize:11,fontWeight:600}}>{s.label} {n}</span>:null})}
                   </div>
-                  <button onClick={()=>setShowOrgForm(v=>!v)} style={{width:'100%',padding:'9px',borderRadius:10,border:'1.5px dashed #A5B4FC',background:showOrgForm?'#F0F1FF':'white',color:'#4338CA',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>
+                  <button onClick={()=>setShowOrgForm(v=>!v)} style={{width:'100%',padding:'9px',borderRadius:10,border:'1.5px dashed #C4C8CD',background:showOrgForm?'#F0F1FF':'white',color:'#17181A',fontWeight:700,fontSize:13,cursor:'pointer',marginBottom:12}}>
                     {showOrgForm?'× Fermer':'+ Ajouter une organisation'}
                   </button>
                   {showOrgForm&&(
-                    <div style={{background:'#F8F9FF',borderRadius:14,padding:16,border:'1.5px solid #C7D2FE',marginBottom:14,width:'100%',minWidth:0,boxSizing:'border-box'}}>
+                    <div style={{background:'#FFF8F1',borderRadius:14,padding:16,border:'1.5px solid #FFD3A8',marginBottom:14,width:'100%',minWidth:0,boxSizing:'border-box'}}>
                       <div style={{fontWeight:800,fontSize:14,color:'#1E1B4B',marginBottom:5}}>Nouvelle organisation</div>
                       <div style={{fontSize:12,color:'#475569',marginBottom:14,lineHeight:1.5}}>Renseignez les informations de l'organisation à prospecter dans cette région.</div><div style={{fontSize:12,padding:12,background:"#FFF7ED",borderRadius:8,marginBottom:12}}><strong>Respect des données personnelles</strong><p>Renseignez uniquement les informations professionnelles nécessaires au suivi. N’ajoutez pas de données sensibles, de coordonnées personnelles non nécessaires ni de commentaires portant un jugement sur une personne. Ces informations peuvent être consultées par les autres animateurs autorisés.</p></div>
                       <div style={{display:'flex',flexDirection:'column',gap:12,minWidth:0}}>
@@ -475,7 +475,7 @@ export default function TDFPage() {
                         </label>
                         <div style={{display:'flex',flexWrap:'wrap',gap:8,justifyContent:'flex-end',marginTop:4}}>
                           <button type="button" onClick={()=>setShowOrgForm(false)} style={{padding:'10px 14px',background:'#FFFFFF',color:'#334155',border:'1px solid #CBD5E1',borderRadius:9,fontWeight:700,fontSize:13,cursor:'pointer'}}>Annuler</button>
-                          <button type="button" onClick={addOrg} disabled={saving||!orgForm.nom.trim()} style={{padding:'10px 16px',background:orgForm.nom.trim()?'#4338CA':'#E5E7EB',color:orgForm.nom.trim()?'white':'#64748B',border:'none',borderRadius:9,fontWeight:700,fontSize:13,cursor:orgForm.nom.trim()?'pointer':'not-allowed'}}>{saving?'Enregistrement…':'Ajouter l’organisation'}</button>
+                          <button type="button" onClick={addOrg} disabled={saving||!orgForm.nom.trim()} style={{padding:'10px 16px',background:orgForm.nom.trim()?'#17181A':'#E5E7EB',color:orgForm.nom.trim()?'white':'#64748B',border:'none',borderRadius:9,fontWeight:700,fontSize:13,cursor:orgForm.nom.trim()?'pointer':'not-allowed'}}>{saving?'Enregistrement…':'Ajouter l’organisation'}</button>
                         </div>
                       </div>
                     </div>
@@ -493,20 +493,20 @@ export default function TDFPage() {
                               <div style={{fontWeight:700,fontSize:14}}>{org.nom}</div>
                               <div style={{display:'flex',gap:5,flexWrap:'wrap' as const,marginTop:4}}>
                                 {org.secteur&&<span style={{fontSize:10,background:'#F0F0F4',color:'#555',padding:'2px 7px',borderRadius:20}}>{org.secteur}</span>}
-                                {org.referent&&<span style={{fontSize:10,background:'#EEF2FF',color:'#4338CA',padding:'2px 7px',borderRadius:20}}>👤 {org.referent.nom}</span>}
+                                {org.referent&&<span style={{fontSize:10,background:'#F3F4F5',color:'#17181A',padding:'2px 7px',borderRadius:20}}>👤 {org.referent.nom}</span>}
                               </div>
                               {org.commentaire&&<div style={{fontSize:11,color:'#888',marginTop:4}}>{org.commentaire}</div>}
                             </div>
                             <select value={org.statut} onChange={e=>changeStatut(org,e.target.value)} style={{padding:'3px 8px',borderRadius:20,border:`1px solid ${st.border}`,background:st.bg,color:st.color,fontSize:11,fontWeight:700,cursor:'pointer',flexShrink:0}}>
                               {Object.entries(STATUTS).map(([k,s])=><option key={k} value={k}>{s.label}</option>)}
                             </select>
-                              {STATUTS[org.statut]?.next&&<button onClick={()=>changeStatut(org,STATUTS[org.statut].next!)} style={{marginTop:'4px',padding:'2px 10px',borderRadius:'20px',border:'none',background:'#4338CA',color:'white',fontSize:'10px',fontWeight:700,cursor:'pointer',display:'block',width:'100%'}}>Avancer →</button>}
+                              {STATUTS[org.statut]?.next&&<button onClick={()=>changeStatut(org,STATUTS[org.statut].next!)} style={{marginTop:'4px',padding:'2px 10px',borderRadius:'20px',border:'none',background:'#17181A',color:'white',fontSize:'10px',fontWeight:700,cursor:'pointer',display:'block',width:'100%'}}>Avancer →</button>}
                           </div>
                           <div className="tdf-prospect-actions" style={{marginTop:10,display:'flex',gap:8}}>
                             {!org.prospection_active?(
                               <button onClick={()=>startProspection(org)} style={{padding:'6px 12px',background:'#58CC02',color:'white',border:'none',borderRadius:8,fontWeight:700,fontSize:11,cursor:'pointer'}}>🚀 Lancer la prospection</button>
                             ):(
-                              <button onClick={async()=>{setExpandedOrg(isExp?null:org.id);if(!isExp){const{data}=await supabase.from('tdf_etapes').select('*').eq('organisation_id',org.id).order('etape');if(data)setEtapes(prev=>[...prev.filter(e=>e.organisation_id!==org.id),...data])}}} style={{padding:'6px 12px',background:'#EEF2FF',color:'#4338CA',border:'1px solid #A5B4FC',borderRadius:8,fontWeight:700,fontSize:11,cursor:'pointer'}}>
+                              <button onClick={async()=>{setExpandedOrg(isExp?null:org.id);if(!isExp){const{data}=await supabase.from('tdf_etapes').select('*').eq('organisation_id',org.id).order('etape');if(data)setEtapes(prev=>[...prev.filter(e=>e.organisation_id!==org.id),...data])}}} style={{padding:'6px 12px',background:'#F3F4F5',color:'#17181A',border:'1px solid #C4C8CD',borderRadius:8,fontWeight:700,fontSize:11,cursor:'pointer'}}>
                                 {isExp?'▲ Masquer':`▼ Suivi (${orgEtapes.filter(e=>e.statut==='fait').length}/4)`}
                               </button>
                             )}
@@ -522,7 +522,7 @@ export default function TDFPage() {
                               return(
                                 <div key={etape.id} style={{padding:'10px 12px',background:done?'#E1F5EE':'white',borderRadius:10,border:`1.5px solid ${done?'#5DCAA5':late>0?'#FF4B4B':'#E5E5E5'}`}}>
                                   <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:done?4:8}}>
-                                    <div style={{fontWeight:700,fontSize:12,color:done?'#085041':'#1a1a2e'}}>{done?'✓ ':(`${i+1}. `)}{label}</div>
+                                    <div style={{fontWeight:700,fontSize:12,color:done?'#085041':'#17181A'}}>{done?'✓ ':(`${i+1}. `)}{label}</div>
                                     <div style={{display:'flex',gap:5,alignItems:'center'}}>
                                       {late>0&&!done&&<span style={{fontSize:9,background:'#FF4B4B',color:'white',padding:'2px 6px',borderRadius:20,fontWeight:700}}>{late}j retard</span>}
                                       {etape.due_at&&<span style={{fontSize:9,color:'#888'}}>Prévu: {new Date(etape.due_at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</span>}
@@ -551,7 +551,7 @@ export default function TDFPage() {
               {tab==='docs'&&(
                 <div>
                   {(isMember||me?.is_admin)&&(
-                    <label style={{display:'flex',alignItems:'center',justifyContent:'center',padding:'10px',background:'#F0F1FF',border:'1.5px dashed #A5B4FC',borderRadius:12,textAlign:'center' as const,cursor:'pointer',marginBottom:14,fontSize:13,color:'#4338CA',fontWeight:700,gap:6}}>
+                    <label style={{display:'flex',alignItems:'center',justifyContent:'center',padding:'10px',background:'#F0F1FF',border:'1.5px dashed #C4C8CD',borderRadius:12,textAlign:'center' as const,cursor:'pointer',marginBottom:14,fontSize:13,color:'#17181A',fontWeight:700,gap:6}}>
                       {docUploading?'⏳ Envoi en cours...':'+ Document pour cette région'}
                       <input ref={fileRef} type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip" style={{display:'none'}} onChange={e=>{if(e.target.files?.[0])uploadDoc(e.target.files[0],false)}}/>
                     </label>
@@ -565,7 +565,7 @@ export default function TDFPage() {
                         <div style={{fontSize:10,color:'#888'}}>{doc.is_global?'🌍 Global':'📍 Région'} · {new Date(doc.created_at).toLocaleDateString('fr-FR')}</div>
                       </div>
                       <div style={{display:'flex',gap:6,flexShrink:0}}>
-                        <a href={safeUrl(doc.file_url)} target="_blank" rel="noopener noreferrer" style={{padding:'5px 10px',background:'#4338CA',color:'white',borderRadius:6,fontSize:11,fontWeight:700,textDecoration:'none'}}>Ouvrir</a>
+                        <a href={safeUrl(doc.file_url)} target="_blank" rel="noopener noreferrer" style={{padding:'5px 10px',background:'#17181A',color:'white',borderRadius:6,fontSize:11,fontWeight:700,textDecoration:'none'}}>Ouvrir</a>
                         {(me?.is_admin||doc.uploaded_by===me?.id)&&<button onClick={()=>deleteDoc(doc)} style={{padding:'5px 8px',background:'none',border:'1px solid #FFDFE0',color:'#CC0000',borderRadius:6,fontSize:11,cursor:'pointer'}}>×</button>}
                       </div>
                     </div>

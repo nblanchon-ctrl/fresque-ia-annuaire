@@ -28,7 +28,7 @@ const QUIZ_EN: QuizItem[] = [
 type Celebration = { atStep: number; icon: string; title: string; sub: string; color: string; bg: string }
 
 const PHASE_CELEBRATIONS: Celebration[] = [
-  { atStep: 4, icon: "⚡", title: "Premiers reperes !", sub: "Type 1, Type 2, algorithme... tu as les bases. Place aux heuristiques.", color: "#534AB7", bg: "#EEEDFE" },
+  { atStep: 4, icon: "⚡", title: "Premiers reperes !", sub: "Type 1, Type 2, algorithme... tu as les bases. Place aux heuristiques.", color: "#17181A", bg: "#FFE9D3" },
   { atStep: 8, icon: "☁️", title: "Le sens en question !", sub: "Le nuage et la vache. Tu sais pourquoi la performance ne suffit pas.", color: "#0C447C", bg: "#E6F1FB" },
   { atStep: 12, icon: "⚖️", title: "La decision demontee !", sub: "Calculer n'est pas decider. Tu connais la difference.", color: "#2B7400", bg: "#D7FFB8" },
   { atStep: 16, icon: "🏆", title: "Sous-module termine !", sub: "Le quiz t'attend. Et peut-etre le badge Esprit Critique IA !", color: "#633806", bg: "#FAEEDA" },
@@ -41,15 +41,15 @@ function CritiqueIABadge({ size = 100 }: { size?: number }) {
       <circle cx="100" cy="100" r="88" fill="none" stroke="#E8D5A0" strokeWidth="1"/>
       {/* Thinker silhouette — profil gauche, minimaliste */}
       {/* Tete */}
-      <ellipse cx="108" cy="68" rx="26" ry="28" fill="#1a1a2e"/>
+      <ellipse cx="108" cy="68" rx="26" ry="28" fill="#17181A"/>
       {/* Cou */}
-      <rect x="96" y="92" width="16" height="14" rx="4" fill="#1a1a2e"/>
+      <rect x="96" y="92" width="16" height="14" rx="4" fill="#17181A"/>
       {/* Epaule et torse */}
-      <path d="M60 106 Q78 100 96 106 L112 106 Q132 108 142 118 L142 148 L60 148 Z" fill="#1a1a2e"/>
+      <path d="M60 106 Q78 100 96 106 L112 106 Q132 108 142 118 L142 148 L60 148 Z" fill="#17181A"/>
       {/* Bras gauche leve vers le menton */}
-      <path d="M72 116 Q62 118 58 126 Q55 134 62 140 Q68 144 76 140" stroke="#1a1a2e" strokeWidth="9" strokeLinecap="round" fill="none"/>
+      <path d="M72 116 Q62 118 58 126 Q55 134 62 140 Q68 144 76 140" stroke="#17181A" strokeWidth="9" strokeLinecap="round" fill="none"/>
       {/* Main / poing au menton */}
-      <ellipse cx="80" cy="86" rx="9" ry="7" fill="#1a1a2e"/>
+      <ellipse cx="80" cy="86" rx="9" ry="7" fill="#17181A"/>
       {/* Trois petits symboles */}
       {/* Intelligence — point lumineux */}
       <circle cx="148" cy="72" r="7" fill="#C9A84C" opacity="0.9"/>
@@ -69,7 +69,7 @@ function CritiqueIABadge({ size = 100 }: { size?: number }) {
 
 function Confetti() {
   const pieces = Array.from({ length: 28 }, (_, i) => ({
-    color: ['#C9A84C','#FFC800','#534AB7','#00A85E','#FF4B4B'][i % 5],
+    color: ['#C9A84C','#FFC800','#17181A','#00A85E','#FF4B4B'][i % 5],
     left: ((i * 3.6) % 100).toFixed(1) + '%',
     delay: (i * 0.07).toFixed(2) + 's',
     size: 7 + (i % 4) * 3,
@@ -93,7 +93,7 @@ function CelebrationModal({ data, onContinue, lang }: { data: Celebration; onCon
         <div style={{ background: 'white', borderRadius: 28, padding: '40px 32px', textAlign: 'center', maxWidth: 360, width: '100%', animation: 'popIn 0.45s cubic-bezier(0.34,1.56,0.64,1) forwards', boxShadow: '0 28px 64px rgba(0,0,0,0.35)', position: 'relative' }}>
           <div style={{ fontSize: 64, marginBottom: 8, animation: 'bounce 1.2s 0.5s ease-in-out infinite', display: 'block' }}>{data.icon}</div>
           <div style={{ display: 'inline-block', background: data.bg, color: data.color, fontSize: 11, fontWeight: 800, padding: '4px 16px', borderRadius: 20, marginBottom: 14, letterSpacing: 1, textTransform: 'uppercase' as const }}>Phase complete !</div>
-          <h2 style={{ fontSize: 22, fontWeight: 900, color: '#1a1a2e', marginBottom: 10, lineHeight: 1.3 }}>{data.title}</h2>
+          <h2 style={{ fontSize: 22, fontWeight: 900, color: '#17181A', marginBottom: 10, lineHeight: 1.3 }}>{data.title}</h2>
           <p style={{ fontSize: 14, color: '#666', lineHeight: 1.65, marginBottom: 28 }}>{data.sub}</p>
           <button onClick={onContinue} style={{ width: '100%', padding: '16px', borderRadius: 16, background: '#58CC02', color: 'white', border: 'none', fontWeight: 800, fontSize: 16, cursor: 'pointer', boxShadow: '0 4px 0 #3D8A00' }}>
             {lang === 'en' ? 'Continue' : 'Continuer'} &rarr;
@@ -163,9 +163,9 @@ function Wrap({ children, onNext, onPrev, canNext, nextLabel }: {
 
 function ABox({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ background: '#F0F0FF', borderRadius: 14, padding: '14px 16px', border: '2px solid #534AB7', marginBottom: 14 }}>
-      <div style={{ fontWeight: 800, fontSize: 13, color: '#534AB7', marginBottom: 8 }}>🎤 Dans la Fresque</div>
-      <div style={{ fontSize: 13, color: '#3C3489', lineHeight: 1.65 }}>{children}</div>
+    <div style={{ background: '#F0F0FF', borderRadius: 14, padding: '14px 16px', border: '2px solid #17181A', marginBottom: 14 }}>
+      <div style={{ fontWeight: 800, fontSize: 13, color: '#17181A', marginBottom: 8 }}>🎤 Dans la Fresque</div>
+      <div style={{ fontSize: 13, color: '#8A4200', lineHeight: 1.65 }}>{children}</div>
     </div>
   )
 }
@@ -297,7 +297,7 @@ export default function ModulePage() {
               return (
                 <button key={i} onClick={() => pickAnswer(i)} disabled={shown} style={{ display: 'flex', gap: 14, alignItems: 'center', padding: '16px 18px', borderRadius: 14, border: '2.5px solid ' + (!shown ? '#E5E5E5' : cor ? '#58CC02' : sel ? '#FF4B4B' : '#E5E5E5'), background: !shown ? 'white' : cor ? '#D7FFB8' : sel ? '#FFDFE0' : 'white', cursor: shown ? 'default' : 'pointer', textAlign: 'left', width: '100%' }}>
                   <span style={{ minWidth: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 13, flexShrink: 0, background: !shown ? '#F0F0F0' : cor ? '#58CC02' : sel ? '#FF4B4B' : '#F0F0F0', color: !shown ? '#888' : (cor || sel) ? 'white' : '#888' }}>{!shown ? labs[i] : cor ? '✓' : sel ? '✗' : labs[i]}</span>
-                  <span style={{ fontSize: 15, lineHeight: 1.5, color: '#1a1a2e', fontWeight: 500 }}>{opt}</span>
+                  <span style={{ fontSize: 15, lineHeight: 1.5, color: '#17181A', fontWeight: 500 }}>{opt}</span>
                 </button>
               )
             })}
@@ -326,7 +326,7 @@ export default function ModulePage() {
               <h2 style={{ fontSize: 24, fontWeight: 900, color: '#8B6914', marginBottom: 4 }}>ESPRIT CRITIQUE IA</h2>
               <p style={{ fontSize: 14, color: '#555', lineHeight: 1.6, marginBottom: 16 }}>{t("Vous avez complete les trois sous-modules. Intelligence, conscience, decision : vous savez questionner ces notions.",'You have completed all three sub-modules. Intelligence, consciousness, decision: you know how to question these concepts.')}</p>
               {/* Synthese finale */}
-              <div style={{ background: '#1a1a2e', borderRadius: 16, padding: '20px', marginBottom: 16, textAlign: 'left' }}>
+              <div style={{ background: '#17181A', borderRadius: 16, padding: '20px', marginBottom: 16, textAlign: 'left' }}>
                 <div style={{ fontWeight: 800, fontSize: 14, color: 'white', marginBottom: 12, textAlign: 'center' }}>{t('TROIS QUESTIONS A GARDER EN TETE','THREE QUESTIONS TO KEEP IN MIND')}</div>
                 {[
                   { q: t('"Cette IA est intelligente."','"This AI is intelligent."'), a: t("Qu'entendons-nous par intelligence ?",'What do we mean by intelligence?') },
@@ -392,7 +392,7 @@ export default function ModulePage() {
                 { icon: '💡', label: 'CONSCIENCE', q: t("Qu'entendons-nous par conscient ?",'What do we mean by conscious?'), done: true },
                 { icon: '⚖️', label: t('PRISE DE DECISION','DECISION-MAKING'), q: '', done: false },
               ].map((item, i) => (
-                <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 16px', background: item.done ? '#F8F8F8' : '#1a1a2e', borderRadius: 12, border: '1.5px solid ' + (item.done ? '#E5E5E5' : '#C9A84C') }}>
+                <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 16px', background: item.done ? '#F8F8F8' : '#17181A', borderRadius: 12, border: '1.5px solid ' + (item.done ? '#E5E5E5' : '#C9A84C') }}>
                   <span style={{ fontSize: 20, flexShrink: 0 }}>{item.icon}</span>
                   <div style={{ textAlign: 'left' }}>
                     <div style={{ fontWeight: 800, fontSize: 12, color: item.done ? '#888' : '#C9A84C', letterSpacing: 1 }}>{item.done ? '✓ ' : ''}{item.label}</div>
@@ -412,14 +412,14 @@ export default function ModulePage() {
 
       {s === 1 && (
         <Wrap onNext={s1ans >= 0 ? next : undefined} onPrev={prev} nextLabel={t('Continuer','Continue') + ' →'}>
-          <STag label={t('EXPERIENCE 1 — 2x3','EXPERIENCE 1 — 2x3')} bg="#EEEDFE" color="#534AB7" />
+          <STag label={t('EXPERIENCE 1 — 2x3','EXPERIENCE 1 — 2x3')} bg="#FFE9D3" color="#17181A" />
           <div style={{ textAlign: 'center', padding: '20px 0' }}>
-            <div style={{ fontWeight: 900, fontSize: 56, color: '#1a1a2e', marginBottom: 24 }}>2 &times; 3 = ?</div>
-            <div style={{ fontWeight: 900, fontSize: 72, color: '#534AB7', marginBottom: 24 }}>6</div>
+            <div style={{ fontWeight: 900, fontSize: 56, color: '#17181A', marginBottom: 24 }}>2 &times; 3 = ?</div>
+            <div style={{ fontWeight: 900, fontSize: 72, color: '#17181A', marginBottom: 24 }}>6</div>
             <div style={{ fontWeight: 700, fontSize: 16, color: '#555', marginBottom: 16 }}>{t('Combien de temps avez-vous reflechi ?','How long did you think about it?')}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {[t('Pas du tout ou presque','Almost not at all'), t('Une seconde','One second'), t('Quelques secondes','A few seconds'), t("J'ai vraiment du calculer","I really had to calculate")].map((lbl, i) => (
-                <button key={i} onClick={() => setS1ans(i)} style={{ padding: '14px 18px', borderRadius: 12, border: '2px solid ' + (s1ans === i ? '#534AB7' : '#E5E5E5'), background: s1ans === i ? '#EEEDFE' : 'white', cursor: 'pointer', fontSize: 14, fontWeight: s1ans === i ? 700 : 500, color: '#1a1a2e' }}>
+                <button key={i} onClick={() => setS1ans(i)} style={{ padding: '14px 18px', borderRadius: 12, border: '2px solid ' + (s1ans === i ? '#17181A' : '#E5E5E5'), background: s1ans === i ? '#FFE9D3' : 'white', cursor: 'pointer', fontSize: 14, fontWeight: s1ans === i ? 700 : 500, color: '#17181A' }}>
                   {lbl}
                 </button>
               ))}
@@ -459,15 +459,15 @@ export default function ModulePage() {
 
       {s === 3 && (
         <Wrap onNext={s2ans >= 0 ? next : undefined} onPrev={prev} nextLabel={t('Continuer','Continue') + ' →'}>
-          <STag label={t('EXPERIENCE 2 — Calcul complexe','EXPERIENCE 2 — Complex calculation')} bg="#EEEDFE" color="#534AB7" />
+          <STag label={t('EXPERIENCE 2 — Calcul complexe','EXPERIENCE 2 — Complex calculation')} bg="#FFE9D3" color="#17181A" />
           <div style={{ textAlign: 'center', padding: '16px 0' }}>
-            <div style={{ fontWeight: 900, fontSize: 28, color: '#1a1a2e', marginBottom: 20, fontFamily: 'monospace' }}>
+            <div style={{ fontWeight: 900, fontSize: 28, color: '#17181A', marginBottom: 20, fontFamily: 'monospace' }}>
               &#x221b;365628 &divide; (2/5) = ?
             </div>
             <div style={{ fontWeight: 700, fontSize: 15, color: '#555', marginBottom: 16 }}>{t('Meme sensation que pour 2 x 3 ?','Same feeling as for 2 x 3?')}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {['😂 ' + t('Absolument pas','Absolutely not'), '🤔 ' + t('Laissez-moi reflechir','Let me think'), '📝 ' + t("J'ai besoin de papier","I need paper"), '🧮 ' + t('Donnez-moi une calculatrice','Give me a calculator')].map((lbl, i) => (
-                <button key={i} onClick={() => setS2ans(i)} style={{ padding: '14px 18px', borderRadius: 12, border: '2px solid ' + (s2ans === i ? '#534AB7' : '#E5E5E5'), background: s2ans === i ? '#EEEDFE' : 'white', cursor: 'pointer', fontSize: 14, fontWeight: s2ans === i ? 700 : 500, color: '#1a1a2e' }}>
+                <button key={i} onClick={() => setS2ans(i)} style={{ padding: '14px 18px', borderRadius: 12, border: '2px solid ' + (s2ans === i ? '#17181A' : '#E5E5E5'), background: s2ans === i ? '#FFE9D3' : 'white', cursor: 'pointer', fontSize: 14, fontWeight: s2ans === i ? 700 : 500, color: '#17181A' }}>
                   {lbl}
                 </button>
               ))}
@@ -476,7 +476,7 @@ export default function ModulePage() {
           {s2ans >= 0 && (
             <div style={{ marginTop: 16, animation: 'appear .3s ease' }}>
               <p style={{ fontSize: 14, color: '#555', lineHeight: 1.65, marginBottom: 12 }}>{t("Cette fois, la reponse ne surgit probablement pas immediatement. Pour repondre, il faudrait comprendre l'expression, identifier les operations, se souvenir des regles, realiser les calculs...",'This time, the answer probably does not emerge immediately. To answer, you would need to understand the expression, identify the operations, recall the rules, perform the calculations...')}</p>
-              <div style={{ background: '#1a1a2e', borderRadius: 14, padding: '14px 18px', textAlign: 'center' }}>
+              <div style={{ background: '#17181A', borderRadius: 14, padding: '14px 18px', textAlign: 'center' }}>
                 <div style={{ fontWeight: 800, fontSize: 16, color: 'white' }}>{t('UNE SUITE D\'ETAPES','A SEQUENCE OF STEPS')}</div>
               </div>
             </div>
@@ -518,7 +518,7 @@ export default function ModulePage() {
             <p style={{ margin: 0 }}>{t("Une strategie simplifiee ou un raccourci permettant de produire rapidement un jugement ou une decision sans analyser exhaustivement toutes les possibilites.",'A simplified strategy or shortcut for quickly producing a judgment or decision without exhaustively analysing all possibilities.')}</p>
           </KBox>
           <div style={{ background: 'white', borderRadius: 16, border: '1.5px solid #E5E5E5', overflow: 'hidden', marginBottom: 14 }}>
-            <div style={{ padding: '10px 16px', background: '#1a1a2e', fontWeight: 700, fontSize: 14, color: 'white' }}>🍽️ {t("Le restaurant","The restaurant")}</div>
+            <div style={{ padding: '10px 16px', background: '#17181A', fontWeight: 700, fontSize: 14, color: 'white' }}>🍽️ {t("Le restaurant","The restaurant")}</div>
             <div style={{ padding: '14px 16px' }}>
               <p style={{ fontSize: 13, color: '#444', lineHeight: 1.65, marginBottom: 12 }}>{t("Vous arrivez dans une ville inconnue. Deux restaurants cote a cote.","You arrive in an unknown city. Two restaurants side by side.")}</p>
               <div style={{ display: 'flex', gap: 12, marginBottom: 12 }}>
@@ -536,7 +536,7 @@ export default function ModulePage() {
               <div style={{ fontSize: 14, fontWeight: 600, color: '#555', marginBottom: 10 }}>{t("Sans lire 200 avis... lequel choisissez-vous ?","Without reading 200 reviews... which do you choose?")}</div>
               <div style={{ display: 'flex', gap: 8 }}>
                 {[{lbl:'A — ' + t('le vide','the empty one'), val:0}, {lbl:'B — ' + t('le plein','the full one'), val:1}].map(opt => (
-                  <button key={opt.val} onClick={() => setS5ans(opt.val)} style={{ flex: 1, padding: '12px', borderRadius: 10, border: '2px solid ' + (s5ans === opt.val ? '#534AB7' : '#E5E5E5'), background: s5ans === opt.val ? '#EEEDFE' : 'white', cursor: 'pointer', fontSize: 13, fontWeight: s5ans === opt.val ? 700 : 500, color: '#1a1a2e' }}>{opt.lbl}</button>
+                  <button key={opt.val} onClick={() => setS5ans(opt.val)} style={{ flex: 1, padding: '12px', borderRadius: 10, border: '2px solid ' + (s5ans === opt.val ? '#17181A' : '#E5E5E5'), background: s5ans === opt.val ? '#FFE9D3' : 'white', cursor: 'pointer', fontSize: 13, fontWeight: s5ans === opt.val ? 700 : 500, color: '#17181A' }}>{opt.lbl}</button>
                 ))}
               </div>
             </div>
@@ -566,7 +566,7 @@ export default function ModulePage() {
               </div>
             ))}
           </div>
-          <div style={{ background: '#1a1a2e', borderRadius: 14, padding: '14px 18px', textAlign: 'center', marginBottom: 14 }}>
+          <div style={{ background: '#17181A', borderRadius: 14, padding: '14px 18px', textAlign: 'center', marginBottom: 14 }}>
             <div style={{ fontWeight: 800, fontSize: 16, color: 'white' }}>{t('RAPIDITE','SPEED')} &harr; {t('PRECISION','PRECISION')}</div>
           </div>
           <WBox>
@@ -577,14 +577,14 @@ export default function ModulePage() {
 
       {s === 7 && (
         <Wrap onNext={next} onPrev={prev} nextLabel={t('Continuer','Continue') + ' →'}>
-          <STag label={t("ET L'IA ?","AND AI?")} bg="#EEEDFE" color="#534AB7" />
+          <STag label={t("ET L'IA ?","AND AI?")} bg="#FFE9D3" color="#17181A" />
           <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 14 }}>{t("L'IA reproduit-elle cela ?","Does AI reproduce this?")}</h2>
           <p style={{ fontSize: 13, color: '#555', lineHeight: 1.65, marginBottom: 14 }}>{t("Les systemes d'IA utilisent des mecanismes tres differents du cerveau humain. Cependant, il peut etre interessant de comparer fonctionnellement certains comportements.",'AI systems use mechanisms very different from the human brain. However, it can be interesting to compare certain behaviours functionally.')}</p>
           <KBox>
             <p style={{ marginBottom: 8 }}>{t("Des travaux recents analysent meme les LLM a travers le cadre des theories a double processus : selon les taches et les methodes utilisees, leurs sorties peuvent presenter des caracteristiques ressemblant a des reponses rapides de type 1 ou a des raisonnements plus deliberes de type 2.",'Recent work even analyses LLMs through the lens of dual-process theories: depending on the tasks and methods used, their outputs can present characteristics resembling fast type-1 responses or more deliberate type-2 reasoning.')}</p>
             <p style={{ margin: 0, fontWeight: 700 }}>{t("Mais :","But:")}</p>
           </KBox>
-          <div style={{ background: '#1a1a2e', borderRadius: 14, padding: '16px 18px', textAlign: 'center' }}>
+          <div style={{ background: '#17181A', borderRadius: 14, padding: '16px 18px', textAlign: 'center' }}>
             <div style={{ fontWeight: 800, fontSize: 16, color: 'white', lineHeight: 1.5 }}>
               {t("RESSEMBLANCE FONCTIONNELLE ≠ MECANISME IDENTIQUE","FUNCTIONAL RESEMBLANCE ≠ IDENTICAL MECHANISM")}
             </div>
@@ -604,10 +604,10 @@ export default function ModulePage() {
               <div style={{ fontSize: 16, color: 'white', fontWeight: 600, marginBottom: 16 }}>{t("Vous etes allonge dans l'herbe. Vous regardez les nuages.",'You are lying in the grass. You are watching the clouds.')}</div>
               <div style={{ fontSize: 72 }}>☁️</div>
             </div>
-            <div style={{ fontWeight: 700, fontSize: 16, color: '#1a1a2e', marginBottom: 16 }}>{t("Qu'est-ce que vous voyez ?","What do you see?")}</div>
+            <div style={{ fontWeight: 700, fontSize: 16, color: '#17181A', marginBottom: 16 }}>{t("Qu'est-ce que vous voyez ?","What do you see?")}</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
               {['🐄 ' + t('Une vache','A cow'), '🚗 ' + t('Une voiture','A car'), '🐉 ' + t('Un dragon','A dragon'), '☁️ ' + t('Un nuage','A cloud')].map((lbl, i) => (
-                <div key={i} style={{ padding: '10px 14px', background: 'white', borderRadius: 12, border: '1.5px solid #E5E5E5', fontSize: 14, fontWeight: 500, color: '#1a1a2e' }}>{lbl}</div>
+                <div key={i} style={{ padding: '10px 14px', background: 'white', borderRadius: 12, border: '1.5px solid #E5E5E5', fontSize: 14, fontWeight: 500, color: '#17181A' }}>{lbl}</div>
               ))}
             </div>
           </div>
@@ -621,7 +621,7 @@ export default function ModulePage() {
       {s === 9 && (
         <Wrap onNext={next} onPrev={prev} nextLabel={t('Continuer','Continue') + ' →'}>
           <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 14 }}>{t("Et si on montre ce nuage a une IA ?","What if we show this cloud to an AI?")}</h2>
-          <div style={{ background: '#1a1a2e', borderRadius: 14, padding: '16px', marginBottom: 14 }}>
+          <div style={{ background: '#17181A', borderRadius: 14, padding: '16px', marginBottom: 14 }}>
             <div style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.5)', letterSpacing: 2, marginBottom: 8 }}>Vision AI</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {[t("Identifier : nuage",'Identify: cloud'), t("Decrire : formation cumulus, blanc",'Describe: cumulus formation, white'), t("Sur demande : ressemble a une vache",'When asked: looks like a cow'), t("Generer une histoire autour de l'image",'Generate a story around the image')].map((item, i) => (
@@ -636,7 +636,7 @@ export default function ModulePage() {
           <WBox>
             <span>{t("Si vous demandez explicitement a l'IA 'ce nuage ressemble-t-il a un animal ?', elle pourra repondre 'oui, a une vache'. Elle peut reconnaitre des ressemblances quand on l'y invite. Mais la vraie question pedagogique n'est pas 'peut-elle le dire quand on le demande', c'est : percoit-elle spontanement, comme nous ? C'est ce qui rend la question du sens reellement interessante.","If you explicitly ask the AI 'does this cloud look like an animal?', it may well answer 'yes, like a cow'. It can recognise resemblances when invited to. But the real pedagogical question is not 'can it say it when asked' — it is: does it perceive spontaneously, as we do? That is what makes the question of meaning genuinely interesting.")}</span>
           </WBox>
-          <div style={{ background: '#534AB7', borderRadius: 14, padding: '16px 18px', textAlign: 'center' }}>
+          <div style={{ background: '#17181A', borderRadius: 14, padding: '16px 18px', textAlign: 'center' }}>
             <div style={{ fontWeight: 800, fontSize: 15, color: 'white', lineHeight: 1.5 }}>
               {t("Repondre a une question ≠ percevoir spontanement","Answering a question ≠ spontaneous perception")}
             </div>
@@ -667,11 +667,11 @@ export default function ModulePage() {
         <Wrap onNext={s11ans >= 0 ? next : undefined} onPrev={prev} nextLabel={t('Phase suivante','Next phase') + ' →'}>
           <STag label={t("UN SCORE EST-IL UNE DECISION ?","IS A SCORE A DECISION?")} bg="#E1F5EE" color="#085041" />
           <p style={{ fontSize: 14, color: '#555', lineHeight: 1.7, marginBottom: 14 }}>{t("Un systeme de recrutement affiche :","A recruitment system displays:")}</p>
-          <div style={{ background: '#1a1a2e', borderRadius: 16, padding: '20px', marginBottom: 16, textAlign: 'center' }}>
+          <div style={{ background: '#17181A', borderRadius: 16, padding: '20px', marginBottom: 16, textAlign: 'center' }}>
             <div style={{ fontWeight: 800, fontSize: 28, color: 'white', marginBottom: 4 }}>CANDIDAT B</div>
             <div style={{ fontWeight: 900, fontSize: 44, color: '#C9A84C' }}>87 %</div>
           </div>
-          <div style={{ fontWeight: 700, fontSize: 14, color: '#1a1a2e', marginBottom: 12 }}>{t("Est-ce une decision ?","Is this a decision?")}</div>
+          <div style={{ fontWeight: 700, fontSize: 14, color: '#17181A', marginBottom: 12 }}>{t("Est-ce une decision ?","Is this a decision?")}</div>
           <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
             {[t('Oui','Yes'), t('Non','No'), t('Ca depend','It depends')].map((lbl, i) => (
               <button key={i} onClick={() => setS11ans(i)} style={{ flex: 1, padding: '14px', borderRadius: 12, border: '2px solid ' + (s11ans === i ? '#C9A84C' : '#E5E5E5'), background: s11ans === i ? '#FEF3D0' : 'white', cursor: 'pointer', fontSize: 13, fontWeight: s11ans === i ? 700 : 500, color: s11ans === i ? '#8B6914' : '#555' }}>{lbl}</button>
@@ -697,7 +697,7 @@ export default function ModulePage() {
                   </div>
                 ))}
               </div>
-              <div style={{ background: '#1a1a2e', borderRadius: 14, padding: '14px 18px', textAlign: 'center' }}>
+              <div style={{ background: '#17181A', borderRadius: 14, padding: '14px 18px', textAlign: 'center' }}>
                 <div style={{ fontWeight: 800, fontSize: 15, color: 'white' }}>{t("Le score existe. Mais le sens de ce score est construit par des choix humains.","The score exists. But the meaning of this score is built by human choices.")}</div>
               </div>
             </div>
@@ -710,7 +710,7 @@ export default function ModulePage() {
         <Wrap onNext={next} onPrev={prev} nextLabel={t('Phase suivante','Next phase') + ' →'}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
             {[t("L'IA PEUT CALCULER","AI CAN COMPUTE"), t("L'IA PEUT CLASSER","AI CAN CLASSIFY"), t("L'IA PEUT PREDIRE","AI CAN PREDICT"), t("L'IA PEUT RECOMMANDER","AI CAN RECOMMEND"), t("L'IA PEUT DECLENCHER UNE ACTION","AI CAN TRIGGER AN ACTION")].map((item, i) => (
-              <div key={i} style={{ padding: '12px 16px', background: '#1a1a2e', borderRadius: 12, fontWeight: 800, fontSize: i === 4 ? 15 : 14, color: i === 4 ? '#C9A84C' : 'white', textAlign: 'center' }}>{item}</div>
+              <div key={i} style={{ padding: '12px 16px', background: '#17181A', borderRadius: 12, fontWeight: 800, fontSize: i === 4 ? 15 : 14, color: i === 4 ? '#C9A84C' : 'white', textAlign: 'center' }}>{item}</div>
             ))}
           </div>
           <div style={{ background: '#C9A84C', borderRadius: 16, padding: '20px', textAlign: 'center', marginBottom: 14 }}>
@@ -724,7 +724,7 @@ export default function ModulePage() {
               <div key={i} style={{ fontSize: 12, color: '#085041', paddingTop: i > 0 ? 3 : 0, borderTop: i > 0 ? '1px solid rgba(8,80,65,0.1)' : 'none' }}>→ {item}</div>
             ))}
           </KBox>
-          <div style={{ background: '#1a1a2e', borderRadius: 14, padding: '14px 18px', textAlign: 'center' }}>
+          <div style={{ background: '#17181A', borderRadius: 14, padding: '14px 18px', textAlign: 'center' }}>
             <div style={{ fontWeight: 800, fontSize: 15, color: 'white' }}>{t("UNE DECISION N'EST PAS SEULEMENT UN CALCUL.","A DECISION IS NOT JUST A CALCULATION.")}</div>
             <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', marginTop: 4 }}>{t("objectif + contexte + criteres + valeurs + consequences + responsabilite","objective + context + criteria + values + consequences + responsibility")}</div>
           </div>
@@ -752,12 +752,12 @@ export default function ModulePage() {
             <div style={{ fontWeight: 800, fontSize: 15, color: 'white' }}>{t("CONTROLE HUMAIN ≠ CLIQUER SUR 'VALIDER'","HUMAN OVERSIGHT ≠ CLICKING 'CONFIRM'")}</div>
           </div>
           <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 10 }}>{t("Le biais d'automatisation","Automation bias")}</h3>
-          <div style={{ background: '#1a1a2e', borderRadius: 14, padding: '14px 18px', marginBottom: 12, textAlign: 'center' }}>
+          <div style={{ background: '#17181A', borderRadius: 14, padding: '14px 18px', marginBottom: 12, textAlign: 'center' }}>
             <div style={{ fontStyle: 'italic', fontSize: 15, color: 'rgba(255,255,255,0.8)' }}>&laquo; {t("L'ordinateur l'a dit, donc ca doit etre vrai.","The computer said it, so it must be true.")} &raquo;</div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div style={{ padding: '12px 16px', background: '#FFDFE0', borderRadius: 12, fontWeight: 700, fontSize: 14, color: '#CC0000', textAlign: 'center' }}>{t("LE RISQUE N'EST PAS SEULEMENT QUE L'IA SE TROMPE.","THE RISK IS NOT ONLY THAT AI IS WRONG.")}</div>
-            <div style={{ padding: '12px 16px', background: '#1a1a2e', borderRadius: 12, fontWeight: 700, fontSize: 14, color: '#C9A84C', textAlign: 'center' }}>{t("LE RISQUE EST AUSSI QUE L'HUMAIN CESSE DE QUESTIONNER.","THE RISK IS ALSO THAT HUMANS STOP QUESTIONING.")}</div>
+            <div style={{ padding: '12px 16px', background: '#17181A', borderRadius: 12, fontWeight: 700, fontSize: 14, color: '#C9A84C', textAlign: 'center' }}>{t("LE RISQUE EST AUSSI QUE L'HUMAIN CESSE DE QUESTIONNER.","THE RISK IS ALSO THAT HUMANS STOP QUESTIONING.")}</div>
           </div>
         </Wrap>
       )}
@@ -765,10 +765,10 @@ export default function ModulePage() {
       {s === 14 && (
         <Wrap onNext={s14ans >= 0 ? next : undefined} onPrev={prev} nextLabel={t('Phase suivante','Next phase') + ' →'}>
           <STag label={t("MISE EN SITUATION","SIMULATION")} bg="#FFDFE0" color="#CC0000" />
-          <div style={{ background: '#1a1a2e', borderRadius: 16, padding: '20px', marginBottom: 20, border: '2px solid #C9A84C', textAlign: 'center' }}>
+          <div style={{ background: '#17181A', borderRadius: 16, padding: '20px', marginBottom: 20, border: '2px solid #C9A84C', textAlign: 'center' }}>
             <div style={{ fontWeight: 900, fontSize: 18, color: 'white', lineHeight: 1.4 }}>{t("L'IA A DECIDE DE REFUSER VOTRE DOSSIER.","THE AI HAS DECIDED TO REJECT YOUR FILE.")}</div>
           </div>
-          <div style={{ fontWeight: 700, fontSize: 14, color: '#1a1a2e', marginBottom: 12 }}>{t("Quelle devrait etre votre premiere reaction ?","What should be your first reaction?")}</div>
+          <div style={{ fontWeight: 700, fontSize: 14, color: '#17181A', marginBottom: 12 }}>{t("Quelle devrait etre votre premiere reaction ?","What should be your first reaction?")}</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
             <button onClick={() => setS14ans(0)} style={{ padding: '12px 16px', borderRadius: 12, border: '2px solid ' + (s14ans === 0 ? '#CC0000' : '#E5E5E5'), background: s14ans === 0 ? '#FFDFE0' : 'white', cursor: 'pointer', textAlign: 'left', fontSize: 13, color: s14ans === 0 ? '#CC0000' : '#555' }}>A — {t("L'IA est responsable.","The AI is responsible.")}</button>
             <button onClick={() => setS14ans(1)} style={{ padding: '12px 16px', borderRadius: 12, border: '2px solid ' + (s14ans === 1 ? '#CC0000' : '#E5E5E5'), background: s14ans === 1 ? '#FFDFE0' : 'white', cursor: 'pointer', textAlign: 'left', fontSize: 13, color: s14ans === 1 ? '#CC0000' : '#555' }}>B — {t("L'algorithme est forcement objectif.","The algorithm is necessarily objective.")}</button>
@@ -790,7 +790,7 @@ export default function ModulePage() {
           <STag label={t("SYNTHESE","SYNTHESIS")} bg="#FEF3D0" color="#8B6914" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
             {[
-              { icon: '🧠', label: 'INTELLIGENCE', desc: t("Une performance ne suffit pas a definir universellement l'intelligence.",'A performance does not suffice to universally define intelligence.'), color: '#EEEDFE', border: '#534AB7', fg: '#3C3489' },
+              { icon: '🧠', label: 'INTELLIGENCE', desc: t("Une performance ne suffit pas a definir universellement l'intelligence.",'A performance does not suffice to universally define intelligence.'), color: '#FFE9D3', border: '#17181A', fg: '#8A4200' },
               { icon: '💡', label: 'CONSCIENCE', desc: t("Un comportement ou un discours ne suffit pas a demontrer une experience subjective.",'A behaviour or discourse does not suffice to demonstrate a subjective experience.'), color: '#E6F1FB', border: '#0C447C', fg: '#0C447C' },
               { icon: '⚖️', label: t('PRISE DE DECISION','DECISION-MAKING'), desc: t("Calculer, recommander ou agir ne resout pas les questions de sens, valeurs et responsabilite.",'Computing, recommending or acting does not resolve questions of meaning, values and responsibility.'), color: '#FEF3D0', border: '#C9A84C', fg: '#8B6914' },
             ].map(item => (
@@ -809,7 +809,7 @@ export default function ModulePage() {
             <div style={{ padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 5 }}>
               {[['⚡', t('2x3 = traitement automatise','2x3 = automated processing'), ''], ['🧠', t('Type 1 / Type 2','Type 1 / Type 2'), t('Rapide vs delibere','Fast vs deliberate')], ['🔁', t('Heuristique','Heuristic'), t('Raccourci de jugement','Judgment shortcut')], ['📋', t('Algorithme','Algorithm'), t("Suite organisee d'instructions",'Organised set of instructions')], ['☁️', t('Nuage / vache','Cloud / cow'), t("Question du sens et de l'ancrage",'Question of meaning and grounding')], ['⚖️', t('Score 87%','Score 87%'), t("Information ou decision ?","Information or decision?")]].map(([icon, label, desc]) => (
                 <div key={String(label)} style={{ fontSize: 12, color: '#555', display: 'flex', gap: 8 }}>
-                  <span>{icon}</span><span><strong style={{ color: '#1a1a2e' }}>{label}</strong>{desc ? ' — ' + desc : ''}</span>
+                  <span>{icon}</span><span><strong style={{ color: '#17181A' }}>{label}</strong>{desc ? ' — ' + desc : ''}</span>
                 </div>
               ))}
             </div>

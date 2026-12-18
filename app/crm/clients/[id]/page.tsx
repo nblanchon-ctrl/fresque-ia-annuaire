@@ -149,7 +149,7 @@ export default function CRMClientDetailPage() {
         <div style={{maxWidth:720,margin:'0 auto',display:'flex',alignItems:'center',justifyContent:'space-between',height:56}}>
           <div style={{display:'flex',alignItems:'center',gap:12}}>
             <Link href="/crm" style={{color:'#888',textDecoration:'none',fontSize:20}}>←</Link>
-            <div style={{fontWeight:800,fontSize:16,color:'#1a1a2e',maxWidth:260,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{client.name}</div>
+            <div style={{fontWeight:800,fontSize:16,color:'#17181A',maxWidth:260,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{client.name}</div>
           </div>
           {canEdit&&!editMode&&(
             <button onClick={()=>setEditMode(true)} style={{padding:'7px 16px',borderRadius:10,border:'1.5px solid #E5E5E5',background:'white',fontWeight:600,fontSize:13,cursor:'pointer'}}>
@@ -173,15 +173,15 @@ export default function CRMClientDetailPage() {
                     :<span style={{fontSize:32}}>🏢</span>}
                 </div>
                 <div style={{flex:1}}>
-                  <h1 style={{fontSize:22,fontWeight:900,margin:'0 0 8px',color:'#1a1a2e'}}>{client.name}</h1>
+                  <h1 style={{fontSize:22,fontWeight:900,margin:'0 0 8px',color:'#17181A'}}>{client.name}</h1>
                   <div style={{display:'inline-block',padding:'4px 12px',borderRadius:20,background:s.bg,color:s.color,border:`1.5px solid ${s.border}`,fontSize:13,fontWeight:700}}>{lang==='en'?s.labelEn:s.labelFr}</div>
                 </div>
               </div>
 
               {/* Info badges */}
               <div style={{display:'flex',flexWrap:'wrap',gap:8,marginBottom:16}}>
-                {sz&&<div style={{padding:'6px 14px',borderRadius:20,background:'#E6F1FB',color:'#0C447C',fontSize:13,fontWeight:600}}>{lang==='en'?sz.labelEn:sz.labelFr}</div>}
-                {client.secteur&&<div style={{padding:'6px 14px',borderRadius:20,background:'#EEEDFE',color:'#3C3489',fontSize:13,fontWeight:600}}>{client.secteur}</div>}
+                {sz&&<div style={{padding:'6px 14px',borderRadius:20,background:'#ECEEF0',color:'#3B4046',fontSize:13,fontWeight:600}}>{lang==='en'?sz.labelEn:sz.labelFr}</div>}
+                {client.secteur&&<div style={{padding:'6px 14px',borderRadius:20,background:'#FFE9D3',color:'#8A4200',fontSize:13,fontWeight:600}}>{client.secteur}</div>}
                 {client.region&&<div style={{padding:'6px 14px',borderRadius:20,background:'#F0F0F4',color:'#555',fontSize:13}}>{client.region}</div>}
               </div>
 
@@ -194,24 +194,24 @@ export default function CRMClientDetailPage() {
 
               {/* Note initiale du créateur */}
               {client.notes&&(
-                <div style={{background:'#F8F9FF',borderRadius:12,padding:'14px 16px',marginBottom:16,border:'1.5px solid #E5E5E5'}}>
+                <div style={{background:'#FFF8F1',borderRadius:12,padding:'14px 16px',marginBottom:16,border:'1.5px solid #E5E5E5'}}>
                   <div style={{fontSize:11,fontWeight:700,color:'#888',marginBottom:6,textTransform:'uppercase',letterSpacing:0.5}}>{t2('Note du créateur','Creator\'s note')}</div>
-                  <div style={{fontSize:14,color:'#1a1a2e',lineHeight:1.65}}>{client.notes}</div>
+                  <div style={{fontSize:14,color:'#17181A',lineHeight:1.65}}>{client.notes}</div>
                 </div>
               )}
 
               {/* Référent + Créateur */}
               <div style={{display:'flex',flexDirection:'column',gap:8}}>
                 {(()=>{const ref=client.referent||client.animateur; return ref&&(
-                  <div style={{display:'flex',alignItems:'center',gap:12,padding:'12px 14px',background:'#E6F1FB',borderRadius:12,border:'1.5px solid #85B7EB'}}>
+                  <div style={{display:'flex',alignItems:'center',gap:12,padding:'12px 14px',background:'#ECEEF0',borderRadius:12,border:'1.5px solid #C4C8CD'}}>
                     <div style={{width:40,height:40,borderRadius:'50%',overflow:'hidden',flexShrink:0,background:'#E5E5E5'}}>
                       {ref.photo_url?<img src={ref.photo_url} style={{width:'100%',height:'100%',objectFit:'cover'}}/>:<span style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',height:'100%',fontSize:16}}>👤</span>}
                     </div>
                     <div style={{flex:1}}>
-                      <div style={{fontSize:11,fontWeight:600,color:'#0C447C',marginBottom:2}}>{t2('Référent','Contact person')}</div>
-                      <div style={{fontSize:14,fontWeight:800,color:'#1a1a2e'}}>{ref.prenom} {ref.nom}</div>
+                      <div style={{fontSize:11,fontWeight:600,color:'#3B4046',marginBottom:2}}>{t2('Référent','Contact person')}</div>
+                      <div style={{fontSize:14,fontWeight:800,color:'#17181A'}}>{ref.prenom} {ref.nom}</div>
                     </div>
-                    <a href={`mailto:${ref.email}`} style={{padding:'7px 14px',borderRadius:10,background:'white',border:'1.5px solid #85B7EB',color:'#0C447C',textDecoration:'none',fontSize:13,fontWeight:600}}>✉️ Contacter</a>
+                    <a href={`mailto:${ref.email}`} style={{padding:'7px 14px',borderRadius:10,background:'white',border:'1.5px solid #C4C8CD',color:'#3B4046',textDecoration:'none',fontSize:13,fontWeight:600}}>✉️ Contacter</a>
                   </div>
                 )})()}
                 {client.animateur&&client.referent&&client.animateur.id!==client.referent.id&&(
@@ -229,7 +229,7 @@ export default function CRMClientDetailPage() {
           </div>
         ) : (
           /* EDIT MODE */
-          <div style={{background:'white',borderRadius:16,border:'1.5px solid #1a1a2e',overflow:'hidden',marginBottom:16,animation:'popIn .2s ease'}}>
+          <div style={{background:'white',borderRadius:16,border:'1.5px solid #17181A',overflow:'hidden',marginBottom:16,animation:'popIn .2s ease'}}>
             <div style={{padding:'16px 20px',borderBottom:'1px solid #F0F0F0',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
               <div style={{fontWeight:800,fontSize:15}}>Modifier la fiche</div>
               <button onClick={()=>setEditMode(false)} style={{background:'none',border:'none',fontSize:20,cursor:'pointer',color:'#888'}}>✕</button>
@@ -243,7 +243,7 @@ export default function CRMClientDetailPage() {
                     :client?.logo_url&&client.logo_url.startsWith('http')
                       ?<img src={client.logo_url} style={{width:'100%',height:'100%',objectFit:'contain',padding:4}}/>
                       :<span style={{fontSize:26}}>🏢</span>}
-                  <div style={{position:'absolute',bottom:0,right:0,background:'#1a1a2e',color:'white',fontSize:10,padding:'2px 5px',borderRadius:'8px 0 0 0'}}>✏️</div>
+                  <div style={{position:'absolute',bottom:0,right:0,background:'#17181A',color:'white',fontSize:10,padding:'2px 5px',borderRadius:'8px 0 0 0'}}>✏️</div>
                 </div>
                 <div>
                   <div style={{fontSize:13,fontWeight:600,marginBottom:4}}>Logo</div>
@@ -325,7 +325,7 @@ export default function CRMClientDetailPage() {
               <div style={{display:'flex',gap:10}}>
                 <button onClick={()=>setEditMode(false)} style={{flex:1,padding:'12px',borderRadius:12,border:'1.5px solid #E5E5E5',background:'white',fontWeight:600,fontSize:14,cursor:'pointer'}}>Annuler</button>
                 <button onClick={saveEdit} disabled={!editForm.name.trim()||saving}
-                  style={{flex:2,padding:'12px',borderRadius:12,border:'none',background:'#1a1a2e',color:'white',fontWeight:800,fontSize:14,cursor:'pointer'}}>
+                  style={{flex:2,padding:'12px',borderRadius:12,border:'none',background:'#17181A',color:'white',fontWeight:800,fontSize:14,cursor:'pointer'}}>
                   {saving?'Enregistrement…':t2(t2('Sauvegarder','Save'),'Save')}
                 </button>
               </div>
@@ -337,7 +337,7 @@ export default function CRMClientDetailPage() {
         <div style={{background:'white',borderRadius:16,border:'1.5px solid #E5E5E5',overflow:'hidden'}}>
           <div style={{padding:'14px 18px',borderBottom:'1px solid #F0F0F0',display:'flex',alignItems:'center',gap:8}}>
             <span style={{fontSize:18}}>💬</span>
-            <span style={{fontWeight:800,fontSize:15,color:'#1a1a2e'}}>Commentaires de la communauté</span>
+            <span style={{fontWeight:800,fontSize:15,color:'#17181A'}}>Commentaires de la communauté</span>
             <span style={{fontSize:13,color:'#888',fontWeight:400}}>({commentaires.length})</span>
           </div>
           <div style={{padding:'16px 18px',display:'flex',flexDirection:'column',gap:12}}>
@@ -352,17 +352,17 @@ export default function CRMClientDetailPage() {
                 <div style={{width:34,height:34,borderRadius:'50%',overflow:'hidden',flexShrink:0,background:'#E5E5E5',marginTop:2}}>
                   {c.animateur?.photo_url?<img src={c.animateur.photo_url} style={{width:'100%',height:'100%',objectFit:'cover'}}/>:<span style={{display:'flex',alignItems:'center',justifyContent:'center',width:'100%',height:'100%',fontSize:13}}>👤</span>}
                 </div>
-                <div style={{flex:1,background:'#F8F9FF',borderRadius:12,padding:'10px 14px'}}>
+                <div style={{flex:1,background:'#FFF8F1',borderRadius:12,padding:'10px 14px'}}>
                   <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:6}}>
                     <div>
-                      <span style={{fontWeight:700,fontSize:13,color:'#1a1a2e'}}>{c.animateur?.prenom} {c.animateur?.nom}</span>
+                      <span style={{fontWeight:700,fontSize:13,color:'#17181A'}}>{c.animateur?.prenom} {c.animateur?.nom}</span>
                       <span style={{fontSize:11,color:'#888',marginLeft:8}}>{new Date(c.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}</span>
                     </div>
                     {(me?.id===c.animateur_id||isAdmin)&&(
                       <button onClick={()=>deleteComment(c.id)} style={{background:'none',border:'none',color:'#CCC',cursor:'pointer',fontSize:14}} title="Supprimer">✕</button>
                     )}
                   </div>
-                  <div style={{fontSize:13,color:'#1a1a2e',lineHeight:1.65}}>{c.contenu}</div>
+                  <div style={{fontSize:13,color:'#17181A',lineHeight:1.65}}>{c.contenu}</div>
                 </div>
               </div>
             ))}
@@ -380,7 +380,7 @@ export default function CRMClientDetailPage() {
                     onKeyDown={e=>{if(e.key==='Enter'&&e.metaKey)postComment()}}/>
                   <div style={{display:'flex',justifyContent:'flex-end',marginTop:6}}>
                     <button onClick={postComment} disabled={!newComment.trim()||postingComment}
-                      style={{padding:'8px 20px',borderRadius:10,border:'none',background:newComment.trim()?'#1a1a2e':'#E5E5E5',color:newComment.trim()?'white':'#888',fontWeight:700,fontSize:13,cursor:newComment.trim()?'pointer':'default'}}>
+                      style={{padding:'8px 20px',borderRadius:10,border:'none',background:newComment.trim()?'#17181A':'#E5E5E5',color:newComment.trim()?'white':'#888',fontWeight:700,fontSize:13,cursor:newComment.trim()?'pointer':'default'}}>
                       {postingComment?t2('Publication…','Posting…'):t2('Publier','Post')}
                     </button>
                   </div>

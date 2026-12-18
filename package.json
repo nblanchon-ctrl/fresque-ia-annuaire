@@ -8,11 +8,13 @@
     "start": "next start"
   },
   "dependencies": {
+    "@fontsource-variable/red-hat-display": "^5.3.1",
+    "@fontsource-variable/red-hat-text": "^5.3.1",
+    "@supabase/ssr": "^0.5.0",
+    "@supabase/supabase-js": "^2.44.4",
     "next": "15.5.31",
     "react": "^18",
-    "react-dom": "^18",
-    "@supabase/supabase-js": "^2.44.4",
-    "@supabase/ssr": "^0.5.0"
+    "react-dom": "^18"
   },
   "devDependencies": {
     "@types/node": "^20",

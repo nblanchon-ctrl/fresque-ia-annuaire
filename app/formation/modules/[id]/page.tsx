@@ -284,7 +284,7 @@ function AIChipBadge({ size = 100 }: { size?: number }) {
 
 // ─── PHASE CELEBRATIONS DATA ──────────────────────────────────────────────────
 const PHASE_CELEBRATIONS = [
-  { atStep: 6,  icon: '💻', title: 'Age 1 maitrise !', sub: 'Tu comprends maintenant comment les humains ont appris a faire calculer les machines.', color: '#534AB7', bg: '#EEEDFE' },
+  { atStep: 6,  icon: '💻', title: 'Age 1 maitrise !', sub: 'Tu comprends maintenant comment les humains ont appris a faire calculer les machines.', color: '#17181A', bg: '#FFE9D3' },
   { atStep: 11, icon: '🧪', title: 'Systemes experts explores !', sub: "Tu sais ce qu'est un moteur d'inference et pourquoi Deep Blue est fascinant.", color: '#633806', bg: '#FAEEDA' },
   { atStep: 20, icon: '🔗', title: 'Reseaux de neurones maitrise !', sub: "Tu comprends comment une machine apprend et ce qu'est la boite noire.", color: '#0C447C', bg: '#E6F1FB' },
   { atStep: 29, icon: '✨', title: 'IA generative decouverte !', sub: 'Tokens, vecteurs, attention, Transformer. Tu as tout compris.', color: '#72243E', bg: '#FBEAF0' },
@@ -327,7 +327,7 @@ function CelebrationModal({ data, onContinue }: { data: typeof PHASE_CELEBRATION
           ))}
           <div style={{ fontSize: 68, marginBottom: 8, animation: 'bounceIcon 1.2s 0.5s ease-in-out infinite', display: 'block' }}>{data.icon}</div>
           <div style={{ display: 'inline-block', background: data.bg, color: data.color, fontSize: 11, fontWeight: 800, padding: '4px 16px', borderRadius: 20, marginBottom: 14, letterSpacing: 1, textTransform: 'uppercase' }}>Phase complétée !</div>
-          <h2 style={{ fontSize: 22, fontWeight: 900, color: '#1a1a2e', marginBottom: 10, lineHeight: 1.3, whiteSpace: 'pre-line' }}>{data.title}</h2>
+          <h2 style={{ fontSize: 22, fontWeight: 900, color: '#17181A', marginBottom: 10, lineHeight: 1.3, whiteSpace: 'pre-line' }}>{data.title}</h2>
           <p style={{ fontSize: 14, color: '#666', lineHeight: 1.65, marginBottom: 28 }}>{data.sub}</p>
           <button onClick={onContinue} style={{ width: '100%', padding: '16px', borderRadius: 16, background: '#58CC02', color: 'white', border: 'none', fontWeight: 800, fontSize: 16, cursor: 'pointer', boxShadow: '0 4px 0 #3D8A00', letterSpacing: 0.5, transition: 'transform 0.1s' }}
             onMouseDown={e => (e.currentTarget.style.transform = 'translateY(3px)')}
@@ -527,7 +527,7 @@ export default function ModulePage() {
         {celebration && <CelebrationModal data={celebration} onContinue={closeCelebration}/>}
         {header}
         <div style={{ padding: '20px 16px 120px', maxWidth: 700, margin: '0 auto' }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: '#534AB7', marginBottom: 12 }}>Question {qIdx + 1} / {QUIZ.length} &nbsp;·&nbsp; ✓ {score}</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: '#17181A', marginBottom: 12 }}>Question {qIdx + 1} / {QUIZ.length} &nbsp;·&nbsp; ✓ {score}</div>
           <h3 style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.5, marginBottom: 20 }}>{q.q}</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {q.opts.map((opt, i) => {
@@ -541,7 +541,7 @@ export default function ModulePage() {
                   transition: 'border-color .15s, background .15s', width: '100%',
                 }}>
                   <span style={{ minWidth: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 13, flexShrink: 0, background: !shown ? '#F0F0F0' : cor ? '#58CC02' : sel ? '#FF4B4B' : '#F0F0F0', color: !shown ? '#888' : (cor || sel) ? 'white' : '#888', transition: 'all .15s' }}>{!shown ? labels[i] : cor ? '✓' : sel ? '✗' : labels[i]}</span>
-                  <span style={{ fontSize: 15, lineHeight: 1.5, color: '#1a1a2e', fontWeight: 500 }}>{opt}</span>
+                  <span style={{ fontSize: 15, lineHeight: 1.5, color: '#17181A', fontWeight: 500 }}>{opt}</span>
                 </button>
               )
             })}
@@ -568,15 +568,15 @@ export default function ModulePage() {
           {perfect ? (
             <div style={{ textAlign: 'center', marginBottom: 24, animation: 'fadeIn .5s ease' }}>
               <div style={{ marginBottom: 12 }}><AIChipBadge size={96} /></div>
-              <div style={{ display: 'inline-block', background: '#534AB7', color: 'white', fontSize: 11, fontWeight: 700, padding: '4px 14px', borderRadius: 20, marginBottom: 8, letterSpacing: 1 }}>BADGE DÉBLOQUÉ ✦</div>
+              <div style={{ display: 'inline-block', background: '#17181A', color: 'white', fontSize: 11, fontWeight: 700, padding: '4px 14px', borderRadius: 20, marginBottom: 8, letterSpacing: 1 }}>BADGE DÉBLOQUÉ ✦</div>
               <h2 style={{ fontSize: 26, fontWeight: 900, marginBottom: 4 }}>MAÎTRISE IA 🧠</h2>
-              <div style={{ fontSize: 32, fontWeight: 900, color: '#534AB7', marginBottom: 8 }}>20 / 20 : 100 %</div>
+              <div style={{ fontSize: 32, fontWeight: 900, color: '#17181A', marginBottom: 8 }}>20 / 20 : 100 %</div>
               <p style={{ fontSize: 14, color: '#555', lineHeight: 1.6 }}>Parfait ! Tu maîtrises les fondamentaux des 4 âges de l'IA.</p>
             </div>
           ) : (
             <div style={{ textAlign: 'center', marginBottom: 24 }}>
               <div style={{ fontSize: 52, marginBottom: 12 }}>{pct >= 80 ? '🎯' : '💪'}</div>
-              <div style={{ fontSize: 32, fontWeight: 900, color: '#534AB7', marginBottom: 8 }}>{total} / {QUIZ.length}</div>
+              <div style={{ fontSize: 32, fontWeight: 900, color: '#17181A', marginBottom: 8 }}>{total} / {QUIZ.length}</div>
               <p style={{ fontSize: 14, color: '#555', lineHeight: 1.6 }}>{pct >= 80 ? 'Beau parcours ! Quelques notions méritent encore un peu d\'entraînement.' : pct >= 60 ? 'Bon début ! Revois les questions manquées pour progresser.' : "Continue à apprendre ! Le module t\'attend pour une révision."}</p>
             </div>
           )}
@@ -628,7 +628,7 @@ export default function ModulePage() {
 
       {/* STEP 1 : Traditional computing intro */}
       {s === 1 && <Wrap onNext={next} onPrev={step>0?prev:undefined}>
-        <Tag color="var(--accent-bg)"><span style={{ color: '#3C3489' }}>💻 ÂGE 1 : Informatique traditionnelle</span></Tag>
+        <Tag color="var(--accent-bg)"><span style={{ color: '#8A4200' }}>💻 ÂGE 1 : Informatique traditionnelle</span></Tag>
         <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 10 }}>« Dis-moi exactement quoi faire. »</h2>
         <p style={{ fontSize: 14, color: '#555', lineHeight: 1.7, marginBottom: 16 }}>Dans l'informatique traditionnelle, <strong>l'humain écrit les instructions</strong>. La machine les exécute fidèlement.</p>
         <div style={{ background: '#F0F0F4', borderRadius: 12, padding: 14, marginBottom: 14, fontFamily: 'monospace', fontSize: 15, fontWeight: 600 }}>SI [condition] → ALORS [action]</div>
@@ -641,7 +641,7 @@ export default function ModulePage() {
           <div style={{position:'fixed',inset:0,zIndex:200,display:'flex',alignItems:'center',justifyContent:'center',background:'rgba(0,0,0,0.65)',padding:20}}>
             <div style={{background:'white',borderRadius:24,padding:'32px 28px',textAlign:'center',maxWidth:320,boxShadow:'0 20px 50px rgba(0,0,0,0.3)'}}>
               <div style={{fontSize:52,marginBottom:12}}>🤔</div>
-              <h3 style={{fontSize:17,fontWeight:900,color:'#1a1a2e',marginBottom:10,lineHeight:1.4}}>{humorMsg}</h3>
+              <h3 style={{fontSize:17,fontWeight:900,color:'#17181A',marginBottom:10,lineHeight:1.4}}>{humorMsg}</h3>
               <p style={{fontSize:13,color:'#888',marginBottom:20}}>Regarde bien l'animal : réessaie !</p>
               <button onClick={()=>setHumorMsg(null)} style={{width:'100%',padding:'14px',borderRadius:14,background:'#58CC02',color:'white',border:'none',fontWeight:800,fontSize:15,cursor:'pointer',boxShadow:'0 4px 0 #3D8A00'}}>Ah oui, pardon ! 😅</button>
             </div>
@@ -653,9 +653,9 @@ export default function ModulePage() {
           <p style={{fontSize:13,color:'#555',marginTop:4}}>Réponds aux questions pour construire l'arbre de décision !</p>
         </div>
         {catStep < 3 && (
-          <div style={{padding:'18px 16px',background:'#EEEDFE',borderRadius:14,marginBottom:14,textAlign:'center',border:'2px solid var(--accent)'}}>
+          <div style={{padding:'18px 16px',background:'#FFE9D3',borderRadius:14,marginBottom:14,textAlign:'center',border:'2px solid var(--accent)'}}>
             <div style={{fontSize:12,color:'#555',marginBottom:6}}>Question {catStep+1} / 3</div>
-            <div style={{fontWeight:800,fontSize:18,color:'#3C3489'}}>
+            <div style={{fontWeight:800,fontSize:18,color:'#8A4200'}}>
               {['A-t-il des poils ?','A-t-il des oreilles dressées ?','A-t-il une queue ?'][catStep]}
             </div>
           </div>
@@ -674,16 +674,16 @@ export default function ModulePage() {
             <button onClick={()=>setHumorMsg(['Ha bon ? Dans quel monde vis-tu ? 🌍 Ce chat est CLAIREMENT poilu !','Sans oreilles, il entend sa gamelle comment ? 🙉 Regarde mieux !','Une queue invisible ? Un chat quantique ? ⚛️ Il en a bien une !'][catStep])} style={{flex:1,padding:'15px',borderRadius:14,background:'white',color:'#888',border:'2px solid #E5E5E5',fontWeight:800,fontSize:16,cursor:'pointer'}}>NON 👎</button>
           </div>
         )}
-        {catStep >= 3 && <div style={{marginTop:10,padding:12,background:'#EEEDFE',borderRadius:10,fontSize:13,color:'#3C3489'}}>💡 L'idée fondamentale : <strong>les règles ont été définies à l'avance par des humains.</strong></div>}
+        {catStep >= 3 && <div style={{marginTop:10,padding:12,background:'#FFE9D3',borderRadius:10,fontSize:13,color:'#8A4200'}}>💡 L'idée fondamentale : <strong>les règles ont été définies à l'avance par des humains.</strong></div>}
       </Wrap>}
 
       {s === 3 && <Wrap onNext={next} onPrev={step>0?prev:undefined}>
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:6,color:'#1a1a2e'}}>Le 0 et le 1 : fondement du calcul</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:6,color:'#17181A'}}>Le 0 et le 1 : fondement du calcul</h3>
         <p style={{fontSize:13,color:'#666',lineHeight:1.65,marginBottom:14}}>Tous les ordinateurs fonctionnent en binaire. À l'échelle des circuits électroniques, tout est soit <strong>1</strong> (le courant passe) soit <strong>0</strong> (le courant ne passe pas).</p>
         <div style={{display:'flex',gap:12,justifyContent:'center',marginBottom:16}}>
           {[
             ['0','Le courant ne passe pas','Circuit ouvert','#1a1a18','white','#9CA3AF'],
-            ['1','Le courant passe','Circuit fermé','var(--accent)','white','#CECBF6']
+            ['1','Le courant passe','Circuit fermé','var(--accent)','white','#FFC48A']
           ].map(([n,d,e,bg,c,dc],i)=>(
             <div key={i} style={{flex:1,textAlign:'center',padding:'18px 14px',background:bg,color:c,borderRadius:14,boxShadow:'0 4px 12px rgba(0,0,0,0.15)'}}>
               <div style={{fontSize:44,fontWeight:900}}>{n}</div>
@@ -698,12 +698,12 @@ export default function ModulePage() {
           <div style={{display:'flex',gap:10}}>
             <div style={{flex:1,padding:'10px 12px',background:'white',borderRadius:10,textAlign:'center'}}>
               <div style={{fontWeight:800,fontSize:14,color:'#2B7400',marginBottom:4}}>OUI ✓</div>
-              <div style={{fontSize:22,fontWeight:900,color:'#534AB7'}}>= 1</div>
+              <div style={{fontSize:22,fontWeight:900,color:'#17181A'}}>= 1</div>
               <div style={{fontSize:11,color:'#0C447C',marginTop:4}}>courant passe<br/>circuit fermé</div>
             </div>
             <div style={{flex:1,padding:'10px 12px',background:'white',borderRadius:10,textAlign:'center'}}>
               <div style={{fontWeight:800,fontSize:14,color:'#CC0000',marginBottom:4}}>NON ✗</div>
-              <div style={{fontSize:22,fontWeight:900,color:'#1a1a2e'}}>= 0</div>
+              <div style={{fontSize:22,fontWeight:900,color:'#17181A'}}>= 0</div>
               <div style={{fontSize:11,color:'#0C447C',marginTop:4}}>courant ne passe pas<br/>circuit ouvert</div>
             </div>
           </div>
@@ -723,7 +723,7 @@ export default function ModulePage() {
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           {['Oui, forcément 😎','Pas forcément 🤔'].map((opt,i)=>(
-            <button key={i} onClick={()=>{ if(dogAnswer===null) setDogAnswer(i===1) }} disabled={dogAnswer!==null} style={{ flex:1, padding:'14px 10px', borderRadius:12, textAlign:'left' as const, border:`2.5px solid ${dogAnswer!==null?(i===1?'#58CC02':(dogAnswer===false&&i!==1)?'#FF4B4B':'#E5E5E5'):'#E5E5E5'}`, background:dogAnswer!==null&&i===1?'#D7FFB8':dogAnswer===false&&i!==1?'#FFDFE0':'white', cursor:dogAnswer===null?'pointer':'default', fontWeight:600, fontSize:13, color:'#1a1a2e' }}>{opt}</button>
+            <button key={i} onClick={()=>{ if(dogAnswer===null) setDogAnswer(i===1) }} disabled={dogAnswer!==null} style={{ flex:1, padding:'14px 10px', borderRadius:12, textAlign:'left' as const, border:`2.5px solid ${dogAnswer!==null?(i===1?'#58CC02':(dogAnswer===false&&i!==1)?'#FF4B4B':'#E5E5E5'):'#E5E5E5'}`, background:dogAnswer!==null&&i===1?'#D7FFB8':dogAnswer===false&&i!==1?'#FFDFE0':'white', cursor:dogAnswer===null?'pointer':'default', fontWeight:600, fontSize:13, color:'#17181A' }}>{opt}</button>
           ))}
         </div>
         {dogAnswer===true && (
@@ -742,7 +742,7 @@ export default function ModulePage() {
 
       {/* STEP 5 : Advantages/limits */}
       {s === 5 && <Wrap onNext={next} onPrev={prev} nextLabel="Phase suivante →">
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:6,color:'#1a1a2e'}}>À retenir : L'informatique traditionnelle</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:6,color:'#17181A'}}>À retenir : L'informatique traditionnelle</h3>
         <p style={{fontSize:13,color:'#666',lineHeight:1.65,marginBottom:14}}>Avant de passer aux systèmes experts, voici les deux points essentiels à bien comprendre.</p>
         <div style={{background:'white',borderRadius:16,border:'1.5px solid #E5E5E5',overflow:'hidden',marginBottom:14}}>
           <div style={{padding:'14px 16px',background:'#D7FFB8',borderBottom:'2px solid #58CC02'}}>
@@ -766,9 +766,9 @@ export default function ModulePage() {
             </div>
           </div>
         </div>
-        <div style={{background:'#EEEDFE',borderRadius:14,padding:'14px 16px',border:'1.5px solid #C5C0EF'}}>
-          <div style={{fontWeight:800,fontSize:13,color:'#3C3489',marginBottom:6}}>{"💡 Cette informatique est toujours partout"}</div>
-          <div style={{fontSize:13,color:'#3C3489',lineHeight:1.65}}>{"Logiciels de comptabilité, GPS, systèmes de réservation, feux de circulation, bancomats… L'informatique traditionnelle reste le fondement de la majorité des systèmes en production. Les âges suivants s'y ajoutent, ils ne la remplacent pas."}</div>
+        <div style={{background:'#FFE9D3',borderRadius:14,padding:'14px 16px',border:'1.5px solid #FFC48A'}}>
+          <div style={{fontWeight:800,fontSize:13,color:'#8A4200',marginBottom:6}}>{"💡 Cette informatique est toujours partout"}</div>
+          <div style={{fontSize:13,color:'#8A4200',lineHeight:1.65}}>{"Logiciels de comptabilité, GPS, systèmes de réservation, feux de circulation, bancomats… L'informatique traditionnelle reste le fondement de la majorité des systèmes en production. Les âges suivants s'y ajoutent, ils ne la remplacent pas."}</div>
         </div>
       </Wrap>}
 
@@ -786,7 +786,7 @@ export default function ModulePage() {
         <div style={{display:'inline-block',background:'#FAEEDA',color:'#633806',fontSize:12,fontWeight:800,padding:'4px 14px',borderRadius:20,marginBottom:12,textTransform:'uppercase',letterSpacing:1}}>
           🧪 Âge 2 : Systèmes experts (années 1960-1980)
         </div>
-        <h2 style={{fontSize:22,fontWeight:900,marginBottom:12,color:'#1a1a2e'}}>{"« Mettons l'expert dans la machine. »"}</h2>
+        <h2 style={{fontSize:22,fontWeight:900,marginBottom:12,color:'#17181A'}}>{"« Mettons l'expert dans la machine. »"}</h2>
         <p style={{fontSize:13,color:'#444',lineHeight:1.75,marginBottom:14}}>
           {"Après les succès de l'informatique traditionnelle, les chercheurs se posent une question ambitieuse : et si, au lieu de programmer toutes les règles une par une, on capturait directement l'expertise d'un spécialiste humain : médecin, ingénieur, juriste : et on la rendait exploitable par un ordinateur ?"}
         </p>
@@ -854,10 +854,10 @@ export default function ModulePage() {
             <div style={{ fontWeight:600, fontSize:12, marginTop:4 }}>RECETTE</div>
             <div style={{ fontSize:11, color:'#555', marginTop:4 }}>Ingrédients + instructions → plat</div>
           </div>
-          <div style={{ padding:12, background:'#EEEDFE', borderRadius:12, textAlign:'center' }}>
+          <div style={{ padding:12, background:'#FFE9D3', borderRadius:12, textAlign:'center' }}>
             <div style={{ fontSize:22 }}>💻</div>
-            <div style={{ fontWeight:600, fontSize:12, marginTop:4, color:'#3C3489' }}>ALGORITHME</div>
-            <div style={{ fontSize:11, color:'#3C3489', marginTop:4 }}>Données + instructions → résultat</div>
+            <div style={{ fontWeight:600, fontSize:12, marginTop:4, color:'#8A4200' }}>ALGORITHME</div>
+            <div style={{ fontSize:11, color:'#8A4200', marginTop:4 }}>Données + instructions → résultat</div>
           </div>
         </div>
         <div style={{ padding:12, background:'#F0F0F4', borderRadius:10, fontSize:12, color:'#555' }}>⚠️ C'est une analogie. Un algorithme est une <strong>procédure structurée pour résoudre un problème</strong>, pas littéralement une recette.</div>
@@ -865,9 +865,9 @@ export default function ModulePage() {
 
       {/* STEP 10 : Deep Blue */}
       {s === 10 && <Wrap onNext={next} onPrev={prev} nextLabel="Phase suivante →">
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:14,color:'#1a1a2e'}}>{"♟️ Deep Blue : un exemple de système expert"}</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:14,color:'#17181A'}}>{"♟️ Deep Blue : un exemple de système expert"}</h3>
         <div style={{background:'white',borderRadius:16,border:'1.5px solid #E5E5E5',overflow:'hidden',marginBottom:14}}>
-          <div style={{padding:'14px 16px',background:'#1a1a2e',display:'flex',gap:12,alignItems:'center'}}>
+          <div style={{padding:'14px 16px',background:'#17181A',display:'flex',gap:12,alignItems:'center'}}>
             <div style={{fontSize:36}}>♟️</div>
             <div>
               <div style={{fontWeight:800,fontSize:16,color:'white'}}>Deep Blue vs Kasparov</div>
@@ -892,7 +892,7 @@ export default function ModulePage() {
             <div style={{fontSize:11,color:'#CC0000',marginTop:4}}>Aucune compétence</div>
           </div>
         </div>
-        <div style={{background:'#1a1a2e',borderRadius:12,padding:'14px 16px',marginBottom:14}}>
+        <div style={{background:'#17181A',borderRadius:12,padding:'14px 16px',marginBottom:14}}>
           <div style={{fontWeight:700,fontSize:14,color:'white',textAlign:'center',lineHeight:1.5}}>
             {"Une machine peut être extraordinaire dans un domaine très précis sans savoir faire quoi que ce soit d'autre."}
           </div>
@@ -909,7 +909,7 @@ export default function ModulePage() {
         <div style={{ textAlign:'center', padding:'20px 0', animation:'fadeIn .4s ease' }}>
           <div style={{ fontSize:36, marginBottom:14 }}>🤔</div>
           <h3 style={{ fontSize:20, fontWeight:800, marginBottom:10 }}>Et si nous arrêtions de donner toutes les règles à la machine ?</h3>
-          <p style={{ fontSize:16, color:'#534AB7', fontWeight:700 }}>Et si elle pouvait apprendre ?</p>
+          <p style={{ fontSize:16, color:'#17181A', fontWeight:700 }}>Et si elle pouvait apprendre ?</p>
         </div>
       </Wrap>}
 
@@ -918,12 +918,12 @@ export default function ModulePage() {
         <div style={{display:'inline-block',background:'#E6F1FB',color:'#0C447C',fontSize:12,fontWeight:800,padding:'4px 14px',borderRadius:20,marginBottom:12,textTransform:'uppercase',letterSpacing:1}}>
           🔗 Âge 3 : Réseaux de neurones
         </div>
-        <h2 style={{fontSize:22,fontWeight:900,marginBottom:12,color:'#1a1a2e'}}>{"« Et si on dupliquait le cerveau humain ? »"}</h2>
+        <h2 style={{fontSize:22,fontWeight:900,marginBottom:12,color:'#17181A'}}>{"« Et si on dupliquait le cerveau humain ? »"}</h2>
         <p style={{fontSize:13,color:'#444',lineHeight:1.75,marginBottom:14}}>
           {"En 1956, à l'atelier de Dartmouth College, des chercheurs se réunissent autour d'une ambition folle : créer des machines capables d'imiter l'intelligence humaine. L'idée centrale ? Dupliquer le cerveau humain."}
         </p>
         <div style={{background:'white',borderRadius:14,border:'1.5px solid #E5E5E5',padding:'14px 16px',marginBottom:14}}>
-          <div style={{fontWeight:800,fontSize:13,color:'#1a1a2e',marginBottom:8}}>Le problème des systèmes experts</div>
+          <div style={{fontWeight:800,fontSize:13,color:'#17181A',marginBottom:8}}>Le problème des systèmes experts</div>
           <p style={{fontSize:13,color:'#444',lineHeight:1.7,margin:0}}>
             {"L'informatique traditionnelle et les systèmes experts fonctionnent bien. Mais notre cerveau, lui, ne se limite pas à un seul domaine. Un médecin peut aussi jouer de la guitare, conduire une voiture, apprendre une nouvelle langue. Si l'objectif est de dupliquer le cerveau humain, les systèmes experts sont trop limités : ils n'excellent que dans UN domaine précis."}
           </p>
@@ -949,13 +949,13 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 13 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#1a1a2e'}}>Cerveau biologique vs Réseau artificiel</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#17181A'}}>Cerveau biologique vs Réseau artificiel</h3>
         <p style={{fontSize:13,color:'#444',lineHeight:1.65,marginBottom:14}}>
           Attention : s'inspirer du cerveau ne veut pas dire le copier. Les pionniers des réseaux de neurones ont pris des inspirations biologiques tres libres. Voici pourquoi c'est important a comprendre.
         </p>
         <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginBottom:14}}>
           {[
-            {icon:'🧠',t:'CERVEAU BIOLOGIQUE',items:['86 milliards de neurones','Connexions synaptiques biologiques','Apprentissage par l\'experience','Consomme environ 20W','Tres difficile a observer'],bg:'#F8F8F8',bc:'#999',tc:'#1a1a2e'},
+            {icon:'🧠',t:'CERVEAU BIOLOGIQUE',items:['86 milliards de neurones','Connexions synaptiques biologiques','Apprentissage par l\'experience','Consomme environ 20W','Tres difficile a observer'],bg:'#F8F8F8',bc:'#999',tc:'#17181A'},
             {icon:'🔗',t:'RESEAU ARTIFICIEL',items:['Unites mathematiques (fonctions)','Connexions numeriques ponderees','Apprentissage par gradient','Necessite des GPU puissants','Entierement observable et modifiable'],bg:'#E6F1FB',bc:'#1CB0F6',tc:'#0C447C'}
           ].map(({icon,t,items,bg,bc,tc})=>(
             <div key={t} style={{padding:14,background:bg,borderRadius:14,border:`2px solid ${bc}`}}>
@@ -980,7 +980,7 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 14 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:10,color:'#1a1a2e'}}>Couches, poids, et apprentissage profond</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:10,color:'#17181A'}}>Couches, poids, et apprentissage profond</h3>
         <p style={{fontSize:13,color:'#444',lineHeight:1.65,marginBottom:14}}>
           {"Le néocortex humain : la partie du cerveau associée au raisonnement complexe : est organisé en 6 à 7 couches de neurones. Alors que les premiers réseaux artificiels n'avaient qu'une couche, les chercheurs se sont dit : pourquoi ne pas empiler plusieurs couches interconnectées ?"}
         </p>
@@ -992,7 +992,7 @@ export default function ModulePage() {
                 {i>0&&<div style={{color:'#888',fontSize:12,flexShrink:0}}>→</div>}
                 <div style={{flex:1,padding:'8px 4px',background:i===0||i===arr.length-1?'#1CB0F6':'white',borderRadius:10,textAlign:'center',border:`1.5px solid ${i===0||i===arr.length-1?'#1CB0F6':'#E5E5E5'}`}}>
                   <div style={{fontSize:14}}>{icon}</div>
-                  <div style={{fontSize:9,fontWeight:700,color:i===0||i===arr.length-1?'white':'#1a1a2e',marginTop:2}}>{label}</div>
+                  <div style={{fontSize:9,fontWeight:700,color:i===0||i===arr.length-1?'white':'#17181A',marginTop:2}}>{label}</div>
                   <div style={{fontSize:8,color:i===0||i===arr.length-1?'rgba(255,255,255,0.8)':'#888'}}>{sub}</div>
                 </div>
               </div>
@@ -1002,7 +1002,7 @@ export default function ModulePage() {
         <div style={{display:'flex',alignItems:'flex-start',gap:12,padding:14,background:'white',borderRadius:14,border:'1.5px solid #E5E5E5',marginBottom:14}}>
           <div style={{fontSize:28,flexShrink:0}}>🎚️</div>
           <div>
-            <div style={{fontWeight:700,fontSize:14,marginBottom:4,color:'#1a1a2e'}}>Les poids = boutons de réglage</div>
+            <div style={{fontWeight:700,fontSize:14,marginBottom:4,color:'#17181A'}}>Les poids = boutons de réglage</div>
             <div style={{fontSize:13,color:'#444',lineHeight:1.65}}>{"Chaque connexion entre neurones a un poids numérique. Au départ aléatoires, ces poids sont ajustés progressivement pendant l'entraînement : exactement comme on tournait les potentiomètres à la main dans les années 70, mais ici de façon automatique, des millions de fois."}</div>
           </div>
         </div>
@@ -1011,9 +1011,9 @@ export default function ModulePage() {
             <div style={{fontWeight:800,fontSize:13,color:'#0C447C',marginBottom:6}}>🔗 Machine Learning</div>
             <div style={{fontSize:12,color:'#0C447C',lineHeight:1.55}}>{"Réseau avec peu de couches. Apprend à partir d'exemples. Efficace sur des tâches structurées (classification, prédiction)."}</div>
           </div>
-          <div style={{padding:14,background:'#EEEDFE',borderRadius:12,border:'1px solid #534AB7'}}>
-            <div style={{fontWeight:800,fontSize:13,color:'#3C3489',marginBottom:6}}>🧠 Deep Learning</div>
-            <div style={{fontSize:12,color:'#3C3489',lineHeight:1.55}}>{"Réseau avec BEAUCOUP de couches (d'où 'deep'). Chaque couche apprend des représentations de plus en plus abstraites. Base des LLM et des IA génératives."}</div>
+          <div style={{padding:14,background:'#FFE9D3',borderRadius:12,border:'1px solid #17181A'}}>
+            <div style={{fontWeight:800,fontSize:13,color:'#8A4200',marginBottom:6}}>🧠 Deep Learning</div>
+            <div style={{fontSize:12,color:'#8A4200',lineHeight:1.55}}>{"Réseau avec BEAUCOUP de couches (d'où 'deep'). Chaque couche apprend des représentations de plus en plus abstraites. Base des LLM et des IA génératives."}</div>
           </div>
         </div>
       </Wrap>}
@@ -1036,17 +1036,17 @@ export default function ModulePage() {
             <span style={{ fontSize:14 }}>{a.ok?'✅':'❌'}</span>
           </div>
         ))}
-        <div style={{ padding:10, background:'#EEEDFE', borderRadius:10, fontSize:12, color:'#3C3489', marginTop:4 }}>IMAGE → PRÉDICTION → ERREUR → AJUSTEMENT → RECOMMENCER. Des millions de fois.</div>
+        <div style={{ padding:10, background:'#FFE9D3', borderRadius:10, fontSize:12, color:'#8A4200', marginTop:4 }}>IMAGE → PRÉDICTION → ERREUR → AJUSTEMENT → RECOMMENCER. Des millions de fois.</div>
       </Wrap>}
 
       {/* STEP 16 : Generalization */}
       {s === 16 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#1a1a2e'}}>🎯 La généralisation : pourquoi c'est fondamental</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#17181A'}}>🎯 La généralisation : pourquoi c'est fondamental</h3>
         <p style={{fontSize:13,color:'#444',lineHeight:1.65,marginBottom:14}}>
           {"Imaginons que notre réseau soit maintenant capable de reconnaître parfaitement les chats qu'il a déjà vus pendant l'entraînement. Très bien. Mais à quoi cela sert-il si, face à un chat qu'il n'a jamais vu, il échoue ?"}
         </p>
         <div style={{background:'white',borderRadius:14,border:'1.5px solid #E5E5E5',padding:'14px 16px',marginBottom:14}}>
-          <div style={{fontWeight:800,fontSize:13,color:'#1a1a2e',marginBottom:8}}>{"L'enjeu : passer de l'exemple à la règle générale"}</div>
+          <div style={{fontWeight:800,fontSize:13,color:'#17181A',marginBottom:8}}>{"L'enjeu : passer de l'exemple à la règle générale"}</div>
           <p style={{fontSize:13,color:'#444',lineHeight:1.7,marginBottom:8}}>
             {"Un réseau qui mémorise ses exemples d'entraînement est comme un élève qui apprend les réponses par cœur sans comprendre. Il échoue dès qu'on lui pose une question légèrement différente. La généralisation, c'est la capacité à appliquer ce qu'on a appris à des situations nouvelles : c'est l'intelligence."}
           </p>
@@ -1073,7 +1073,7 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 17 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#1a1a2e'}}>Comment les poids sont-ils ajustes ?</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#17181A'}}>Comment les poids sont-ils ajustes ?</h3>
         <p style={{fontSize:13,color:'#444',lineHeight:1.65,marginBottom:14}}>
           Quand le reseau fait une erreur, il faut savoir QUELS poids ont contribue a cette erreur, et COMMENT les corriger. Deux mecanismes rendent cela possible.
         </p>
@@ -1094,7 +1094,7 @@ export default function ModulePage() {
           </div>
         </div>
         <div style={{padding:14,background:'#F0F0F4',borderRadius:12,marginBottom:12}}>
-          <div style={{fontWeight:700,fontSize:13,marginBottom:6,color:'#1a1a2e'}}>La descente de gradient</div>
+          <div style={{fontWeight:700,fontSize:13,marginBottom:6,color:'#17181A'}}>La descente de gradient</div>
           <p style={{fontSize:13,color:'#555',lineHeight:1.65,margin:0}}>
             Une fois qu'on sait comment chaque poids a contribue a l'erreur, on l'ajuste dans la bonne direction pour la reduire. Ce processus s'appelle la descente de gradient. Repete des millions de fois, le reseau converge vers une bonne solution.
           </p>
@@ -1107,7 +1107,7 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 18 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#1a1a2e'}}>Le probleme de la boite noire</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#17181A'}}>Le probleme de la boite noire</h3>
         <p style={{fontSize:13,color:'#444',lineHeight:1.65,marginBottom:14}}>
           On a gagne quelque chose d'immense : la capacite d'apprendre. Mais on a perdu quelque chose qu'on avait avec l'informatique traditionnelle et les systemes experts : l'explicabilite.
         </p>
@@ -1124,7 +1124,7 @@ export default function ModulePage() {
           </div>
         </div>
         <div style={{background:'white',borderRadius:14,border:'1.5px solid #E5E5E5',marginBottom:14,overflow:'hidden'}}>
-          <div style={{padding:'12px 16px',background:'#1a1a2e'}}>
+          <div style={{padding:'12px 16px',background:'#17181A'}}>
             <div style={{fontWeight:700,fontSize:13,color:'white'}}>Scenario reel : recrutement par IA</div>
           </div>
           <div style={{padding:'14px 16px'}}>
@@ -1137,16 +1137,16 @@ export default function ModulePage() {
             <p style={{fontSize:13,color:'#CC0000',fontWeight:600}}>Ce n'est pas une explication acceptable pour un etre humain.</p>
           </div>
         </div>
-        <div style={{background:'#EEEDFE',borderRadius:14,padding:'14px 16px',border:'1.5px solid #C5C0EF'}}>
-          <div style={{fontWeight:800,fontSize:13,color:'#3C3489',marginBottom:6}}>Un domaine de recherche entier : l'IA explicable (XAI)</div>
-          <p style={{fontSize:13,color:'#3C3489',lineHeight:1.65,margin:0}}>
+        <div style={{background:'#FFE9D3',borderRadius:14,padding:'14px 16px',border:'1.5px solid #FFC48A'}}>
+          <div style={{fontWeight:800,fontSize:13,color:'#8A4200',marginBottom:6}}>Un domaine de recherche entier : l'IA explicable (XAI)</div>
+          <p style={{fontSize:13,color:'#8A4200',lineHeight:1.65,margin:0}}>
             Des methodes comme LIME, SHAP ou les cartes d'activation permettent d'approximer des explications pour certains modeles. Ce n'est pas parfait, mais c'est un enjeu majeur dans tous les secteurs ou l'IA prend des decisions qui affectent des personnes : credit, sante, justice, recrutement.
           </p>
         </div>
       </Wrap>}
 
       {s === 19 && <Wrap onNext={next} onPrev={prev} nextLabel="Decouvrir l'IA generative →">
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:12,color:'#1a1a2e'}}>Le grand changement de paradigme</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:12,color:'#17181A'}}>Le grand changement de paradigme</h3>
         <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:16}}>
           <div style={{padding:'14px 16px',background:'#F0F0F4',borderRadius:12}}>
             <div style={{fontWeight:800,fontSize:12,color:'#888',marginBottom:8,textTransform:'uppercase' as const,letterSpacing:1}}>Avant</div>
@@ -1180,7 +1180,7 @@ export default function ModulePage() {
         <div style={{display:'inline-block',background:'#FBEAF0',color:'#72243E',fontSize:12,fontWeight:800,padding:'4px 14px',borderRadius:20,marginBottom:12,textTransform:'uppercase' as const,letterSpacing:1}}>
           Age 4 : IA Generative
         </div>
-        <h2 style={{fontSize:22,fontWeight:900,marginBottom:12,color:'#1a1a2e'}}>La machine ne reconnait plus seulement. Elle cree.</h2>
+        <h2 style={{fontSize:22,fontWeight:900,marginBottom:12,color:'#17181A'}}>La machine ne reconnait plus seulement. Elle cree.</h2>
         <p style={{fontSize:13,color:'#444',lineHeight:1.75,marginBottom:14}}>
           Trois ingredients se combinent a partir des annees 2010 pour produire quelque chose de radicalement nouveau. L'IA generative existait avant ChatGPT : mais c'est la combinaison de ces trois facteurs qui a tout change.
         </p>
@@ -1193,7 +1193,7 @@ export default function ModulePage() {
             <div key={i} style={{display:'flex',gap:12,padding:'12px 14px',background:'white',borderRadius:12,border:'1.5px solid #E5E5E5',alignItems:'flex-start'}}>
               <div style={{fontSize:24,flexShrink:0}}>{icon}</div>
               <div>
-                <div style={{fontWeight:700,fontSize:13,color:'#1a1a2e',marginBottom:3}}>{title}</div>
+                <div style={{fontWeight:700,fontSize:13,color:'#17181A',marginBottom:3}}>{title}</div>
                 <div style={{fontSize:12,color:'#555',lineHeight:1.5}}>{desc}</div>
               </div>
             </div>
@@ -1213,14 +1213,14 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 21 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#1a1a2e'}}>1. Les tokens : l'unite elementaire</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#17181A'}}>1. Les tokens : l'unite elementaire</h3>
         <p style={{fontSize:13,color:'#444',lineHeight:1.65,marginBottom:14}}>
           Quand tu envoies un message a ChatGPT, il ne le lit pas comme toi. La premiere chose qu'il fait, c'est decouper ton texte en petites unites appelees tokens. Comprendre les tokens, c'est comprendre pourquoi l'IA "pense" differemment de nous.
         </p>
-        <div style={{background:'#F8F5FF',borderRadius:14,border:'1.5px solid #C5C0EF',padding:'14px 16px',marginBottom:14}}>
-          <div style={{fontSize:11,fontWeight:700,color:'#3C3489',marginBottom:8,textTransform:'uppercase' as const,letterSpacing:1}}>Tokenisation de "Bonjour le monde !"</div>
+        <div style={{background:'#F8F5FF',borderRadius:14,border:'1.5px solid #FFC48A',padding:'14px 16px',marginBottom:14}}>
+          <div style={{fontSize:11,fontWeight:700,color:'#8A4200',marginBottom:8,textTransform:'uppercase' as const,letterSpacing:1}}>Tokenisation de "Bonjour le monde !"</div>
           <div style={{display:'flex',gap:6,flexWrap:'wrap' as const,marginBottom:10}}>
-            {[['Bon','#EEEDFE','#3C3489'],['jour','#E6F1FB','#0C447C'],[',','#FAEEDA','#633806'],['le','#E1F5EE','#085041'],['monde','#FBEAF0','#72243E'],['!','#EAF3DE','#27500A']].map(([t,bg,tc],i)=>(
+            {[['Bon','#FFE9D3','#8A4200'],['jour','#E6F1FB','#0C447C'],[',','#FAEEDA','#633806'],['le','#E1F5EE','#085041'],['monde','#FBEAF0','#72243E'],['!','#EAF3DE','#27500A']].map(([t,bg,tc],i)=>(
               <div key={i} style={{padding:'8px 14px',background:bg,borderRadius:10,fontWeight:700,fontSize:15,color:tc,fontFamily:'monospace'}}>{t}</div>
             ))}
           </div>
@@ -1228,11 +1228,11 @@ export default function ModulePage() {
         </div>
         <div style={{display:'flex',flexDirection:'column',gap:10,marginBottom:14}}>
           <div style={{padding:'12px 14px',background:'white',borderRadius:12,border:'1.5px solid #E5E5E5'}}>
-            <div style={{fontWeight:700,fontSize:13,color:'#1a1a2e',marginBottom:4}}>Pourquoi pas des mots entiers ?</div>
+            <div style={{fontWeight:700,fontSize:13,color:'#17181A',marginBottom:4}}>Pourquoi pas des mots entiers ?</div>
             <div style={{fontSize:12,color:'#555',lineHeight:1.6}}>Certains mots rares seraient absents du vocabulaire. En decoupant en sous-unites, on peut traiter n'importe quel texte avec un vocabulaire fini (environ 50 000 tokens pour les grands modeles).</div>
           </div>
           <div style={{padding:'12px 14px',background:'white',borderRadius:12,border:'1.5px solid #E5E5E5'}}>
-            <div style={{fontWeight:700,fontSize:13,color:'#1a1a2e',marginBottom:4}}>Generation token par token</div>
+            <div style={{fontWeight:700,fontSize:13,color:'#17181A',marginBottom:4}}>Generation token par token</div>
             <div style={{fontSize:12,color:'#555',lineHeight:1.6}}>Le modele genere le texte UN token a la fois. Il calcule les probabilites du token suivant, le choisit, l'ajoute au contexte, recommence. C'est pourquoi le texte "apparait" progressivement quand tu utilises ChatGPT.</div>
           </div>
         </div>
@@ -1250,7 +1250,7 @@ export default function ModulePage() {
           <div style={{ fontSize:12, color:'#555', marginBottom:10 }}>Billes rouges 🔴 et vertes 🟢 à l'intérieur</div>
           {marbles.length<6 ? (
             <Btn onClick={()=>setMarbles(m=>[...m,'🔴'])} full={false}>Piocher ({6-marbles.length} restantes)</Btn>
-          ) : <div style={{ fontSize:13, fontWeight:600, color:'#534AB7' }}>6 tirages effectués !</div>}
+          ) : <div style={{ fontSize:13, fontWeight:600, color:'#17181A' }}>6 tirages effectués !</div>}
         </div>
         {marbles.length>0 && (
           <div style={{ marginBottom:10 }}>
@@ -1300,12 +1300,12 @@ export default function ModulePage() {
 
       {/* STEP 25 : Vectors */}
       {s === 25 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#1a1a2e'}}>3. Les vecteurs : la carte mathematique du sens</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#17181A'}}>3. Les vecteurs : la carte mathematique du sens</h3>
         <p style={{fontSize:13,color:'#444',lineHeight:1.65,marginBottom:14}}>
           Les tokens sont des mots. Mais un ordinateur ne manipule que des nombres. Comment transformer "lapin" en quelque chose qu'un reseau peut traiter ? C'est le role des vecteurs.
         </p>
         <div style={{background:'white',borderRadius:14,border:'1.5px solid #E5E5E5',padding:'14px 16px',marginBottom:14}}>
-          <div style={{fontWeight:800,fontSize:13,color:'#1a1a2e',marginBottom:8}}>Un vecteur, c'est une adresse dans un espace a des centaines de dimensions</div>
+          <div style={{fontWeight:800,fontSize:13,color:'#17181A',marginBottom:8}}>Un vecteur, c'est une adresse dans un espace a des centaines de dimensions</div>
           <p style={{fontSize:13,color:'#444',lineHeight:1.7,marginBottom:10}}>
             Imagine un espace mathematique avec 768 dimensions (ou 1024, ou 4096 selon les modeles). Chaque token est place a une "adresse" precise dans cet espace. Et les adresses proches ont des sens proches.
           </p>
@@ -1322,7 +1322,7 @@ export default function ModulePage() {
           </div>
         </div>
         <div style={{background:'white',borderRadius:14,border:'1.5px solid #E5E5E5',padding:'14px 16px',marginBottom:14}}>
-          <div style={{fontWeight:800,fontSize:13,color:'#1a1a2e',marginBottom:8}}>Vecteurs contextuels : "lapin" n'a pas toujours la meme adresse</div>
+          <div style={{fontWeight:800,fontSize:13,color:'#17181A',marginBottom:8}}>Vecteurs contextuels : "lapin" n'a pas toujours la meme adresse</div>
           <div style={{display:'flex',flexDirection:'column',gap:8}}>
             <div style={{padding:'10px 12px',background:'#E6F1FB',borderRadius:10,fontSize:13,color:'#0C447C'}}>
               "enfant + Noel + peluche + lapin" → vecteur oriente vers jouet, affection
@@ -1345,21 +1345,21 @@ export default function ModulePage() {
         {[{l:'G',w:'Generative',d:'Le modèle génère du contenu'},{l:'P',w:'Pre-trained',d:'Pré-entraîné sur de très grandes quantités de données'},{l:'T',w:'Transformer',d:"L'architecture du modèle (2017)"}].map((item,i)=>(
           <div key={i} onClick={()=>gptReveal===i&&setGptReveal(i+1)} style={{ display:'flex', alignItems:'center', gap:12, padding:'12px 14px', background:gptReveal>i?'var(--accent-bg)':'var(--bg2)', border:`1.5px solid ${gptReveal>i?'var(--accent)':'#E5E5E5'}`, borderRadius:12, marginBottom:10, cursor:gptReveal===i?'pointer':'default' }}>
             <div style={{ width:38, height:38, borderRadius:10, background:gptReveal>i?'var(--accent)':'#F7F7F7', display:'flex', alignItems:'center', justifyContent:'center', fontWeight:900, fontSize:18, color:gptReveal>i?'white':'var(--text3)', flexShrink:0 }}>{item.l}</div>
-            {gptReveal>i ? <div><div style={{ fontWeight:700, fontSize:14, color:'#3C3489' }}>{item.w}</div><div style={{ fontSize:12, color:'#555', marginTop:2 }}>{item.d}</div></div> : <div style={{ fontSize:13, color:'var(--text3)' }}>Appuie pour révéler</div>}
+            {gptReveal>i ? <div><div style={{ fontWeight:700, fontSize:14, color:'#8A4200' }}>{item.w}</div><div style={{ fontSize:12, color:'#555', marginTop:2 }}>{item.d}</div></div> : <div style={{ fontSize:13, color:'var(--text3)' }}>Appuie pour révéler</div>}
           </div>
         ))}
       </Wrap>}
 
       {/* STEP 27 : Attention */}
       {s === 27 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#1a1a2e'}}>4. L'Attention : le coeur du Transformer</h3>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:8,color:'#17181A'}}>4. L'Attention : le coeur du Transformer</h3>
         <p style={{fontSize:13,color:'#444',lineHeight:1.65,marginBottom:14}}>
           En 2017, une equipe de Google publie un article intitule "Attention is all you need". C'est une revolution. L'innovation cle : le mecanisme d'attention, qui permet au modele de savoir quelles parties du contexte sont les plus pertinentes pour comprendre chaque element.
         </p>
         <div style={{background:'#F0F0F4',borderRadius:14,padding:'14px 16px',marginBottom:14}}>
           <div style={{fontSize:11,fontWeight:700,color:'#555',marginBottom:10,textTransform:'uppercase' as const,letterSpacing:1}}>Exemple : comprendre "lui"</div>
           <div style={{fontSize:15,lineHeight:2.2,fontStyle:'italic',marginBottom:12}}>
-            " <span style={{background:'#FFE8A3',padding:'2px 6px',borderRadius:6}}>L'enfant</span> prend <span style={{background:'#B8EAFF',padding:'2px 6px',borderRadius:6}}>son lapin</span> avant d'aller dormir avec <span style={{background:'#EEEDFE',padding:'4px 8px',borderRadius:6,fontWeight:800,border:'2px solid #534AB7'}}>lui</span>. "
+            " <span style={{background:'#FFE8A3',padding:'2px 6px',borderRadius:6}}>L'enfant</span> prend <span style={{background:'#B8EAFF',padding:'2px 6px',borderRadius:6}}>son lapin</span> avant d'aller dormir avec <span style={{background:'#FFE9D3',padding:'4px 8px',borderRadius:6,fontWeight:800,border:'2px solid #17181A'}}>lui</span>. "
           </div>
           <div style={{display:'flex',gap:6,flexWrap:'wrap' as const,marginBottom:8}}>
             {[['L\'enfant','45%','#FFE8A3','#8B5E00'],['son lapin','28%','#B8EAFF','#0C447C'],['prend','5%','#F0F0F4','#888'],['dormir','4%','#F0F0F4','#888']].map(([t,p,bg,tc])=>(
@@ -1369,14 +1369,14 @@ export default function ModulePage() {
           <div style={{fontSize:12,color:'#555'}}>Pour comprendre "lui", le modele regarde surtout "enfant" (45%) et "lapin" (28%). C'est l'attention.</div>
         </div>
         <div style={{padding:'12px 14px',background:'white',borderRadius:12,border:'1.5px solid #E5E5E5',marginBottom:12}}>
-          <div style={{fontWeight:700,fontSize:13,color:'#1a1a2e',marginBottom:6}}>Le Transformer en resume</div>
+          <div style={{fontWeight:700,fontSize:13,color:'#17181A',marginBottom:6}}>Le Transformer en resume</div>
           <div style={{fontSize:12,color:'#555',textAlign:'center' as const,fontWeight:600}}>
-            TOKENS → VECTEURS → <span style={{color:'#534AB7'}}>ATTENTION</span> → RESEAU → PROBABILITES → LLM
+            TOKENS → VECTEURS → <span style={{color:'#17181A'}}>ATTENTION</span> → RESEAU → PROBABILITES → LLM
           </div>
         </div>
-        <div style={{background:'#EEEDFE',borderRadius:14,padding:'14px 16px',border:'1.5px solid #C5C0EF'}}>
-          <div style={{fontWeight:800,fontSize:13,color:'#3C3489',marginBottom:6}}>Posture animateur</div>
-          <p style={{fontSize:12,color:'#3C3489',lineHeight:1.6,margin:0}}>
+        <div style={{background:'#FFE9D3',borderRadius:14,padding:'14px 16px',border:'1.5px solid #FFC48A'}}>
+          <div style={{fontWeight:800,fontSize:13,color:'#8A4200',marginBottom:6}}>Posture animateur</div>
+          <p style={{fontSize:12,color:'#8A4200',lineHeight:1.6,margin:0}}>
             Pour expliquer l'attention simplement : "Le modele lit toute la phrase en meme temps, mais il 'fait attention' a certains mots plus qu'a d'autres selon ce qu'il cherche a comprendre." C'est une bonne formulation accessible.
           </p>
         </div>
@@ -1386,14 +1386,14 @@ export default function ModulePage() {
         <div style={{display:'inline-block',background:'#EAF3DE',color:'#27500A',fontSize:12,fontWeight:800,padding:'4px 14px',borderRadius:20,marginBottom:12,textTransform:'uppercase' as const,letterSpacing:1}}>
           Et maintenant ?
         </div>
-        <h3 style={{fontSize:20,fontWeight:900,marginBottom:14,color:'#1a1a2e'}}>Des chatbots aux agents IA</h3>
+        <h3 style={{fontSize:20,fontWeight:900,marginBottom:14,color:'#17181A'}}>Des chatbots aux agents IA</h3>
         <p style={{fontSize:13,color:'#444',lineHeight:1.65,marginBottom:14}}>
           Tu utilises un chatbot depuis des mois ? Tres bien. Mais tu n'as encore rien vu. Les agents IA representent une evolution fondamentale : ils ne se contentent plus de repondre, ils agissent.
         </p>
         <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginBottom:14}}>
           <div style={{padding:16,background:'#F0F0F4',borderRadius:16}}>
             <div style={{fontSize:28,marginBottom:6}}>💬</div>
-            <div style={{fontWeight:800,fontSize:13,marginBottom:8,color:'#1a1a2e'}}>CHATBOT</div>
+            <div style={{fontWeight:800,fontSize:13,marginBottom:8,color:'#17181A'}}>CHATBOT</div>
             {['Tu poses une question','L\'IA genere une reponse','Tu poses une autre question','L\'IA genere une reponse'].map((t,i)=><div key={i} style={{fontSize:12,color:'#555',marginBottom:2}}>{t}</div>)}
             <div style={{fontSize:11,color:'#888',marginTop:6,fontStyle:'italic'}}>L'utilisateur orchestre chaque etape.</div>
           </div>
@@ -1404,7 +1404,7 @@ export default function ModulePage() {
           </div>
         </div>
         <div style={{background:'white',borderRadius:14,border:'1.5px solid #E5E5E5',padding:'14px 16px',marginBottom:14}}>
-          <div style={{fontWeight:800,fontSize:13,color:'#1a1a2e',marginBottom:8}}>Exemple concret</div>
+          <div style={{fontWeight:800,fontSize:13,color:'#17181A',marginBottom:8}}>Exemple concret</div>
           <p style={{fontSize:13,color:'#444',lineHeight:1.7,marginBottom:8}}>
             Au lieu de demander "quels sont mes rendez-vous ?" et copier-coller la reponse dans un email, un agent peut : consulter ton agenda, identifier les participants, chercher leurs coordonnees, rediger l'email de convocation et l'envoyer. Sans que tu interviennes a chaque etape.
           </p>
@@ -1421,8 +1421,8 @@ export default function ModulePage() {
       </Wrap>}
 
       {s === 29 && <Wrap onNext={next} onPrev={prev}>
-        <h3 style={{fontSize:18,fontWeight:800,marginBottom:10,color:'#1a1a2e'}}>Les World Models : comprendre le monde avant d'agir</h3>
-        <div style={{padding:'14px 16px',background:'#1a1a2e',borderRadius:14,textAlign:'center' as const,marginBottom:14}}>
+        <h3 style={{fontSize:18,fontWeight:800,marginBottom:10,color:'#17181A'}}>Les World Models : comprendre le monde avant d'agir</h3>
+        <div style={{padding:'14px 16px',background:'#17181A',borderRadius:14,textAlign:'center' as const,marginBottom:14}}>
           <div style={{fontSize:15,fontWeight:700,color:'white',lineHeight:1.5}}>
             Comprendre des milliards de textes suffit-il vraiment pour comprendre le monde ?
           </div>
@@ -1448,20 +1448,20 @@ export default function ModulePage() {
             <div style={{fontFamily:'monospace',fontSize:13,color:'#27500A'}}>P(etat suivant | etat actuel + action)</div>
           </div>
         </div>
-        <div style={{background:'#EEEDFE',borderRadius:12,padding:'12px 14px',border:'1.5px solid #C5C0EF'}}>
-          <p style={{fontSize:12,color:'#3C3489',lineHeight:1.6,margin:0}}>
+        <div style={{background:'#FFE9D3',borderRadius:12,padding:'12px 14px',border:'1.5px solid #FFC48A'}}>
+          <p style={{fontSize:12,color:'#8A4200',lineHeight:1.6,margin:0}}>
             Les IA modernes sont deja multimodales (texte + image + son). Mais l'ambition des world models va plus loin : des representations internes permettant a une machine d'anticiper les consequences d'une action avant de l'executer. C'est une voie cle vers des robots et agents plus autonomes et plus surs.
           </p>
         </div>
       </Wrap>}
 
       {s === 30 && <Wrap onNext={()=>setStep(TOTAL_LEARNING)} onPrev={prev} nextLabel="Passer au quiz final →">
-        <h3 style={{fontSize:20,fontWeight:900,marginBottom:8,textAlign:'center' as const,color:'#1a1a2e'}}>Synthese : les 4 ages de l'informatique</h3>
+        <h3 style={{fontSize:20,fontWeight:900,marginBottom:8,textAlign:'center' as const,color:'#17181A'}}>Synthese : les 4 ages de l'informatique</h3>
         <p style={{fontSize:13,color:'#555',lineHeight:1.65,marginBottom:16,textAlign:'center' as const}}>
           Ce que tu viens d'apprendre, en une image. Ces technologies se completent, elles ne se remplacent pas.
         </p>
         {[
-          {icon:'💻',n:'1',t:'Informatique traditionnelle',b:"L'humain ecrit toutes les instructions. La machine les execute. Tracable, deterministe, limite aux situations anticipees.",bg:'#EEEDFE',c:'#3C3489'},
+          {icon:'💻',n:'1',t:'Informatique traditionnelle',b:"L'humain ecrit toutes les instructions. La machine les execute. Tracable, deterministe, limite aux situations anticipees.",bg:'#FFE9D3',c:'#8A4200'},
           {icon:'🧪',n:'2',t:'Systemes experts',b:"L'ingenieur de la connaissance formalise l'expertise en base de regles + base de faits + moteur d'inference. Raisonnement explicable, mais domaine unique.",bg:'#FAEEDA',c:'#633806'},
           {icon:'🔗',n:'3',t:'Reseaux de neurones',b:"La machine apprend ses parametres a partir de donnees et d'un objectif. Puissant mais boite noire.",bg:'#E6F1FB',c:'#0C447C'},
           {icon:'✨',n:'4',t:'IA generative',b:"De tres grands reseaux generent du contenu nouveau. Tokens + vecteurs + attention + Transformer.",bg:'#FBEAF0',c:'#72243E'},
@@ -1475,7 +1475,7 @@ export default function ModulePage() {
             </div>
           </div>
         ))}
-        <div style={{background:'#1a1a2e',borderRadius:14,padding:'16px',marginTop:4,textAlign:'center' as const}}>
+        <div style={{background:'#17181A',borderRadius:14,padding:'16px',marginTop:4,textAlign:'center' as const}}>
           <p style={{fontSize:14,fontWeight:700,color:'white',margin:0,lineHeight:1.6}}>
             Nous n'avons pas rendu les ordinateurs "plus intelligents". Nous avons change la maniere dont nous leur demandons de resoudre un probleme.
           </p>

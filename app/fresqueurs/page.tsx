@@ -5,11 +5,13 @@ import { createClient } from '@/lib/supabase'
 import { deleteUser } from '@/lib/deleteUser'
 import type { Animateur } from '@/lib/types'
 import { BadgesDisplay } from '@/components/Badges'
-import { useLanguage, LanguageSwitch } from '@/lib/i18n'
+import { useLanguage } from '@/lib/i18n'
+import Icon from '@/app/components/Icon'
+import Avatar from '@/app/components/Avatar'
 
 const COLORS = [
-  { bg: '#EEEDFE', text: '#3C3489' }, { bg: '#E1F5EE', text: '#085041' },
-  { bg: '#FAECE7', text: '#993C1D' }, { bg: '#E6F1FB', text: '#0C447C' },
+  { bg: '#FFE9D3', text: '#8A4200' }, { bg: '#E1F5EE', text: '#085041' },
+  { bg: '#FAECE7', text: '#993C1D' }, { bg: '#ECEEF0', text: '#3B4046' },
   { bg: '#FAEEDA', text: '#633806' }, { bg: '#FBEAF0', text: '#72243E' },
   { bg: '#EAF3DE', text: '#27500A' }, { bg: '#F1EFE8', text: '#444441' },
 ]
@@ -27,11 +29,11 @@ function CritiqueIABadge({ size = 24 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
       <circle cx="100" cy="100" r="96" fill="#FEF9EC" stroke="#C9A84C" strokeWidth="4"/>
-      <ellipse cx="108" cy="68" rx="24" ry="26" fill="#1a1a2e"/>
-      <rect x="97" y="90" width="14" height="12" rx="3" fill="#1a1a2e"/>
-      <path d="M62 104 Q78 98 97 104 L111 104 Q130 106 140 115 L140 144 L62 144 Z" fill="#1a1a2e"/>
-      <path d="M74 112 Q65 116 61 124 Q58 132 65 138 Q70 142 77 138" stroke="#1a1a2e" strokeWidth="8" strokeLinecap="round" fill="none"/>
-      <ellipse cx="80" cy="84" rx="8" ry="6" fill="#1a1a2e"/>
+      <ellipse cx="108" cy="68" rx="24" ry="26" fill="#17181A"/>
+      <rect x="97" y="90" width="14" height="12" rx="3" fill="#17181A"/>
+      <path d="M62 104 Q78 98 97 104 L111 104 Q130 106 140 115 L140 144 L62 144 Z" fill="#17181A"/>
+      <path d="M74 112 Q65 116 61 124 Q58 132 65 138 Q70 142 77 138" stroke="#17181A" strokeWidth="8" strokeLinecap="round" fill="none"/>
+      <ellipse cx="80" cy="84" rx="8" ry="6" fill="#17181A"/>
       <circle cx="148" cy="70" r="6" fill="#C9A84C" opacity="0.9"/>
       <text x="148" y="74" textAnchor="middle" fontSize="7" fill="white" fontWeight="900">I</text>
       <ellipse cx="154" cy="91" rx="7" ry="4" fill="none" stroke="#C9A84C" strokeWidth="1.8"/>
@@ -77,7 +79,7 @@ function JusticeBadge({ size = 24 }: { size?: number }) {
 
 
 export default function FresqueursPage() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const [animateurs, setAnimateurs] = useState<Animateur[]>([])
   const [me, setMe] = useState<Animateur | null>(null)
   const [search, setSearch] = useState('')
@@ -182,28 +184,18 @@ export default function FresqueursPage() {
   if (loading) return <div className="container"><div className="empty"><p>{t('common.loading')}</p></div></div>
 
   return (
-    <div className="container">
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', flexWrap: 'wrap', gap: 10 }}>
+    <div className="page">
+      <header className="page-head">
         <div>
-          <div style={{ marginBottom: 6 }}>
-            <a href="/annuaire" style={{ fontSize: 13, color: 'var(--text2)' }}>← {t('espace.title')}</a>
-          </div>
-          <h1 className="page-title" style={{ marginBottom: 2 }}>{t('espace.directory')}</h1>
-          <p style={{ fontSize: 13, color: 'var(--text2)' }}>
-            {t('directory.connectedAs')} <strong>{me?.nom}</strong>
-            {me?.is_admin && <span className="badge badge-admin" style={{ marginLeft: 8 }}>{t('profile.admin')}</span>}
-          </p>
+          <h1>{lang === 'en' ? 'Directory' : 'Annuaire'}</h1>
+          <p>{lang === 'en' ? 'Find the right person to facilitate with you.' : 'Trouvez la bonne personne pour animer avec vous.'}</p>
         </div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <LanguageSwitch />
-          <Link href="/dashboard" className="btn btn-sm">{t('nav.myProfile')}</Link>
-          {me?.is_admin && (
-            <button className="btn btn-sm btn-primary" onClick={() => setShowAddForm(v => !v)}>
-              {showAddForm ? t('common.cancel') : `+ ${t('directory.addAnimator')}`}
-            </button>
-          )}
-        </div>
-      </div>
+        {me?.is_admin && (
+          <button className="btn btn-primary" onClick={() => setShowAddForm(v => !v)}>
+            {showAddForm ? t('common.cancel') : <><Icon name="plus" size={18} />{t('directory.addAnimator')}</>}
+          </button>
+        )}
+      </header>
 
       {me?.is_admin && showAddForm && (
         <div className="card" style={{ marginBottom: '1.5rem' }}>
@@ -251,74 +243,56 @@ export default function FresqueursPage() {
         </div>
       )}
 
-      <div className="filters">
-        <input type="text" placeholder={t('directory.searchPlaceholder')}
-          value={search} onChange={e => setSearch(e.target.value)} />
-        <select value={region} onChange={e => setRegion(e.target.value)}>
+      <div className="toolbar">
+        <div className="search"><Icon name="search" /><input type="search" aria-label={t('directory.searchPlaceholder')} placeholder={t('directory.searchPlaceholder')} value={search} onChange={e => setSearch(e.target.value)} /></div>
+        <select aria-label={t('directory.region')} value={region} onChange={e => setRegion(e.target.value)}>
           <option value="">{t('directory.allRegions')}</option>
           {regions.map(r => <option key={r} value={r}>{r}</option>)}
         </select>
-        <select value={competence} onChange={e => setCompetence(e.target.value)}>
+        <select aria-label={t('directory.skills')} value={competence} onChange={e => setCompetence(e.target.value)}>
           <option value="">{t('directory.allSkills')}</option>
           {competences.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
       </div>
 
-      <div className="stats-bar">
-        <span className="stat-pill"><strong>{filtered.length}</strong> {filtered.length > 1 ? t('directory.animatorCountPlural') : t('directory.animatorCount')}</span>
-        <span className="stat-pill"><strong>{filtered.map(a => a.region).filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).length}</strong> {t('directory.regions')}</span>
-        <span className="stat-pill"><strong>{filtered.flatMap(a => a.competences).filter((v, i, arr) => arr.indexOf(v) === i).length}</strong> {t('directory.skills')}</span>
-      </div>
+      <p className="row-sub" role="status">{filtered.length} {filtered.length > 1 ? t('directory.animatorCountPlural') : t('directory.animatorCount')}</p>
 
       {filtered.length === 0 ? (
-        <div className="empty"><p>{t('directory.noResults')}</p></div>
+        <div className="panel">{t('directory.noResults')}</div>
       ) : (
-        <div className="animateurs-grid">
+        <div className="people">
           {filtered.map(a => {
-            const c = colorFor(a.id)
+            const badges = [
+              pcbSet.has(a.id) && { Badge: PCBBadge, title: 'Maîtrise IA — 4 âges' },
+              droitSet.has(a.id) && { Badge: JusticeBadge, title: 'Maîtrise Droit & IA' },
+              critiqueSet.has(a.id) && { Badge: CritiqueIABadge, title: 'Esprit Critique IA' },
+            ].filter((b): b is { Badge: typeof PCBBadge; title: string } => !!b)
             return (
-              <div key={a.id} style={{ position: 'relative' }}>
-                <Link href={`/profile/${a.id}`} className="animateur-card">
-                  <div style={{ position: 'relative', display: 'inline-block', marginBottom: 10 }}>
-                    <div className="avatar" style={{ background: c.bg, color: c.text, marginBottom: 0 }}>
-                      {a.photo_url ? <img src={a.photo_url} alt={a.nom} /> : initials(a.nom)}
-                    </div>
-                    {(() => {
-                      const badges = []
-                      if (pcbSet.has(a.id)) badges.push({ Badge: PCBBadge, color: '#00A85E', title: "Maîtrise IA — 4 âges" })
-                      if (droitSet.has(a.id)) badges.push({ Badge: JusticeBadge, color: '#C9A84C', title: "Maîtrise Droit & IA" })
-                      if (critiqueSet.has(a.id)) badges.push({ Badge: CritiqueIABadge, color: '#C9A84C', title: "Esprit Critique IA" })
-                      const positions = badges.length === 1 ? [{ bottom: -2, right: -4 }] : badges.length === 2 ? [{ bottom: -2, right: -4 }, { bottom: -2, left: -4 }] : [{ bottom: -2, right: -4 }, { bottom: -14, right: 6 }, { bottom: -2, left: -4 }]
-                      return badges.map(({ Badge, color, title }, i) => (
-                        <div key={i} style={{ position: 'absolute', ...positions[i], width: 20, height: 20, borderRadius: '50%', boxShadow: '0 1px 4px rgba(0,0,0,0.2)', border: '1.5px solid ' + color, background: 'white' }} title={title}>
-                          <Badge size={20}/>
-                        </div>
-                      ))
-                    })()}
+              <article key={a.id} className="person">
+                <div className="person-top">
+                  <Avatar id={a.id} nom={a.nom} photo={a.photo_url} size={88} />
+                  <div className="person-id">
+                    <h2><Link href={`/profile/${a.id}`}>{a.nom}</Link></h2>
+                    <p>{a.titre && <>{a.titre}<br /></>}{a.ville || a.region}</p>
                   </div>
-                  <div className="name">{a.nom}</div>
-                  {a.titre && <div style={{ fontSize: 12, color: 'var(--text2)', marginBottom: 2 }}>{a.titre}</div>}
-                  <div className="location">{[a.ville, a.region].filter(Boolean).join(' · ')}</div>
-                  {(a.badge_observateur || a.badge_coanimateur) && (
-                    <div style={{ margin: '6px 0' }}>
-                      <BadgesDisplay badge_observateur={a.badge_observateur} badge_coanimateur={a.badge_coanimateur} size="sm" />
-                    </div>
-                  )}
-                  <div className="tags">
-                    {a.competences.slice(0, 3).map(c => <span key={c} className="tag">{c}</span>)}
-                    {a.competences.length > 3 && <span className="tag">+{a.competences.length - 3}</span>}
+                  <div className="person-act">
+                    {a.email && <a href={`mailto:${a.email}`} className="icon-btn" aria-label={`${lang === 'en' ? 'Write to' : 'Écrire à'} ${a.nom}`}><Icon name="mail" /></a>}
+                    {me?.is_admin && a.id !== me.id && <button type="button" className="icon-btn" style={{ height: 34, fontSize: 22, lineHeight: 1, color: 'var(--danger)' }} onClick={() => handleDelete(a.id, a.nom)} aria-label={`${t('common.delete')} ${a.nom}`} title={t('common.delete')}>×</button>}
                   </div>
-                </Link>
-                {me?.is_admin && (
-                  <button onClick={() => handleDelete(a.id, a.nom)}
-                    style={{ position: 'absolute', top: 8, right: 8, background: 'none', border: 'none', cursor: 'pointer', fontSize: 16, color: 'var(--text3)', lineHeight: 1, padding: '2px 4px', borderRadius: 4 }}
-                    title={t('common.delete')}>×</button>
-                )}
-              </div>
+                </div>
+                {(a.badge_observateur || a.badge_coanimateur) && <BadgesDisplay badge_observateur={a.badge_observateur} badge_coanimateur={a.badge_coanimateur} size="sm" />}
+                <div className="person-foot">
+                  {a.competences.slice(0, 2).map(c => <span key={c} className="chip">{c}</span>)}
+                  {a.competences.length > 2 && <span className="row-sub">+{a.competences.length - 2}</span>}
+                  {badges.length > 0 && <span className="badges">{badges.map(({ Badge, title }) => <span key={title} title={title} role="img" aria-label={title} style={{ lineHeight: 0 }}><Badge size={28} /></span>)}</span>}
+                </div>
+              </article>
             )
           })}
         </div>
       )}
+
+      <p className="page-note">Annuaire réservé aux membres autorisés du réseau. Les fiches présentent l’identité, la biographie et les compétences ; l’email et le téléphone sont facultatifs. Ces informations sont destinées à la collaboration professionnelle. Leur extraction massive, leur diffusion hors du réseau et leur utilisation pour des sollicitations commerciales non autorisées sont interdites.</p>
     </div>
   )
 }

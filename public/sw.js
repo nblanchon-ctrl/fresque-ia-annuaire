@@ -1,6 +1,6 @@
 // ── Service Worker — Fresque de l'IA Animateurs ──────────────────
-const CACHE_NAME = 'fresque-ia-v1'
-const STATIC_CACHE = 'fresque-ia-static-v1'
+const CACHE_NAME = 'fresque-ia-v2'
+const STATIC_CACHE = 'fresque-ia-static-v2'
 
 // Ressources à mettre en cache immédiatement
 const PRECACHE_URLS = [
@@ -43,6 +43,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return
   if (url.hostname.includes('supabase.co')) return
   if (url.pathname.startsWith('/api/')) return
+  // Données de navigation Next.js : toujours demandées au serveur
+  if (url.searchParams.has('_rsc') || request.headers.get('RSC')) return
 
   // Assets statiques Next.js → Cache First
   if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/_next/image/')) {

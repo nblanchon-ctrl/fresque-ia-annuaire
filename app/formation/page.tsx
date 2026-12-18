@@ -1,106 +1,92 @@
 'use client'
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase'
-import { useLanguage, LanguageSwitch } from '@/lib/i18n'
+import { useLanguage } from '@/lib/i18n'
+import Icon from '@/app/components/Icon'
+
+type Module = { id: string; titre: string; titre_en: string | null; description: string | null; description_en: string | null; slug: string | null }
+const CRITIQUE = ['intelligence', 'conscience', 'decision']
 
 export default function FormationPage() {
   const { lang } = useLanguage()
+  const tr = (fr: string, en: string) => lang === 'en' ? en : fr
+  const [modules, setModules] = useState<Module[]>([])
+  const [done, setDone] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(true)
-  const supabase = createClient()
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (!data.user) window.location.href = '/'
-      else setLoading(false)
-    })
+    const supabase = createClient()
+    const load = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (!user) { window.location.href = '/'; return }
+      const [{ data: mods }, { data: progs }] = await Promise.all([
+        supabase.from('modules').select('*').eq('actif', true).order('ordre'),
+        supabase.from('progressions').select('module_id').eq('animateur_id', user.id).eq('completed', true),
+      ])
+      setModules(mods || [])
+      setDone(new Set((progs || []).map(p => p.module_id)))
+      setLoading(false)
+    }
+    load()
   }, [])
 
-  if (loading) return <div className="container"><div className="empty"><p>Chargement…</p></div></div>
+  if (loading) return <div className="page"><p>{tr('Chargement…', 'Loading…')}</p></div>
 
-  const buttons = [
-    {
-      href: '/formation/modules',
-      icon: '📚',
-      label: lang === 'en' ? 'Training modules' : 'Modules de formation',
-      desc: lang === 'en'
-        ? 'Access all training modules and take the quizzes.'
-        : 'Accédez à tous les modules de formation et passez les quiz.',
-      color: '#EEEDFE',
-      textColor: '#3C3489',
-      border: '#AFA9EC',
-    },
-    {
-      href: '/formation/progression',
-      icon: '🏅',
-      label: lang === 'en' ? 'My progress' : 'Ma progression',
-      desc: lang === 'en'
-        ? 'View your completed modules and earned badges.'
-        : 'Consultez vos modules validés et vos macarons obtenus.',
-      color: '#E1F5EE',
-      textColor: '#085041',
-      border: '#5DCAA5',
-    },
+  const completed = modules.filter(m => done.has(m.id))
+  const current = modules.find(m => !done.has(m.id))
+  const critiqueLeft = CRITIQUE.filter(s => !completed.some(m => m.slug === s)).length
+  const badges = [
+    { name: tr('Maîtrise IA, les 4 âges', 'AI mastery, the 4 ages'), won: completed.some(m => !m.slug), left: 1 },
+    { name: tr('Droit et IA', 'AI and law'), won: completed.some(m => m.slug === 'droit'), left: 1 },
+    { name: tr('Esprit critique IA', 'Critical AI thinking'), won: critiqueLeft === 0, left: critiqueLeft },
   ]
 
   return (
-    <div className="container" style={{ maxWidth: 700 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '2rem', flexWrap: 'wrap', gap: 12 }}>
+    <div className="page">
+      <header className="page-head">
         <div>
-          <div style={{ marginBottom: 6 }}>
-            <a href="/annuaire" style={{ fontSize: 13, color: 'var(--text2)' }}>
-              ← {lang === 'en' ? 'My space' : 'Mon espace fresqueur'}
-            </a>
-          </div>
-          <h1 style={{ fontSize: 24, fontWeight: 600 }}>
-            {lang === 'en' ? 'Training' : 'Se former'}
-          </h1>
-          <p style={{ fontSize: 14, color: 'var(--text2)', marginTop: 4 }}>
-            {lang === 'en'
-              ? 'Deepen your knowledge of the AI Fresco.'
-              : 'Approfondissez vos connaissances sur la Fresque de l\'IA.'}
-          </p>
+          <h1>{tr('Se former', 'Training')}</h1>
+          <p>{tr('Des modules courts, des quiz et des badges pour votre profil.', 'Short modules, quizzes and badges for your profile.')}</p>
         </div>
-        <LanguageSwitch />
-      </div>
+        <Link href="/formation/progression" className="btn">{tr('Ma progression', 'My progress')}</Link>
+      </header>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        {buttons.map((b, i) => (
-          <a key={i} href={b.href}
-            style={{
-              display: 'flex', alignItems: 'center', gap: 18,
-              padding: '1.25rem 1.5rem',
-              background: 'var(--bg)',
-              border: '0.5px solid var(--border)',
-              borderRadius: 'var(--radius-lg)',
-              textDecoration: 'none', color: 'inherit',
-              transition: 'border-color .15s, transform .1s, box-shadow .15s',
-            }}
-            onMouseEnter={e => {
-              const el = e.currentTarget as HTMLAnchorElement
-              el.style.borderColor = b.border
-              el.style.transform = 'translateY(-1px)'
-              el.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)'
-            }}
-            onMouseLeave={e => {
-              const el = e.currentTarget as HTMLAnchorElement
-              el.style.borderColor = 'var(--border)'
-              el.style.transform = 'translateY(0)'
-              el.style.boxShadow = 'none'
-            }}>
-            <div style={{
-              width: 52, height: 52, borderRadius: 14, flexShrink: 0,
-              background: b.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24
-            }}>
-              {b.icon}
-            </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text)', marginBottom: 2 }}>{b.label}</div>
-              <div style={{ fontSize: 13, color: 'var(--text2)' }}>{b.desc}</div>
-            </div>
-            <div style={{ color: 'var(--text3)', fontSize: 20 }}>›</div>
-          </a>
-        ))}
-      </div>
+      {modules.length === 0 ? <div className="panel">{tr('Aucun module disponible pour l’instant.', 'No module available yet.')}</div> : (
+        <div className="learn">
+          <ol className="steps">
+            {modules.map((m, i) => {
+              const ok = done.has(m.id)
+              const now = m.id === current?.id
+              const desc = lang === 'en' && m.description_en ? m.description_en : m.description
+              return (
+                <li key={m.id} className={`step${ok ? ' done' : ''}${now ? ' now' : ''}`}>
+                  <div className="step-n">{ok ? <Icon name="check" size={26} width={2.8} /> : i + 1}</div>
+                  <div className="step-card">
+                    <div><h2>{lang === 'en' && m.titre_en ? m.titre_en : m.titre}</h2>{desc && <p>{desc}</p>}</div>
+                    <Link href={`/formation/modules/${m.slug || m.id}`} className={now ? 'btn btn-ink' : ok ? 'link' : 'btn'}>
+                      {ok ? tr('Revoir', 'Review') : now && completed.length ? tr('Continuer', 'Continue') : tr('Commencer', 'Start')}
+                    </Link>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+          <aside className="score">
+            <div className="score-n">{completed.length}/{modules.length}</div>
+            <strong>{tr(completed.length > 1 ? 'modules validés' : 'module validé', 'modules completed')}</strong>
+            <h2>{tr('Vos badges', 'Your badges')}</h2>
+            <ul>
+              {badges.map(b => (
+                <li key={b.name}>
+                  <span className={b.won ? 'medal won' : 'medal'}><Icon name={b.won ? 'check' : 'cap'} size={26} width={b.won ? 2.6 : 1.8} /></span>
+                  <span>{b.name}<small>{b.won ? tr('Obtenu', 'Earned') : tr(`Encore ${b.left} module${b.left > 1 ? 's' : ''}`, `${b.left} module${b.left > 1 ? 's' : ''} to go`)}</small></span>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      )}
     </div>
   )
 }
